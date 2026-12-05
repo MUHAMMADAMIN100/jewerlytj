@@ -197,7 +197,11 @@ export async function emulateInsets(page: Page, insets: Insets) {
   });
 }
 
-const API = 'http://localhost:3010/api';
+/**
+ * Адрес API для подготовки данных в обход интерфейса. По умолчанию — локальный
+ * бэкенд; E2E_API_URL направляет проверки на развёрнутый сервер.
+ */
+export const API = `${(process.env.E2E_API_URL ?? 'http://localhost:3010').replace(/\/$/, '')}/api`;
 
 /** Токен владельца из сохранённой сессии: вход на сервере ограничен по частоте. */
 function ownerToken(): string {

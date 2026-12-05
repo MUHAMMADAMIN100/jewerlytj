@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { OWNER_STATE } from './helpers';
+import { API, OWNER_STATE } from './helpers';
 
 /**
  * Смена пароля сотрудника.
@@ -64,12 +64,12 @@ test.describe('Пароль сотрудника', () => {
     await expect(page.getByText('Пароль изменён')).toBeVisible({ timeout: 15_000 });
 
     // Новый пароль работает, старый — нет.
-    const withNew = await request.post('http://localhost:3010/api/auth/login', {
+    const withNew = await request.post(`${API}/auth/login`, {
       data: { login, password: secondPassword },
     });
     expect(withNew.status(), 'вход новым паролем').toBe(200);
 
-    const withOld = await request.post('http://localhost:3010/api/auth/login', {
+    const withOld = await request.post(`${API}/auth/login`, {
       data: { login, password: firstPassword },
     });
     expect(withOld.status(), 'старый пароль больше не подходит').toBe(401);

@@ -8,7 +8,14 @@ import { defineConfig, devices } from '@playwright/test';
  * нижней навигацией кнопки оплаты видны только на телефоне.
  *
  * Бэкенд должен быть запущен отдельно на порту 3010 с заполненной базой.
+ *
+ * E2E_BASE_URL и E2E_API_URL направляют проверки на развёрнутые фронтенд и
+ * бэкенд — тогда локальный сервер разработки не запускается. Против рабочей
+ * базы магазина так запускать нельзя: проверки заводят товары, продажи и
+ * смены. Только против новой базы, которую после прогона очищают целиком.
  */
+const BASE_URL = process.env.E2E_BASE_URL?.replace(/\/$/, '');
+
 export default defineConfig({
   testDir: './e2e',
   // Тесты работают с одной базой и ходовыми товарами, поэтому идут по очереди:
@@ -21,7 +28,7 @@ export default defineConfig({
   reporter: [['list']],
 
   use: {
-    baseURL: 'http://localhost:5195',
+    baseURL: BASE_URL ?? 'http://localhost:5195',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     locale: 'ru-RU',
@@ -50,10 +57,12 @@ export default defineConfig({
     },
   ],
 
-  webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:5195',
-    reuseExistingServer: true,
-    timeout: 60_000,
-  },
+  webServer: BASE_URL
+    ? undefined
+    : {
+        command: 'npm run dev',
+        url: 'http://localhost:5195',
+        reuseExistingServer: true,
+        timeout: 60_000,
+      },
 });

@@ -1,5 +1,5 @@
 import { expect, test as setup, type APIRequestContext, type Page } from '@playwright/test';
-import { ACCOUNTS, login, OWNER_STATE, CASHIER_STATE } from './helpers';
+import { ACCOUNTS, API, login, OWNER_STATE, CASHIER_STATE } from './helpers';
 
 /**
  * Разовый вход перед прогоном и приведение состояния к известному.
@@ -9,8 +9,6 @@ import { ACCOUNTS, login, OWNER_STATE, CASHIER_STATE } from './helpers';
  * Сессия сохраняется в файл и переиспользуется, что заодно убирает из каждого
  * теста три лишние секунды на форму входа.
  */
-
-const API = 'http://localhost:3010/api';
 
 /**
  * Закрывает смену, оставшуюся от прошлого прогона.
