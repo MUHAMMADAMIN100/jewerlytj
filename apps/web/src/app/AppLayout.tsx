@@ -3,22 +3,20 @@ import {
   Ellipsis,
   Globe,
   HandCoins,
-  Moon,
   PackageSearch,
   PackageX,
   Receipt,
   ScanLine,
   Settings,
-  Sun,
   TruckIcon,
   Wallet,
   WifiOff,
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { cn } from '@/shared/lib/cn';
 import { useTranslation, type TranslationKey } from '@/shared/lib/i18n';
-import { useThemeStore } from '@/shared/lib/theme';
+import { useSlidingIndicator } from '@/shared/lib/use-sliding-indicator';
 import { Avatar, BrandMark, Dialog } from '@/shared/ui';
 import { useAuthStore } from '@/entities/auth/model';
 import { useOutOfStockCount } from '@/entities/product/api';
@@ -44,7 +42,7 @@ const OUT_OF_STOCK = '/out-of-stock';
 function OutOfStockBadge({ count }: { count: number | undefined }) {
   if (!count) return null;
   return (
-    <span className="ml-auto min-w-6 rounded-full bg-danger-soft px-1.5 py-0.5 text-center text-xs font-bold leading-none text-danger nums">
+    <span className="relative ml-auto min-w-6 rounded-full bg-danger-soft px-1.5 py-0.5 text-center text-xs font-bold leading-none text-danger nums">
       {count}
     </span>
   );
@@ -106,7 +104,7 @@ function OfflineBanner() {
         'fixed left-1/2 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-40 -translate-x-1/2',
         'flex w-max max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full py-2 pl-3 pr-4',
         'border border-warning/40 bg-surface-raised text-text shadow-float',
-        'animate-in-fade no-print',
+        'animate-dialog-in no-print',
       )}
     >
       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-warning-soft text-warning">
@@ -117,26 +115,6 @@ function OfflineBanner() {
         <span className="hidden text-text-muted sm:inline"> — {t('offlineHint')}</span>
       </span>
     </div>
-  );
-}
-
-function ThemeToggle() {
-  const theme = useThemeStore((state) => state.theme);
-  const toggle = useThemeStore((state) => state.toggle);
-  const { t } = useTranslation();
-
-  return (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={theme === 'dark' ? t('themeLight') : t('themeDark')}
-      className={cn(
-        'flex size-11 cursor-pointer items-center justify-center rounded-full',
-        'text-text-muted transition-colors hover:bg-bg-subtle hover:text-text',
-      )}
-    >
-      {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
-    </button>
   );
 }
 
@@ -159,6 +137,19 @@ export function AppLayout() {
     (location.pathname.startsWith('/shift') ||
       moreItems.some((item) => location.pathname.startsWith(item.to)));
 
+  // Белый «лоток» под выбранным разделом переезжает от пункта к пункту.
+  const sideNavRef = useRef<HTMLElement>(null);
+  const side = useSlidingIndicator(sideNavRef, '[aria-current="page"]', location.pathname);
+  const bottomNavRef = useRef<HTMLElement>(null);
+  const bottom = useSlidingIndicator(
+    bottomNavRef,
+    '[data-nav-pill][data-nav-active="true"]',
+    `${location.pathname}:${moreActive}`,
+  );
+  // Раздел, а не полный путь: подразделы настроек сменяются без анимации
+  // страницы целиком.
+  const section = location.pathname.split('/')[1] ?? '';
+
   // Окно со снимком товара общее и вместе со страницей само не исчезает:
   // переход в другой раздел (кнопка «Назад») и выход закрывают его.
   const closePhoto = usePhotoViewerStore((state) => state.close);
@@ -175,26 +166,38 @@ export function AppLayout() {
           поверх экрана она начинается ниже них и на столько же короче. */}
       <aside
         className={cn(
-          'hidden w-60 shrink-0 flex-col border-r border-border-base/70 bg-surface',
+          'hidden w-64 shrink-0 flex-col border-r border-border-base bg-rail',
           'lg:sticky lg:top-[env(safe-area-inset-top,0px)] lg:flex lg:self-start',
           'lg:h-[calc(100dvh-env(safe-area-inset-top,0px))]',
           'no-print',
         )}
       >
-        <div className="flex items-center gap-3 px-5 py-5">
-          {/* Рядом со знаком — название магазина и подпись. */}
-          <BrandMark className="size-11 shrink-0 drop-shadow-sm" title={t('appName')} />
+        <div className="flex items-center gap-3 px-5 pt-6 pb-5">
+          {/* Рядом со знаком — название магазина антиквой и подпись. */}
+          <BrandMark className="size-11 shrink-0 drop-shadow-[0_4px_10px_oklch(50%_0.06_75/0.18)]" title={t('appName')} />
           <span className="min-w-0">
-            <span className="block font-logo text-sm font-semibold tracking-[0.2em] text-brand-text">
+            <span className="block font-logo text-[15px] font-medium tracking-[0.22em] text-text">
               JEWELRY.TJ
             </span>
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.3em] text-text-faint">
-              {t('appTagline')}
-            </span>
+            <span className="block text-xs text-text-faint">{t('appTagline')}</span>
           </span>
         </div>
 
-        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3">
+        <nav
+          ref={sideNavRef}
+          className="relative flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 pb-3"
+        >
+          {/* Лоток под выбранным разделом: белый, с кромкой шампанского. */}
+          {side.box && (
+            <span
+              aria-hidden
+              className={cn(
+                'pointer-events-none absolute left-3 right-3 rounded-full border border-border-base bg-surface shadow-card',
+                side.ready && 'transition-[top] duration-500 ease-[var(--ease-spring)]',
+              )}
+              style={{ top: side.box.top, height: side.box.height }}
+            />
+          )}
           {items.map((item) => (
             <NavLink
               key={item.to}
@@ -202,26 +205,49 @@ export function AppLayout() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'flex h-12 items-center gap-3 rounded-xl px-3 text-base font-medium transition-colors',
+                  'group relative flex h-11 shrink-0 items-center gap-3 rounded-full px-4 text-[15px] transition-colors duration-200',
                   isActive
-                    ? 'bg-brand-soft font-semibold text-brand-text'
-                    : 'text-text-muted hover:bg-bg-subtle hover:text-text',
+                    ? 'font-semibold text-text'
+                    : 'font-medium text-text-muted hover:bg-surface/60 hover:text-text',
                 )
               }
             >
-              <item.icon className="size-5 shrink-0" aria-hidden />
-              {t(item.labelKey)}
-              {item.to === OUT_OF_STOCK && <OutOfStockBadge count={outOfStock?.count} />}
+              {({ isActive }) => (
+                <>
+                  <item.icon
+                    className={cn(
+                      'relative size-[1.15rem] shrink-0 transition-colors',
+                      isActive ? 'text-brand-text' : 'text-text-faint group-hover:text-text-muted',
+                    )}
+                    strokeWidth={1.75}
+                    aria-hidden
+                  />
+                  <span className="relative">{t(item.labelKey)}</span>
+                  {item.to === OUT_OF_STOCK && <OutOfStockBadge count={outOfStock?.count} />}
+                  {/* Ромбик огранки у выбранного пункта. */}
+                  {isActive && item.to !== OUT_OF_STOCK && (
+                    <span
+                      aria-hidden
+                      className="relative ml-auto size-1.5 rotate-45 rounded-[1px] bg-brand-gradient animate-seal"
+                    />
+                  )}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center justify-between gap-2 border-t border-border-base/70 px-3 py-3">
+        <div className="border-t border-border-base px-3 py-3">
           <NavLink
             to="/shift"
-            className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 transition-colors hover:bg-bg-subtle"
+            className={({ isActive }) =>
+              cn(
+                'flex min-w-0 items-center gap-3 rounded-2xl px-2 py-2 transition-colors',
+                isActive ? 'bg-surface shadow-card' : 'hover:bg-surface/60',
+              )
+            }
           >
-            <Avatar name={user?.fullName ?? '?'} className="size-9 rounded-full text-sm" />
+            <Avatar name={user?.fullName ?? '?'} className="size-9 rounded-full text-sm ring-gold" />
             <span className="min-w-0">
               <span className="block truncate text-sm font-semibold text-text">
                 {user?.fullName}
@@ -229,7 +255,6 @@ export function AppLayout() {
               <span className="block text-xs text-text-faint">{roleLabel}</span>
             </span>
           </NavLink>
-          <ThemeToggle />
         </div>
       </aside>
 
@@ -242,19 +267,39 @@ export function AppLayout() {
             столько же добавляется здесь, иначе кнопки страниц в конце списка
             уходили под панель. */}
         <main className="min-h-0 flex-1 pb-[env(safe-area-inset-bottom,0px)] lg:pb-0">
-          <Outlet />
+          {/* Смена раздела: содержимое мягко поднимается на место. */}
+          <div key={section} className="animate-page">
+            <Outlet />
+          </div>
         </main>
 
         {/* Нижняя навигация телефона: большой палец дотягивается до любой
             вкладки, не перехватывая телефон. */}
         <nav
+          ref={bottomNavRef}
           className={cn(
-            // Стекло: содержимое просвечивает при прокрутке, и панель не
-            // выглядит приклеенной плашкой.
-            'glass fixed inset-x-0 bottom-0 z-30 flex border-t border-border-base/60 pb-inset',
+            // Непрозрачный белый лоток: подписи панели не смешиваются с
+            // прокручиваемым под ней списком.
+            'fixed inset-x-0 bottom-0 z-30 flex border-t border-border-base bg-surface pb-inset',
             'lg:hidden no-print',
           )}
         >
+          {/* Подложка выбранной вкладки переезжает к новой. */}
+          {bottom.box && (
+            <span
+              aria-hidden
+              className={cn(
+                'pointer-events-none absolute rounded-full bg-satin hairline-gold',
+                bottom.ready && 'transition-[left] duration-500 ease-[var(--ease-spring)]',
+              )}
+              style={{
+                left: bottom.box.left,
+                top: bottom.box.top,
+                width: bottom.box.width,
+                height: bottom.box.height,
+              }}
+            />
+          )}
           {mobileItems.map((item) => (
             <NavLink
               key={item.to}
@@ -263,7 +308,8 @@ export function AppLayout() {
               className={({ isActive }) =>
                 cn(
                   'relative flex min-h-16 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5',
-                  'text-[11px] font-semibold transition-colors',
+                  'text-[11px] font-semibold transition-colors duration-200',
+                  // Открытый раздел — старым золотом: и значок, и подпись.
                   isActive ? 'text-brand-text' : 'text-text-faint',
                 )
               }
@@ -271,18 +317,25 @@ export function AppLayout() {
               {({ isActive }) => (
                 <>
                   <span
-                    className={cn(
-                      'relative flex h-8 w-14 items-center justify-center rounded-full transition-colors',
-                      isActive && 'bg-brand-soft',
-                    )}
+                    data-nav-pill
+                    data-nav-active={isActive}
+                    className="relative flex h-8 w-14 items-center justify-center rounded-full"
                   >
-                    <item.icon className="size-6" aria-hidden />
+                    <item.icon
+                      className="size-6 transition-colors"
+                      strokeWidth={isActive ? 2 : 1.75}
+                      aria-hidden
+                    />
                     {item.to === '/' && cartCount > 0 && (
                       <span
                         className={cn(
                           'absolute right-1 -top-1 flex min-w-4 items-center justify-center',
-                          'rounded-full bg-pay-gradient px-1 text-[10px] font-bold text-on-pay shadow-glow-pay',
+                          // Графит, не золото: золотая на кассе только «Оплатить».
+                          'rounded-full bg-ink px-1 text-[10px] font-bold text-on-ink',
+                          // Счётчик «подпрыгивает», когда товар лёг в корзину.
+                          'animate-pop',
                         )}
+                        key={cartCount}
                       >
                         {cartCount}
                       </span>
@@ -303,15 +356,14 @@ export function AppLayout() {
               onClick={() => setMoreOpen(true)}
               className={cn(
                 'relative flex min-h-16 flex-1 cursor-pointer flex-col items-center justify-center gap-0.5',
-                'text-[11px] font-semibold transition-colors',
+                'text-[11px] font-semibold transition-colors duration-200',
                 moreActive ? 'text-brand-text' : 'text-text-faint',
               )}
             >
               <span
-                className={cn(
-                  'relative flex h-8 w-14 items-center justify-center rounded-full transition-colors',
-                  moreActive && 'bg-brand-soft',
-                )}
+                data-nav-pill
+                data-nav-active={moreActive}
+                className="relative flex h-8 w-14 items-center justify-center rounded-full"
               >
                 <Ellipsis className="size-6" aria-hidden />
               </span>
@@ -322,7 +374,7 @@ export function AppLayout() {
 
         {/* Разделы, которым не хватило места в нижней панели. */}
         <Dialog open={moreOpen} onOpenChange={setMoreOpen} title={t('navMore')} size="sm">
-          <nav className="flex flex-col gap-2 pb-2">
+          <nav className="stagger flex flex-col gap-2 pb-2">
             {moreItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -330,14 +382,14 @@ export function AppLayout() {
                 onClick={() => setMoreOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'flex h-14 items-center gap-3 rounded-2xl px-4 text-base font-semibold transition-colors',
+                    'flex h-14 items-center gap-3 rounded-2xl border px-4 text-base font-semibold transition-colors',
                     isActive
-                      ? 'bg-brand-soft text-brand-text'
-                      : 'bg-bg-subtle text-text hover:bg-brand-soft',
+                      ? 'border-brand-2/40 bg-satin text-text'
+                      : 'border-border-base bg-surface text-text hover:border-border-strong',
                   )
                 }
               >
-                <item.icon className="size-5 shrink-0" aria-hidden />
+                <item.icon className="size-5 shrink-0 text-brand-text" strokeWidth={1.75} aria-hidden />
                 {t(item.labelKey)}
                 {item.to === OUT_OF_STOCK && <OutOfStockBadge count={outOfStock?.count} />}
               </NavLink>
@@ -345,18 +397,20 @@ export function AppLayout() {
 
             {/* Смена: на компьютере она под именем внизу боковой панели, а
                 на телефоне иначе было бы не закрыть смену и не выйти. */}
-            <div className="mt-1 border-t border-border-base/70 pt-3">
+            <div className="mt-1 border-t border-border-base pt-3">
               <NavLink
                 to="/shift"
                 onClick={() => setMoreOpen(false)}
                 className={({ isActive }) =>
                   cn(
-                    'flex min-h-16 items-center gap-3 rounded-2xl px-4 py-2 transition-colors',
-                    isActive ? 'bg-brand-soft' : 'bg-bg-subtle hover:bg-brand-soft',
+                    'flex min-h-16 items-center gap-3 rounded-2xl border px-4 py-2 transition-colors',
+                    isActive
+                      ? 'border-brand-2/40 bg-satin'
+                      : 'border-border-base bg-surface hover:border-border-strong',
                   )
                 }
               >
-                <Avatar name={user?.fullName ?? '?'} className="size-10 rounded-full text-base" />
+                <Avatar name={user?.fullName ?? '?'} className="size-10 rounded-full text-base ring-gold" />
                 <span className="min-w-0">
                   <span className="block text-base font-semibold text-text">
                     {t('navShift')}

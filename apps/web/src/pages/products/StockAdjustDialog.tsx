@@ -100,7 +100,7 @@ export function StockAdjustDialog({
       }
     >
       <div className="flex flex-col gap-4">
-        <div className="flex items-baseline justify-between rounded-2xl bg-bg-subtle px-4 py-3">
+        <div className="flex items-baseline justify-between rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
           <span className="text-sm text-text-muted">{t('currentStock')}</span>
           <span className="text-2xl font-bold nums text-text">{product.stock}</span>
         </div>
@@ -157,7 +157,7 @@ export function StockAdjustDialog({
         {movements && movements.length > 0 && (
           <div>
             <p className="mb-2 text-sm font-semibold text-text-muted">{t('stockHistory')}</p>
-            <ul className="divide-y divide-border-base rounded-2xl border border-border-base/70">
+            <ul className="divide-y divide-border-base rounded-2xl border border-border-base">
               {movements.slice(0, 12).map((movement) => (
                 <li key={movement.id} className="flex items-center justify-between gap-3 px-3 py-2">
                   <div className="min-w-0">

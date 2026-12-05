@@ -1,5 +1,6 @@
 import { formatMoney, type Diram } from '@chrono/shared';
 import { cn } from '@/shared/lib/cn';
+import { useCountUp } from '@/shared/lib/use-count-up';
 
 interface MoneyProps {
   value: Diram;
@@ -10,16 +11,21 @@ interface MoneyProps {
   signed?: boolean;
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'hero';
   tone?: 'default' | 'muted' | 'success' | 'warning' | 'danger' | 'brand' | 'pay' | 'inverse';
+  /**
+   * Досчитывать до нового значения, а не перескакивать: итог корзины,
+   * сдача, итоги отчёта. `true` — считать только смену значения, число —
+   * ещё и при первом показе, от этого значения (обычно 0).
+   */
+  animate?: boolean | number;
 }
 
 const SIZES: Record<NonNullable<MoneyProps['size']>, string> = {
   sm: 'text-sm',
   md: 'text-base',
   lg: 'text-xl font-semibold',
-  // Крупные суммы — цифрами обычной ширины, без просветов между ними
-  // (см. .money-display).
-  xl: 'money-display text-[2rem] leading-none font-bold',
-  hero: 'money-display text-[3.25rem] leading-none font-bold',
+  // Крупные суммы — антиквой витрины (см. .money-display).
+  xl: 'money-display text-[2.125rem] leading-none',
+  hero: 'money-display text-[3.5rem] leading-none',
 };
 
 const TONES: Record<NonNullable<MoneyProps['tone']>, string> = {
@@ -30,7 +36,7 @@ const TONES: Record<NonNullable<MoneyProps['tone']>, string> = {
   danger: 'text-danger',
   brand: 'text-brand-text',
   pay: 'text-pay',
-  /** На фирменном градиенте. */
+  /** На золотой подложке. */
   inverse: 'text-on-brand',
 };
 
@@ -47,8 +53,14 @@ export function Money({
   signed = false,
   size = 'md',
   tone = 'default',
+  animate = false,
 }: MoneyProps) {
-  const text = formatMoney(value, { withCurrency: currency });
+  const counted = useCountUp(value, {
+    from: typeof animate === 'number' ? animate : undefined,
+    duration: animate ? 520 : 0,
+  });
+  const shown = animate === false ? value : counted;
+  const text = formatMoney(shown as Diram, { withCurrency: currency });
   const prefix = signed && value > 0 ? '+' : '';
 
   return (

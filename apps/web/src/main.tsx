@@ -10,8 +10,8 @@ import { router } from './app/router';
 import { watchForUpdates } from './app/update-watch';
 import './index.css';
 
-// Тема применяется до первой отрисовки: иначе тёмный интерфейс на мгновение
-// вспыхивает белым, и в полумраке магазина это бьёт по глазам.
+// Тема одна, светлая: здесь только убирается тёмная, сохранённая прежними
+// версиями.
 initTheme();
 document.documentElement.lang = useLanguageStore.getState().language;
 

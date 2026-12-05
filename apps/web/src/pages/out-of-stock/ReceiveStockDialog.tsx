@@ -176,7 +176,7 @@ export function ReceiveStockDialog({
             />
           </div>
 
-          <div className="flex items-baseline justify-between gap-3 border-t border-border-base/70 pt-3">
+          <div className="flex items-baseline justify-between gap-3 border-t border-border-base pt-3">
             <span className="text-base font-semibold text-text-muted">{t('total')}</span>
             <Money value={total} size="xl" />
           </div>

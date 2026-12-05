@@ -2,7 +2,7 @@ import { AlertTriangle, CheckCircle2, Loader2, Printer, RotateCcw, ShoppingCart 
 import type { CreateSaleInput, SaleDto } from '@chrono/shared';
 import { cn } from '@/shared/lib/cn';
 import { useTranslation } from '@/shared/lib/i18n';
-import { Button, Dialog, Money } from '@/shared/ui';
+import { Button, Dialog, GemGlyph, Money } from '@/shared/ui';
 import { useSettings } from '@/entities/settings/api';
 import { useSale } from '@/entities/sale/api';
 import type { CartSnapshot } from '@/features/cart/model';
@@ -84,6 +84,21 @@ export function SaleResultDialog({
       }
     >
       <div className="flex flex-col gap-4">
+        {/* Печать продажи: камень знака «гравируется» золотыми линиями, по
+            нему пробегает отблеск. Один раз на продажу — и сразу видно, что
+            чек закрыт. */}
+        {!failed && (
+          <div className="flex justify-center pt-1" data-testid="sale-seal">
+            <div className="relative flex size-24 items-center justify-center overflow-hidden rounded-full bg-satin hairline-gold shadow-glow-brand animate-seal">
+              <GemGlyph draw className="size-14" strokeWidth={1.1} />
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent animate-glint"
+              />
+            </div>
+          </div>
+        )}
+
         <div
           className={cn(
             'flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold',
@@ -114,13 +129,10 @@ export function SaleResultDialog({
         {/* Сдача — самое важное число на этом экране, поэтому оно крупнее
             итога чека: именно его кассир называет вслух. */}
         {sale.changeGiven !== null && sale.changeGiven > 0 && (
-          <div className="relative flex items-baseline justify-between overflow-hidden rounded-2xl bg-pay-gradient px-5 py-5 shadow-glow-pay">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -right-10 -top-16 size-44 rounded-full bg-white/15 blur-2xl"
-            />
-            <span className="relative text-lg font-bold text-on-pay">{t('change')}</span>
-            <Money value={sale.changeGiven} size="hero" className="relative text-on-pay" />
+          <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-satin px-5 py-5 hairline-gold animate-in-up [animation-delay:0.15s]">
+            <span className="text-lg font-semibold text-brand-text">{t('change')}</span>
+            {/* Сдача досчитывается от нуля — глаз ловит, что число новое. */}
+            <Money value={sale.changeGiven} size="hero" animate={0} />
           </div>
         )}
 
@@ -147,7 +159,8 @@ export function SaleResultDialog({
 
         {!failed && sale.sms && <SmsStatusLine sms={fresh?.sms ?? sale.sms} />}
 
-        <div className="overflow-hidden rounded-2xl border border-border-base/70 shadow-card">
+        {/* Чек — сама бумага, без рамки: окно уже и есть лоток. */}
+        <div className="animate-in-up [animation-delay:0.25s]">
           <ReceiptView sale={sale} settings={settings} />
         </div>
       </div>

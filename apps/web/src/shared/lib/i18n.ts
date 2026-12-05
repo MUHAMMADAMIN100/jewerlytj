@@ -270,7 +270,7 @@ const RU = {
   you: 'Вы',
   loginHint: 'Латиница, цифры, точка, дефис — от 3 символов',
   settingsReceipt: 'Чек и лимиты',
-  settingsAppearanceHint: 'Тема, язык и PIN',
+  settingsAppearanceHint: 'Язык и PIN',
   settingsStoreHint: 'Название, адрес и телефон',
   settingsReceiptHint: 'Подпись в чеке, скидка кассира, порог',
   settingsPaymentsHint: 'Банки после «Безналичный»',
@@ -300,8 +300,6 @@ const RU = {
   passwordChangeHint: 'После смены пароля PIN сбрасывается и его нужно задать заново',
   language: 'Язык',
   theme: 'Оформление',
-  themeLight: 'Светлое',
-  themeDark: 'Тёмное',
 
   // Связь
   offline: 'Нет связи с сервером',
@@ -819,7 +817,7 @@ const TJ: Dictionary = {
   you: 'Шумо',
   loginHint: 'Ҳарфҳои лотинӣ, рақамҳо, нуқта, дефис — аз 3 аломат',
   settingsReceipt: 'Чек ва маҳдудиятҳо',
-  settingsAppearanceHint: 'Мавзӯъ, забон ва PIN',
+  settingsAppearanceHint: 'Забон ва PIN',
   settingsStoreHint: 'Ном, суроға ва телефон',
   settingsReceiptHint: 'Имзо дар чек, тахфифи кассир, ҳад',
   settingsPaymentsHint: 'Бонкҳо пас аз «Ғайринақд»',
@@ -849,8 +847,6 @@ const TJ: Dictionary = {
   passwordChangeHint: 'Пас аз тағйири рамз PIN нест мешавад ва онро аз нав гузоштан лозим аст',
   language: 'Забон',
   theme: 'Намуд',
-  themeLight: 'Равшан',
-  themeDark: 'Торик',
 
   offline: 'Алоқа бо сервер нест',
   offlineHint: 'то барқароршавии алоқа фурӯш сабт намешавад',

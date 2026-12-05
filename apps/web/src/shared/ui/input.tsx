@@ -47,16 +47,19 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            // Поле с заливкой: в покое не спорит с карточкой рамкой, в фокусе
-            // светлеет и получает мягкое фирменное кольцо.
-            'w-full rounded-xl border bg-bg-subtle text-text transition-colors',
-            'placeholder:text-text-faint',
-            'focus:border-brand focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand/15',
+            // Поле — слоновая кость с тонкой кромкой; в фокусе белеет и
+            // получает кромку старого золота с мягким кольцом шампанского.
+            'w-full rounded-xl border bg-bg-subtle/80 text-text',
+            'transition-[background-color,border-color,box-shadow] duration-200',
+            'placeholder:text-text-faint hover:border-border-strong',
+            'focus:border-brand-2 focus:bg-surface-raised focus:outline-none focus:ring-4 focus:ring-brand/30',
             'disabled:cursor-not-allowed disabled:opacity-50',
-            big ? 'h-16 text-2xl font-bold nums' : 'h-12 text-base',
+            big ? 'money-display h-16 text-[1.75rem]' : 'h-12 text-base',
             leading ? 'pl-11' : 'pl-3.5',
             trailing ? 'pr-11' : 'pr-3.5',
-            error ? 'border-danger focus:border-danger focus:ring-danger/20' : 'border-transparent',
+            error
+              ? 'border-danger hover:border-danger focus:border-danger focus:ring-danger/20'
+              : 'border-border-base',
             className,
           )}
           {...props}

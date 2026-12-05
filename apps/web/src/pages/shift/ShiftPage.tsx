@@ -78,7 +78,7 @@ export default function ShiftPage() {
     <div className="mx-auto w-full max-w-2xl p-4 pb-24 lg:p-6">
       <header className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+          <h1 className="title-display text-[2rem] text-text lg:text-[2.5rem]">
             {t('shift')}
           </h1>
           <p className="text-sm text-text-muted">
@@ -126,7 +126,7 @@ export default function ShiftPage() {
           </CardHeader>
 
           <CardBody className="flex flex-col gap-4">
-            <div className="grid grid-cols-2 gap-3">
+            <div className="stagger grid grid-cols-2 gap-3">
               <Stat label={t('salesCount')} value={String(shift.salesCount)} />
               <Stat label={t('revenue')} money={shift.salesTotal} />
               <Stat label={t('cash')} money={shift.cashTotal} />
@@ -149,17 +149,11 @@ export default function ShiftPage() {
               <DebtStat shift={shift} />
             </div>
 
-            {/* Главное число смены — на фирменной карточке: с ним кассир
+            {/* Главное число смены — на атласе шампанского: с ним кассир
                 сверяет ящик. */}
-            <div className="relative flex items-baseline justify-between overflow-hidden rounded-2xl bg-brand-gradient px-5 py-5 shadow-glow-brand">
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -right-10 -top-16 size-44 rounded-full bg-white/15 blur-2xl"
-              />
-              <span className="relative text-base font-semibold text-on-brand/85">
-                {t('expectedCash')}
-              </span>
-              <Money value={shift.expectedCash} size="xl" tone="inverse" className="relative" />
+            <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-satin px-5 py-5 hairline-gold">
+              <span className="text-base font-semibold text-brand-text">{t('expectedCash')}</span>
+              <Money value={shift.expectedCash} size="xl" animate={0} />
             </div>
 
             {/* Контуром, а не сплошным золотом: главное на экране — сумма в
@@ -263,7 +257,7 @@ export default function ShiftPage() {
         }
       >
         <div className="flex flex-col gap-4">
-          <div className="flex items-baseline justify-between rounded-2xl bg-bg-subtle px-4 py-3">
+          <div className="flex items-baseline justify-between rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
             <span className="text-sm text-text-muted">{t('expectedCash')}</span>
             <Money value={shift?.expectedCash ?? 0} size="lg" />
           </div>
@@ -374,7 +368,7 @@ function CashlessStat({ shift }: { shift: ShiftDto }) {
   const { t } = useTranslation();
 
   return (
-    <div className="col-span-2 rounded-2xl bg-bg-subtle px-4 py-3" data-testid="cashless-stat">
+    <div className="col-span-2 rounded-2xl border border-border-base bg-bg/70 px-4 py-3" data-testid="cashless-stat">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-xs font-medium text-text-faint">{t('cashless')}</p>
         <Money value={shift.cashlessTotal} size="lg" />
@@ -407,7 +401,7 @@ function DebtStat({ shift }: { shift: ShiftDto }) {
   if (shift.debtIssued === 0 && shift.debtRepaidCount === 0) return null;
 
   return (
-    <div className="col-span-2 rounded-2xl bg-bg-subtle px-4 py-3" data-testid="debt-stat">
+    <div className="col-span-2 rounded-2xl border border-border-base bg-bg/70 px-4 py-3" data-testid="debt-stat">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-xs font-medium text-text-faint">{t('debtIssued')}</p>
         <Money
@@ -469,7 +463,7 @@ function Stat({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="rounded-2xl bg-bg-subtle px-4 py-3">
+    <div className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
       <p className="text-xs font-medium text-text-faint">{label}</p>
       {money !== undefined ? (
         <Money value={money} size="lg" tone={tone} signed={signed} />

@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "bounce-easing",
+        "value": "var(--ease-spring)",
+        "createdAt": "2026-12-05T10:22:32.912Z",
+        "reason": "user confirmed: owner picked 'Выразительные' motion with dialogs on a spring (пружинка); overshoot kept mild (1.32)"
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "cubic-bezier(0.34, 1.32, 0.64, 1)",
+        "createdAt": "2026-12-05T10:22:33.105Z",
+        "reason": "user confirmed: definition of the owner-requested spring easing token --ease-spring"
+      }
+    ]
+  }
+}

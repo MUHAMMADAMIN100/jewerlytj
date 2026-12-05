@@ -348,11 +348,11 @@ export default function PosPage() {
       {/* Каталог. На телефоне — вкладка, на компьютере — левая колонка. */}
       <section
         className={cn(
-          'flex min-h-0 min-w-0 flex-1 flex-col border-border-base lg:border-r',
+          'flex min-h-0 min-w-0 flex-1 flex-col',
           mobileTab === 'cart' && 'hidden lg:flex',
         )}
       >
-        <div className="flex items-center gap-3 border-b border-border-base bg-surface px-4 py-3 lg:hidden">
+        <div className="flex items-center gap-3 border-b border-border-base bg-surface/80 px-4 py-3 lg:hidden">
           <Button variant="gold" size="md" className="flex-1" onClick={openScanner}>
             <Camera />
             {t('scan')}
@@ -376,12 +376,16 @@ export default function PosPage() {
           // него секция сжимается по содержимому и под кнопкой остаётся
           // пустая полоса.
           'flex min-h-0 w-full min-w-0 flex-1 flex-col lg:w-[26rem] lg:flex-none xl:w-[30rem]',
+          // На компьютере корзина — белая колонка с кромкой шампанского
+          // слева: плоская, чтобы карточки товаров и итог не лежали
+          // карточкой в карточке.
+          'lg:border-l lg:border-border-base lg:bg-surface',
           mobileTab === 'catalog' && 'hidden lg:flex',
         )}
       >
         {/* Штрихкод — главное: сканер золотой; «По фото» — запасной путь
             для товара без этикетки. */}
-        <div className="hidden grid-cols-2 gap-3 border-b border-border-base bg-surface px-4 py-3 lg:grid">
+        <div className="hidden grid-cols-2 gap-3 border-b border-border-base bg-surface px-4 py-4 lg:grid lg:pt-6">
           <Button variant="gold" size="md" block onClick={openScanner}>
             <Camera />
             {t('scan')}
@@ -395,7 +399,7 @@ export default function PosPage() {
       {/* Переключатель «каталог / корзина» на телефоне. */}
       <div
         className={cn(
-          'flex shrink-0 gap-3 border-t border-border-base bg-surface px-4 py-3',
+          'flex shrink-0 gap-3 border-t border-border-base bg-surface/90 px-4 py-3',
           'lg:hidden no-print',
         )}
       >
@@ -422,7 +426,7 @@ export default function PosPage() {
               // подпрыгивает — корзина на телефоне скрыта, а видеть, что
               // скан попал в неё, нужно.
               key={items.reduce((sum, item) => sum + item.quantity, 0)}
-              className="ml-1 rounded-full bg-pay-gradient px-1.5 text-xs font-bold text-on-pay animate-pop"
+              className="ml-1 rounded-full bg-ink px-1.5 text-xs font-bold text-on-ink animate-pop"
             >
               {items.length}
             </span>

@@ -74,17 +74,17 @@ function SectionLink({
       to={`/settings/${section.id}`}
       className={({ isActive }) =>
         cn(
-          'flex min-h-14 items-center gap-3 rounded-2xl px-3 py-2.5 transition-colors',
+          'flex min-h-14 items-center gap-3 rounded-2xl border px-3 py-2.5 transition-[background-color,border-color,box-shadow] duration-200',
           compact
             ? isActive
-              ? 'bg-brand-soft text-brand-text'
-              : 'text-text hover:bg-bg-subtle'
-            : 'border border-border-base/70 bg-surface text-text shadow-card hover:border-brand/40',
+              ? 'border-brand-2/45 bg-satin text-text shadow-card'
+              : 'border-transparent text-text hover:bg-surface/70'
+            : 'border-border-base bg-surface text-text shadow-card hover:border-brand-2/45',
         )
       }
     >
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-text">
-        <Icon className="size-5" aria-hidden />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-border-base bg-surface text-brand-text">
+        <Icon className="size-[1.15rem]" strokeWidth={1.75} aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold">{t(section.title)}</span>
@@ -111,7 +111,7 @@ export default function SettingsPage() {
   if (!section && wide) return <Navigate to="/settings/appearance" replace />;
 
   const title = (
-    <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+    <h1 className="title-display text-[2rem] text-text lg:text-[2.5rem]">
       {t('settings')}
     </h1>
   );
@@ -120,7 +120,7 @@ export default function SettingsPage() {
     return (
       <div className="mx-auto w-full max-w-5xl p-6 pb-24">
         <div className="mb-4">{title}</div>
-        <div className="grid grid-cols-[16rem_minmax(0,1fr)] items-start gap-6">
+        <div className="grid grid-cols-[17rem_minmax(0,1fr)] items-start gap-6">
           <nav
             aria-label={t('settings')}
             className="sticky top-[calc(1.5rem+env(safe-area-inset-top,0px))] flex flex-col gap-1"
@@ -129,7 +129,10 @@ export default function SettingsPage() {
               <SectionLink key={entry.id} section={entry} compact />
             ))}
           </nav>
-          <SectionContent id={section.id} />
+          {/* Раздел сменяется мягким подъёмом — без перезагрузки страницы. */}
+          <div key={section.id} className="animate-in-up">
+            <SectionContent id={section.id} />
+          </div>
         </div>
       </div>
     );
@@ -155,7 +158,7 @@ export default function SettingsPage() {
       ) : (
         <>
           <div className="mb-4">{title}</div>
-          <nav aria-label={t('settings')} className="flex flex-col gap-3">
+          <nav aria-label={t('settings')} className="stagger flex flex-col gap-3">
             {SECTIONS.map((entry) => (
               <SectionLink key={entry.id} section={entry} />
             ))}

@@ -73,9 +73,9 @@ export default function OrdersPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+          <h1 className="title-display text-[2rem] text-text lg:text-[2.5rem]">
             {t('orders')}
           </h1>
           <Button
@@ -112,7 +112,7 @@ export default function OrdersPage() {
         </div>
       </header>
 
-      <div className="flex flex-1 flex-col gap-4 p-4 pb-24">
+      <div className="flex flex-1 flex-col gap-4 p-4 pb-24 lg:p-6">
         {data && data.total > 0 && (
           <p className="text-sm text-text-muted" data-testid="orders-found">
             {countLabel(data.total, language, {
@@ -146,7 +146,7 @@ export default function OrdersPage() {
           <ul
             aria-busy={stale}
             className={cn(
-              'flex flex-col gap-3 transition-opacity duration-150',
+              'stagger flex flex-col gap-3 transition-opacity duration-150',
               stale && 'pointer-events-none opacity-40',
             )}
           >
@@ -202,7 +202,7 @@ function OrderRow({ order, onOpen }: { order: OrderDto; onOpen: () => void }) {
     >
       <Card
         className={cn(
-          'flex items-center gap-3 px-4 py-3 transition-all hover:border-brand/40 hover:shadow-raised',
+          'flex items-center gap-3 px-4 py-3 transition-all hover:border-brand-2/45 hover:shadow-raised',
           order.status === 'CANCELED' && 'opacity-60',
         )}
       >

@@ -6,7 +6,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        'rounded-2xl border border-border-base/70 bg-surface shadow-card',
+        'rounded-[1.25rem] border border-border-base bg-surface shadow-card',
         className,
       )}
       {...props}
@@ -18,7 +18,7 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        'flex items-center justify-between gap-3 border-b border-border-base/70 px-4 py-3',
+        'flex items-center justify-between gap-3 border-b border-border-base/80 px-5 py-3.5',
         className,
       )}
       {...props}
@@ -29,21 +29,21 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
 export function CardTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h2
-      className={cn('font-display text-xl leading-tight font-semibold tracking-[-0.01em] text-text', className)}
+      className={cn('title-serif text-[1.25rem] text-text', className)}
       {...props}
     />
   );
 }
 
 export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('p-4', className)} {...props} />;
+  return <div className={cn('p-4 sm:p-5', className)} {...props} />;
 }
 
 type BadgeTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
 
 const BADGE_TONES: Record<BadgeTone, string> = {
   neutral: 'bg-bg-subtle text-text-muted border-border-base',
-  brand: 'bg-brand-soft text-brand-text border-transparent',
+  brand: 'bg-brand-soft text-brand-text border-brand/60',
   success: 'bg-success-soft text-success border-transparent',
   warning: 'bg-warning-soft text-warning border-transparent',
   danger: 'bg-danger-soft text-danger border-transparent',
@@ -89,15 +89,15 @@ export function EmptyState({
         className,
       )}
     >
-      {/* Иконка в мягком круге: пустой экран выглядит задуманным, а не
-          сломанным. */}
+      {/* Иконка в атласном круге с кромкой шампанского: пустой экран
+          выглядит задуманным, а не сломанным. */}
       {icon && (
-        <div className="flex size-20 items-center justify-center rounded-full bg-brand-soft text-brand-text [&_svg]:size-9">
+        <div className="flex size-20 items-center justify-center rounded-full bg-satin text-brand-text hairline-gold animate-seal [&_svg]:size-8 [&_svg]:stroke-[1.5]">
           {icon}
         </div>
       )}
       <div className="space-y-1">
-        <p className="text-base font-semibold text-text">{title}</p>
+        <p className="title-serif text-lg text-text">{title}</p>
         {hint && <p className="max-w-xs text-sm text-text-muted">{hint}</p>}
       </div>
       {action}
@@ -114,7 +114,7 @@ export function EmptyState({
 export function Skeleton({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('animate-pulse rounded-xl bg-bg-subtle', className)}
+      className={cn('shimmer rounded-xl', className)}
       aria-hidden
       {...props}
     />

@@ -12,8 +12,9 @@ import { cn } from '@/shared/lib/cn';
  */
 const buttonVariants = cva(
   cn(
-    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl',
-    'font-semibold transition-all duration-150 select-none cursor-pointer',
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full',
+    'font-semibold select-none cursor-pointer',
+    'transition-[background-color,border-color,color,box-shadow,transform,filter] duration-200 ease-[var(--ease-out-quick)]',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
     'disabled:pointer-events-none disabled:opacity-45',
     // Лёгкое вдавливание при нажатии: на телефоне это единственная обратная
@@ -24,29 +25,33 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Главные действия — с градиентом и цветным свечением: на экране их
-        // одно-два, и глаз находит их сразу.
-        primary: 'bg-brand-gradient text-on-brand shadow-glow-brand hover:brightness-105',
-        // Оплата — самое яркое золото с бегущим бликом: одно главное пятно
+        // Главное действие окна — графит, как чернила на ценнике: на светлой
+        // витрине его видно сразу, а золото остаётся за оплатой.
+        primary: cn(
+          'bg-ink text-on-ink shadow-[0_1px_0_oklch(100%_0_0/0.12)_inset,0_8px_18px_-10px_oklch(25%_0.02_65/0.6)]',
+          'hover:bg-ink-hover hover:-translate-y-px',
+        ),
+        // Оплата — самое богатое золото с одним бликом при появлении: одно главное пятно
         // на экране кассы.
         pay: cn(
-          'shine bg-pay-gradient text-on-pay shadow-glow-pay hover:brightness-105',
-          'text-lg font-extrabold tracking-tight',
-          'disabled:shadow-none',
+          'shine bg-pay-gradient text-on-pay shadow-glow-pay hover:brightness-[1.04] hover:-translate-y-px',
+          'text-lg font-bold tracking-tight',
+          'disabled:shadow-none disabled:saturate-50',
         ),
+        // Белый лоток с кромкой шампанского.
         secondary: cn(
           'bg-surface-raised text-text border border-border-base shadow-card',
-          'hover:border-border-strong',
+          'hover:border-border-strong hover:shadow-raised',
         ),
-        // Золотой контур — второстепенные действия и выбранная вкладка: бренд
-        // виден, но сплошное золото остаётся за главным действием экрана.
+        // Золотой контур — второстепенные фирменные действия: бренд виден,
+        // но сплошное золото остаётся за оплатой.
         gold: cn(
-          'border border-brand/55 bg-surface-raised text-brand-text shadow-card',
-          'hover:border-brand hover:bg-brand-soft',
+          'border border-brand-2/55 bg-surface-raised text-brand-text shadow-card',
+          'hover:border-brand-2 hover:bg-brand-soft',
         ),
         ghost: 'text-text-muted hover:bg-bg-subtle hover:text-text',
         danger: 'bg-danger text-on-danger hover:bg-danger-hover',
-        dangerSoft: 'bg-danger-soft text-danger hover:brightness-110',
+        dangerSoft: 'bg-danger-soft text-danger hover:bg-danger/12',
         outline: 'border border-border-strong text-text hover:bg-bg-subtle',
       },
       size: {

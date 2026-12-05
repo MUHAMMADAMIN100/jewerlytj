@@ -81,7 +81,7 @@ export function ScannedProductDialog({
               zoomable
             />
             <div className="min-w-0 flex-1">
-              <p className="font-display text-2xl leading-tight font-semibold tracking-[-0.01em] wrap-break-word text-text">
+              <p className="title-serif text-[1.5rem] wrap-break-word text-text">
                 {pickName(product)}
               </p>
               <p className="mt-0.5 truncate text-sm text-text-faint">
@@ -92,9 +92,9 @@ export function ScannedProductDialog({
           </div>
 
           {/* Цена — то, ради чего чаще всего и сканируют. */}
-          <div className="hairline-gold flex items-baseline justify-between gap-3 rounded-2xl bg-brand-soft px-4 py-3">
+          <div className="hairline-gold flex items-baseline justify-between gap-3 rounded-2xl bg-satin px-4 py-3">
             <span className="text-sm font-medium text-text-muted">{t('sellPrice')}</span>
-            <Money value={product.price} size="xl" tone="brand" currency />
+            <Money value={product.price} size="xl" currency />
           </div>
 
           <dl className="grid grid-cols-2 gap-3">

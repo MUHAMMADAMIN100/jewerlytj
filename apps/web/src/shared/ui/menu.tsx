@@ -27,8 +27,8 @@ export const MenuContent = forwardRef<
         collisionBoundary={safeAreaBoundary()}
         // Не под нижней навигацией и не под окнами.
         className={cn(
-          'z-50 min-w-44 rounded-2xl border border-border-base/70 bg-surface-raised p-1.5 shadow-float',
-          'animate-in-fade',
+          'z-50 min-w-44 rounded-2xl border border-border-base bg-surface-raised p-1.5 shadow-float',
+          'animate-pop-in',
           className,
         )}
         {...props}
@@ -50,7 +50,7 @@ export const MenuItem = forwardRef<
         '[&_svg]:size-5 [&_svg]:shrink-0',
         tone === 'danger'
           ? 'text-danger data-[highlighted]:bg-danger-soft'
-          : 'text-text data-[highlighted]:bg-bg-subtle',
+          : 'text-text data-[highlighted]:bg-brand-soft',
         className,
       )}
       {...props}

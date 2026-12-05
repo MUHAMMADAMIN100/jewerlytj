@@ -46,8 +46,11 @@ export function Dialog({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay
           className={cn(
-            'fixed inset-0 z-50 bg-overlay backdrop-blur-[2px]',
-            'data-[state=open]:animate-in-fade',
+            // Затемнение тёплое и лёгкое: витрина остаётся видна под окном.
+            'fixed inset-0 z-50 bg-overlay backdrop-blur-[3px]',
+            // Гаснет плавно, но клики уже пропускает: кассир не ждёт анимацию.
+            'data-[state=open]:animate-in-fade data-[state=closed]:animate-out-fade',
+            'data-[state=closed]:pointer-events-none',
           )}
         />
         <DialogPrimitive.Content
@@ -69,8 +72,9 @@ export function Dialog({
                 : undefined
           }
           className={cn(
-            'fixed z-50 flex flex-col bg-surface shadow-float',
-            'border border-border-base/60',
+            // Скругления держит само окно: подвал с подложкой не выходит углами.
+            'fixed z-50 flex flex-col overflow-hidden bg-surface shadow-float',
+            'border border-border-base',
             'focus:outline-none',
             // Высокое окно не заходит под строку телефона с часами: крестик в
             // его шапке остался бы под ней, и окно было бы не закрыть.
@@ -79,13 +83,13 @@ export function Dialog({
                 cn(
                   'inset-x-4 top-1/2 -translate-y-1/2 rounded-3xl',
                   'max-h-[min(85dvh,calc(100dvh-2*env(safe-area-inset-top,0px)-1.5rem))]',
-                  'data-[state=open]:animate-in-fade',
+                  'data-[state=open]:animate-dialog-in',
                 )
               : // Телефон: лист снизу на всю ширину.
                 cn(
                   'inset-x-0 bottom-0 rounded-t-3xl',
                   'max-h-[min(92dvh,calc(100dvh-env(safe-area-inset-top,0px)-0.75rem))]',
-                  'data-[state=open]:animate-sheet-up sm:data-[state=open]:animate-in-fade',
+                  'data-[state=open]:animate-sheet-up sm:data-[state=open]:animate-dialog-in',
                 ),
             // Компьютер: окно по центру.
             'sm:inset-x-auto sm:bottom-auto sm:top-1/2 sm:left-1/2',
@@ -102,9 +106,9 @@ export function Dialog({
             />
           )}
 
-          <div className="flex items-start justify-between gap-4 border-b border-border-base/70 px-5 py-4">
+          <div className="flex items-start justify-between gap-4 border-b border-border-base/80 px-5 pt-5 pb-4">
             <div className="min-w-0">
-              <DialogPrimitive.Title className="font-display text-2xl leading-tight font-semibold tracking-[-0.01em] text-text">
+              <DialogPrimitive.Title className="title-serif text-[1.5rem] text-text">
                 {title}
               </DialogPrimitive.Title>
               {description ? (
@@ -121,7 +125,9 @@ export function Dialog({
             <DialogPrimitive.Close
               className={cn(
                 'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full',
-                'bg-bg-subtle text-text-muted transition-colors hover:bg-border-base hover:text-text',
+                'border border-border-base bg-surface-raised text-text-muted',
+                'transition-[color,border-color,rotate] duration-300 ease-[var(--ease-out-quick)]',
+                'hover:rotate-90 hover:border-border-strong hover:text-text',
               )}
               // Метка отличается от кнопки «Закрыть» в подвале окна: иначе
               // на экране два разных действия с одинаковым именем, и
@@ -135,7 +141,7 @@ export function Dialog({
           <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
 
           {footer && (
-            <div className="border-t border-border-base/70 px-5 py-4 pb-safe">{footer}</div>
+            <div className="border-t border-border-base/80 bg-bg/60 px-5 py-4 pb-safe">{footer}</div>
           )}
         </DialogPrimitive.Content>
       </DialogPrimitive.Portal>

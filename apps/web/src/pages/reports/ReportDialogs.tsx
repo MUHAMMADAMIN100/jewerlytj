@@ -58,7 +58,7 @@ function Comparison({ current, previous }: { current: number; previous: number |
   if (previous === undefined) return <Skeleton className="h-14 w-full rounded-2xl" />;
   if (previous === 0) {
     return (
-      <p className="rounded-2xl bg-bg-subtle px-4 py-3 text-sm text-text-muted">
+      <p className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3 text-sm text-text-muted">
         {t('reportNoCompare')}
       </p>
     );
@@ -137,18 +137,18 @@ export function MetricDialog({
       centered
     >
       <div className="flex flex-col gap-4" data-testid="metric-details">
-        <div className="hairline-gold flex items-baseline justify-between rounded-2xl bg-brand-soft px-4 py-3">
+        <div className="hairline-gold flex items-baseline justify-between rounded-2xl bg-satin px-4 py-3">
           <span className="text-sm font-medium text-text-muted">{titles[metric]}</span>
           {metric === 'salesCount' ? (
             <span className="money-display text-[2rem] leading-none font-bold text-brand-text">
               {summary.salesCount}
             </span>
           ) : (
-            <Money value={currentValue[metric]} size="xl" tone="brand" currency />
+            <Money value={currentValue[metric]} size="xl" currency />
           )}
         </div>
 
-        <div className="rounded-2xl bg-bg-subtle px-4 py-1">
+        <div className="rounded-2xl border border-border-base bg-bg/70 px-4 py-1">
           {metric === 'revenue' && (
             <>
               <Line label={t('reportGross')} money={gross} />
@@ -239,14 +239,14 @@ export function ExpensesDialog({
       }
     >
       <div className="flex flex-col gap-4" data-testid="expense-details">
-        <div className="rounded-2xl bg-bg-subtle px-4 py-1">
+        <div className="rounded-2xl border border-border-base bg-bg/70 px-4 py-1">
           <Line label={t('profitFromSales')} money={summary.profit} />
           <Line label={t('expenses')} money={expenses.total} sign="−" />
           <Line label={t('netProfit')} money={summary.netProfit} total />
         </div>
 
         {expenses.byCategory.length === 0 ? (
-          <p className="rounded-2xl bg-bg-subtle px-4 py-3 text-sm text-text-muted">
+          <p className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3 text-sm text-text-muted">
             {t('expenseNone')}
           </p>
         ) : (
@@ -254,7 +254,7 @@ export function ExpensesDialog({
             <p className="mb-2 text-sm font-semibold text-text-muted">{t('expensesByCategory')}</p>
             <ul className="flex flex-col gap-3">
               {expenses.byCategory.map((row) => (
-                <li key={row.categoryId} className="rounded-2xl bg-bg-subtle px-4 py-3">
+                <li key={row.categoryId} className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="min-w-0 truncate font-semibold text-text">
                       {categoryLabel(row, t)}
@@ -322,7 +322,7 @@ export function PaymentsDialog({
           <li
             key={slice.key}
             className={cn(
-              'rounded-2xl bg-bg-subtle px-4 py-3',
+              'rounded-2xl border border-border-base bg-bg/70 px-4 py-3',
               slice.key === focus && 'hairline-gold bg-brand-soft',
             )}
           >
@@ -381,7 +381,7 @@ export function PaymentsDialog({
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="rounded-2xl bg-bg-subtle px-4 py-3">
+    <div className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
       <p className="text-xs font-medium text-text-faint">{label}</p>
       <div className="mt-0.5 text-[15px] font-semibold text-text">{children}</div>
     </div>
@@ -504,13 +504,13 @@ export function DayDialog({ date, onClose }: { date: string | null; onClose: () 
           <EmptyState title={t('reportDayEmpty')} />
         ) : (
           <>
-            <div className="hairline-gold flex items-baseline justify-between rounded-2xl bg-brand-soft px-4 py-3">
+            <div className="hairline-gold flex items-baseline justify-between rounded-2xl bg-satin px-4 py-3">
               <span className="text-sm font-medium text-text-muted">
                 {t('reportChecks')}: {counted.length}
               </span>
               <Money value={total} size="lg" tone="brand" currency />
             </div>
-            <ul className="divide-y divide-border-base rounded-2xl border border-border-base/70">
+            <ul className="divide-y divide-border-base rounded-2xl border border-border-base">
               {sales.map((sale) => (
                 <li
                   key={sale.id}

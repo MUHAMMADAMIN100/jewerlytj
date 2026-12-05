@@ -1,7 +1,7 @@
 import * as SelectPrimitive from '@radix-ui/react-select';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import { Check, ChevronDown } from 'lucide-react';
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 import { safeAreaBoundary } from '@/shared/lib/safe-area';
 
@@ -52,9 +52,10 @@ export function Select({
           aria-label={label ? undefined : ariaLabel}
           className={cn(
             'flex h-12 w-full cursor-pointer items-center justify-between gap-2 rounded-xl',
-            'border border-transparent bg-bg-subtle px-3.5 text-base text-text',
-            'transition-colors hover:border-border-strong',
-            'focus:border-brand focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand/15',
+            'border border-border-base bg-bg-subtle/80 px-3.5 text-base text-text',
+            'transition-[background-color,border-color,box-shadow] duration-200 hover:border-border-strong',
+            'focus:border-brand-2 focus:bg-surface-raised focus:outline-none focus:ring-4 focus:ring-brand/30',
+            'data-[state=open]:border-brand-2 data-[state=open]:bg-surface-raised',
             'disabled:cursor-not-allowed disabled:opacity-50',
             'data-[placeholder]:text-text-faint',
             className,
@@ -66,7 +67,7 @@ export function Select({
             <SelectPrimitive.Value placeholder={placeholder} />
           </span>
           <SelectPrimitive.Icon>
-            <ChevronDown className="size-4 text-text-faint" />
+            <ChevronDown className="size-4 text-text-faint transition-transform duration-300 in-data-[state=open]:rotate-180" />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
 
@@ -82,8 +83,8 @@ export function Select({
             className={cn(
               'z-50 max-h-[min(18rem,var(--radix-select-content-available-height))]',
               'min-w-[var(--radix-select-trigger-width)] overflow-hidden',
-              'rounded-2xl border border-border-base/70 bg-surface-raised shadow-float',
-              'animate-in-fade',
+              'rounded-2xl border border-border-base bg-surface-raised shadow-float',
+              'animate-pop-in',
             )}
           >
             <SelectPrimitive.Viewport className="p-1">
@@ -94,7 +95,8 @@ export function Select({
                   className={cn(
                     'relative flex h-11 cursor-pointer select-none items-center rounded-xl',
                     'pl-3 pr-9 text-base text-text outline-none',
-                    'data-[highlighted]:bg-brand-soft data-[highlighted]:text-brand-text',
+                    'transition-colors duration-150',
+                    'data-[highlighted]:bg-brand-soft data-[state=checked]:font-semibold',
                   )}
                 >
                   {/* Выбранный пункт Radix показывает в поле этой же разметкой. */}
@@ -108,8 +110,8 @@ export function Select({
                       </span>
                     )}
                   </SelectPrimitive.ItemText>
-                  <SelectPrimitive.ItemIndicator className="absolute right-3">
-                    <Check className="size-4" />
+                  <SelectPrimitive.ItemIndicator className="absolute right-3 text-brand-text">
+                    <Check className="size-4 animate-pop" />
                   </SelectPrimitive.ItemIndicator>
                 </SelectPrimitive.Item>
               ))}
@@ -156,14 +158,16 @@ export function Switch({
         onCheckedChange={onCheckedChange}
         disabled={disabled}
         className={cn(
-          'relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors',
+          'relative h-7 w-12 shrink-0 cursor-pointer rounded-full transition-colors duration-300',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
-          'data-[state=checked]:bg-brand-gradient data-[state=unchecked]:bg-border-strong',
+          'data-[state=checked]:bg-toggle-on data-[state=unchecked]:bg-toggle-off',
+          'shadow-[inset_0_1px_2px_oklch(30%_0.03_70/0.18)]',
         )}
       >
         <SwitchPrimitive.Thumb
           className={cn(
-            'block size-6 rounded-full bg-white shadow-md transition-transform',
+            'block size-6 rounded-full bg-white shadow-[0_1px_3px_oklch(30%_0.03_70/0.3)]',
+            'transition-transform duration-300 ease-[var(--ease-spring)]',
             'translate-x-0.5 data-[state=checked]:translate-x-[1.375rem]',
           )}
         />
@@ -172,7 +176,12 @@ export function Switch({
   );
 }
 
-/** Группа кнопок-переключателей: период отчёта, способ оплаты, тип скидки. */
+/**
+ * Группа кнопок-переключателей: период отчёта, способ оплаты, тип скидки.
+ *
+ * Выбранное отмечает белая «подушечка», которая переезжает под нажатый
+ * вариант, как кольцо по лотку: видно, откуда и куда сменился выбор.
+ */
 export function SegmentedControl<T extends string>({
   value,
   onChange,
@@ -186,14 +195,53 @@ export function SegmentedControl<T extends string>({
   className?: string;
   size?: 'sm' | 'md';
 }) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [thumb, setThumb] = useState<{ left: number; width: number } | null>(null);
+  // Первое положение ставится без анимации: подушечка не должна выезжать из
+  // левого края при открытии экрана.
+  const [ready, setReady] = useState(false);
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+
+    const measure = () => {
+      const active = list.querySelector<HTMLElement>('[aria-selected="true"]');
+      setThumb(active ? { left: active.offsetLeft, width: active.offsetWidth } : null);
+    };
+    measure();
+
+    // Ширина меняется с окном и шрифтом — подушечка следует за кнопкой.
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [value, options.length]);
+
+  useEffect(() => {
+    if (!thumb || ready) return;
+    const frame = requestAnimationFrame(() => setReady(true));
+    return () => cancelAnimationFrame(frame);
+  }, [thumb, ready]);
+
   return (
     <div
+      ref={listRef}
       role="tablist"
       className={cn(
-        'inline-flex w-full items-center gap-1 rounded-full bg-bg-subtle p-1',
+        'relative inline-flex w-full items-center gap-1 rounded-full border border-border-base bg-bg-subtle/80 p-1',
         className,
       )}
     >
+      {thumb && (
+        <span
+          aria-hidden
+          className={cn(
+            'absolute top-1 bottom-1 rounded-full bg-surface-raised shadow-card hairline-gold',
+            ready && 'transition-[left,width] duration-500 ease-[var(--ease-spring)]',
+          )}
+          style={{ left: thumb.left, width: thumb.width }}
+        />
+      )}
       {options.map((option) => {
         const active = option.value === value;
         return (
@@ -204,11 +252,11 @@ export function SegmentedControl<T extends string>({
             aria-selected={active}
             onClick={() => onChange(option.value)}
             className={cn(
-              'flex-1 cursor-pointer rounded-full font-semibold transition-all duration-150',
+              'relative flex-1 cursor-pointer rounded-full font-semibold transition-colors duration-200',
               size === 'sm' ? 'h-9 px-2 text-sm' : 'h-11 px-3 text-base',
-              active
-                ? 'bg-surface-raised text-text shadow-card'
-                : 'text-text-muted hover:text-text',
+              active ? 'text-text' : 'text-text-muted hover:text-text',
+              // До первого замера выбранное держит свой фон само.
+              active && !thumb && 'bg-surface-raised shadow-card',
             )}
           >
             {option.label}

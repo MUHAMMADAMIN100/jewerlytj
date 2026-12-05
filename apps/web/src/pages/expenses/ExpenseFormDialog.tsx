@@ -316,7 +316,7 @@ export function ExpenseFormDialog({
 
           {cashLeft !== null && (
             <div
-              className="flex items-baseline justify-between gap-3 rounded-2xl bg-bg-subtle px-4 py-3"
+              className="flex items-baseline justify-between gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-3"
               data-testid="expense-cash-left"
             >
               <span className="text-sm text-text-muted">{t('expenseCashLeft')}</span>

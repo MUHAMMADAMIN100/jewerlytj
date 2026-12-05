@@ -383,14 +383,12 @@ test.describe('Владелец', () => {
     await expect(page.getByLabel('Телефон')).toHaveValue(value, { timeout: 15_000 });
   });
 
-  test('переключение темы и языка работает', async ({ page }) => {
+  test('оформление одно, светлое; переключение языка работает', async ({ page }) => {
     await page.goto('/settings/appearance');
 
-    await page.getByRole('tab', { name: 'Светлое' }).click();
+    // Тёмной темы больше нет: ни переключателя, ни класса на странице.
+    await expect(page.getByRole('tab', { name: 'Тёмное' })).toHaveCount(0);
     await expect(page.locator('html')).not.toHaveClass(/dark/);
-
-    await page.getByRole('tab', { name: 'Тёмное' }).click();
-    await expect(page.locator('html')).toHaveClass(/dark/);
 
     await page.getByRole('tab', { name: 'Тоҷикӣ' }).click();
     await expect(page.getByRole('heading', { name: 'Танзимот' })).toBeVisible();

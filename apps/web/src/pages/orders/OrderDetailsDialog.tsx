@@ -190,7 +190,7 @@ export function OrderDetailsDialog({
           }
         >
           <div className="flex flex-col gap-3" data-testid="confirm-cancel-order-dialog">
-            <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-bg-subtle px-4 py-3">
+            <div className="flex items-baseline justify-between gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
               <span className="text-sm text-text-muted">{order.customerName}</span>
               <Money value={order.total} size="lg" currency />
             </div>
@@ -236,14 +236,14 @@ function OrderBody({ order }: { order: OrderDto }) {
       )}
 
       {order.status === 'CANCELED' && order.canceledAt && (
-        <p className="rounded-2xl bg-bg-subtle px-4 py-3 text-sm text-text-muted">
+        <p className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3 text-sm text-text-muted">
           {t('orderStatusCanceled')} {dateTime(order.canceledAt)}
           {order.canceledByName && ` · ${t('receiptCanceledBy')}: ${order.canceledByName}`}
         </p>
       )}
 
       {/* Клиент: имя, телефон ссылкой для звонка, адрес и комментарий. */}
-      <div className="flex flex-col gap-2 rounded-2xl border border-border-base/70 bg-surface px-4 py-3">
+      <div className="flex flex-col gap-2 rounded-2xl border border-border-base bg-surface px-4 py-3">
         <p className="flex items-center gap-2 text-[15px] font-semibold text-text">
           <UserRound className="size-4 shrink-0 text-text-faint" aria-hidden />
           {order.customerName}
@@ -269,7 +269,7 @@ function OrderBody({ order }: { order: OrderDto }) {
         )}
       </div>
 
-      <ul className="flex flex-col divide-y divide-border-base rounded-2xl border border-border-base/70 bg-surface">
+      <ul className="flex flex-col divide-y divide-border-base rounded-2xl border border-border-base bg-surface">
         {order.items.map((item) => (
           <li key={item.id} className="flex items-center justify-between gap-3 px-4 py-2.5">
             <span className="min-w-0">
@@ -286,7 +286,7 @@ function OrderBody({ order }: { order: OrderDto }) {
         ))}
       </ul>
 
-      <div className="flex flex-col gap-1 rounded-2xl bg-bg-subtle px-4 py-3">
+      <div className="flex flex-col gap-1 rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
         {order.discount > 0 && (
           <>
             <div className="flex justify-between text-sm text-text-muted">
@@ -420,7 +420,7 @@ function SoldReceiptDialog({
           </div>
         )}
         {current.sms && <SmsStatusLine sms={current.sms} />}
-        <div className="overflow-hidden rounded-2xl border border-border-base/70 shadow-card">
+        <div className="overflow-hidden rounded-2xl border border-border-base shadow-card">
           <ReceiptView sale={current} settings={settings} />
         </div>
       </div>
@@ -457,7 +457,7 @@ function ReceiptOfOrder({
     >
       {sale ? (
         <div className="flex flex-col gap-3">
-          <div className="overflow-hidden rounded-2xl border border-border-base/70 shadow-card">
+          <div className="overflow-hidden rounded-2xl border border-border-base shadow-card">
             <ReceiptView sale={sale} settings={settings} />
           </div>
           {sale.sms && <SmsStatusLine sms={sale.sms} />}

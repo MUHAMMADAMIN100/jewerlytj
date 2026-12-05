@@ -3,7 +3,6 @@ import { KeyRound } from 'lucide-react';
 import { describeError } from '@/shared/api/client';
 import { cn } from '@/shared/lib/cn';
 import { useTranslation } from '@/shared/lib/i18n';
-import { useThemeStore } from '@/shared/lib/theme';
 import {
   Button,
   Card,
@@ -19,7 +18,7 @@ import { useAuthStore } from '@/entities/auth/model';
 import { useSetOwnPin } from '@/entities/settings/api';
 
 /**
- * Личное оформление: тема, язык и свой PIN.
+ * Личное оформление: язык и свой PIN. Тема у кассы одна — светлая.
  *
  * Это единственное, что в настройках доступно кассиру. Страница настроек
  * целиком для него закрыта, поэтому карточка показывается ещё и на экране
@@ -27,8 +26,6 @@ import { useSetOwnPin } from '@/entities/settings/api';
  */
 export function AppearanceCard() {
   const { t, language, setLanguage } = useTranslation();
-  const theme = useThemeStore((state) => state.theme);
-  const setTheme = useThemeStore((state) => state.setTheme);
 
   const hasPin = useAuthStore((state) => state.user?.hasPin ?? false);
   const refreshProfile = useAuthStore((state) => state.refreshProfile);
@@ -56,15 +53,6 @@ export function AppearanceCard() {
         <CardTitle>{t('theme')}</CardTitle>
       </CardHeader>
       <CardBody className="flex flex-col gap-3">
-        <SegmentedControl
-          value={theme}
-          onChange={setTheme}
-          options={[
-            { value: 'light', label: t('themeLight') },
-            { value: 'dark', label: t('themeDark') },
-          ]}
-        />
-
         <SegmentedControl
           value={language}
           onChange={setLanguage}
@@ -110,10 +98,10 @@ export function AppearanceCard() {
               <span
                 key={index}
                 className={cn(
-                  'size-4 rounded-full transition-all',
+                  'size-4 rotate-45 rounded-[3px] transition-all duration-300 ease-[var(--ease-spring)]',
                   index < newPin.length
                     ? 'scale-110 bg-brand-gradient shadow-glow-brand'
-                    : 'bg-border-strong',
+                    : 'border border-border-strong bg-surface',
                 )}
               />
             ))}

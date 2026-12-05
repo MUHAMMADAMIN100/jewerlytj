@@ -160,7 +160,7 @@ export function RecognizeDialog({
 
         {stage.kind === 'working' && (
           <div
-            className="flex items-center justify-center gap-3 rounded-2xl bg-bg-subtle px-4 py-5 text-sm font-semibold text-text-muted"
+            className="flex items-center justify-center gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-5 text-sm font-semibold text-text-muted"
             role="status"
           >
             <Loader2 className="size-5 shrink-0 animate-spin" aria-hidden />
@@ -173,7 +173,7 @@ export function RecognizeDialog({
         )}
 
         {stage.kind === 'no-photos' && (
-          <p className="flex gap-3 rounded-2xl bg-bg-subtle px-4 py-4 text-sm text-text">
+          <p className="flex gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-4 text-sm text-text">
             <ImageOff className="mt-0.5 size-5 shrink-0 text-text-muted" aria-hidden />
             {t('recognizeNoPhotos')}
           </p>
@@ -212,7 +212,7 @@ export function RecognizeDialog({
                         'disabled:cursor-not-allowed disabled:opacity-50',
                         position === 0 && !unsure
                           ? 'border-brand bg-brand-soft'
-                          : 'border-border-base/70 bg-surface hover:border-brand/40',
+                          : 'border-border-base bg-surface hover:border-brand-2/45',
                       )}
                     >
                       {/* Фото, которое ближе всего к снимку: кассиру проще сверить. */}

@@ -79,7 +79,7 @@ export function ProductPicker({
 
   return (
     <div className={cn('flex min-h-0 flex-col', className)}>
-      <div className="flex flex-col gap-3 border-b border-border-base bg-surface p-4">
+      <div className="flex flex-col gap-3 border-b border-border-base bg-surface/80 p-4 lg:border-none lg:bg-transparent lg:px-6 lg:pt-6 lg:pb-2">
         <div className="flex items-center gap-3">
           <SearchField value={rawSearch} onValueChange={setRawSearch} className="min-w-0 flex-1" />
           {searchAddon}
@@ -113,7 +113,7 @@ export function ProductPicker({
         )}
       >
         {isLoading ? (
-          <div className="flex flex-col gap-3 p-4">
+          <div className="flex flex-col gap-3 p-4 lg:px-6">
             {Array.from({ length: 8 }, (_, index) => (
               <Skeleton key={index} className="h-16 w-full rounded-2xl" />
             ))}
@@ -143,7 +143,7 @@ export function ProductPicker({
                     height: row.size - 12,
                     transform: `translateY(${row.start + 16}px)`,
                   }}
-                  className="px-4"
+                  className="px-4 lg:px-6"
                 >
                   <ProductRow product={product} onPick={onPick} actions={actions} />
                 </div>
@@ -170,10 +170,11 @@ function CategoryChip({
       type="button"
       onClick={onClick}
       className={cn(
-        'h-9 shrink-0 cursor-pointer rounded-full px-4 text-sm font-semibold transition-all',
+        'h-9 shrink-0 cursor-pointer rounded-full border px-4 text-sm font-semibold',
+        'transition-[background-color,border-color,color,box-shadow] duration-200 active:scale-[0.97]',
         active
-          ? 'bg-brand-gradient text-on-brand shadow-sm'
-          : 'bg-bg-subtle text-text-muted hover:bg-border-base hover:text-text',
+          ? 'border-brand-2/50 bg-brand-gradient text-on-brand shadow-glow-brand'
+          : 'border-border-base bg-surface text-text-muted hover:border-border-strong hover:text-text',
       )}
     >
       {label}
@@ -199,8 +200,8 @@ function ProductRow({
     <div
       className={cn(
         'flex h-16 w-full items-center rounded-2xl',
-        'border border-border-base/60 bg-surface shadow-card',
-        'transition-all duration-150 hover:border-brand/40 hover:shadow-raised',
+        'border border-border-base bg-surface shadow-card',
+        'transition-[border-color,box-shadow,translate] duration-200 hover:-translate-y-px hover:border-brand-2/45 hover:shadow-raised',
         outOfStock && 'opacity-70',
         actions && 'pr-1.5',
       )}
@@ -235,7 +236,8 @@ function ProductRow({
           </div>
         </div>
 
-        <Money value={product.price} size="lg" tone="brand" />
+        {/* Цена — антиквой, как надпись на ценнике. */}
+        <Money value={product.price} size="lg" className="money-display text-[1.375rem] font-medium" />
       </button>
       {actions && (
         <Menu>

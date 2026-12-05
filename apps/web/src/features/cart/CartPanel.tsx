@@ -39,11 +39,11 @@ export function CartPanel({
 
   return (
     <div className={cn('flex min-h-0 flex-col bg-surface', className)}>
-      <div className="flex items-center justify-between gap-2 border-b border-border-base px-4 py-3">
-        <h2 className="text-base font-bold text-text">
+      <div className="flex min-h-15 items-center justify-between gap-2 border-b border-border-base px-4 py-2.5">
+        <h2 className="title-serif text-[1.375rem] text-text">
           {t('cart')}
           {items.length > 0 && (
-            <span className="ml-2 text-sm font-medium text-text-faint">
+            <span className="ml-2 font-sans text-sm font-medium tracking-normal text-text-faint">
               {unitCount} {t('pieces')}
             </span>
           )}
@@ -57,7 +57,7 @@ export function CartPanel({
         )}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto bg-bg">
+      <div className="min-h-0 flex-1 overflow-y-auto bg-bg/70">
         {items.length === 0 ? (
           <EmptyState icon={<ShoppingCart />} title={t('cartEmpty')} hint={t('cartEmptyHint')} />
         ) : (
@@ -74,9 +74,10 @@ export function CartPanel({
       </div>
 
       {items.length > 0 && (
-        <div className="flex flex-col gap-3 border-t border-border-base/70 bg-surface p-4 pb-safe">
-          {/* Итог — отдельным блоком: это число кассир называет покупателю. */}
-          <div className="flex flex-col gap-3 rounded-2xl bg-bg-subtle p-4">
+        <div className="flex flex-col gap-3 border-t border-border-base bg-surface p-4 pb-safe">
+          {/* Итог — на атласе шампанского: это число кассир называет
+              покупателю. */}
+          <div className="flex flex-col gap-3 rounded-2xl bg-satin p-4 hairline-gold">
             <div className="flex items-center justify-between text-sm text-text-muted">
               <span>{t('subtotal')}</span>
               <Money value={totals.subtotal} tone="muted" />
@@ -94,17 +95,17 @@ export function CartPanel({
               onClick={() => setDiscountTarget('order')}
               className={cn(
                 'flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl',
-                'border border-dashed border-border-strong text-sm font-semibold text-text-muted',
-                'transition-colors hover:border-brand hover:bg-surface hover:text-brand-text',
+                'border border-dashed border-brand-2/50 text-sm font-semibold text-text-muted',
+                'transition-colors hover:border-brand-2 hover:bg-surface/80 hover:text-brand-text',
               )}
             >
               <Tag className="size-4" />
               {t('discountOnOrder')}
             </button>
 
-            <div className="flex items-baseline justify-between gap-3 border-t border-border-base pt-3">
+            <div className="flex items-baseline justify-between gap-3 border-t border-brand-2/25 pt-3">
               <span className="text-base font-semibold text-text-muted">{t('total')}</span>
-              <Money value={totals.total} size="xl" currency />
+              <Money value={totals.total} size="xl" currency animate />
             </div>
           </div>
 
@@ -164,8 +165,9 @@ function CartRow({ item, onDiscount }: { item: CartItem; onDiscount: () => void 
     <li
       data-testid="cart-item"
       className={cn(
-        'rounded-2xl border border-border-base/60 bg-surface p-3 shadow-card',
-        justTouched && 'animate-flash',
+        'rounded-2xl border border-border-base bg-surface p-3 shadow-card',
+        // Новая позиция въезжает в корзину, повторный скан — вспышка.
+        justTouched && (item.quantity === 1 ? 'animate-in-up' : 'animate-flash'),
       )}
     >
       <div className="mb-3 flex items-start gap-3">
@@ -193,13 +195,13 @@ function CartRow({ item, onDiscount }: { item: CartItem; onDiscount: () => void 
           </p>
         </div>
 
-        <Money value={lineTotal} size="lg" />
+        <Money value={lineTotal} size="lg" className="money-display text-[1.375rem] font-medium" animate />
       </div>
 
       <div className="flex items-center gap-3">
         {/* Количество — «таблеткой»: минус приглушён, плюс выделен цветом,
             потому что добавляют чаще, чем убирают. */}
-        <div className="flex items-center gap-1 rounded-full bg-bg-subtle p-1">
+        <div className="flex items-center gap-1 rounded-full border border-border-base bg-bg/80 p-1">
           <button
             type="button"
             onClick={() => increment(item.productId, -1)}
@@ -209,7 +211,10 @@ function CartRow({ item, onDiscount }: { item: CartItem; onDiscount: () => void 
             <Minus className="size-4" />
           </button>
 
-          <span className="min-w-9 text-center text-lg font-bold nums text-text">
+          <span
+            key={item.quantity}
+            className="min-w-9 text-center text-lg font-bold nums text-text animate-pop"
+          >
             {item.quantity}
           </span>
 
@@ -217,7 +222,7 @@ function CartRow({ item, onDiscount }: { item: CartItem; onDiscount: () => void 
             type="button"
             onClick={() => increment(item.productId, 1)}
             aria-label={`${t('quantity')} +1`}
-            className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-brand-soft text-brand-text shadow-card transition-all hover:shadow-raised active:scale-90"
+            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-border-base bg-surface text-text shadow-card transition-all hover:border-border-strong active:scale-90"
           >
             <Plus className="size-4" />
           </button>

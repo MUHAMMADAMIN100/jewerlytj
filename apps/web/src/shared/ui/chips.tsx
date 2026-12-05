@@ -17,10 +17,11 @@ export function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        'inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-all',
+        'inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-semibold whitespace-nowrap',
+        'transition-[background-color,border-color,color,box-shadow] duration-200 active:scale-[0.97]',
         active
-          ? 'bg-brand-gradient text-on-brand shadow-sm'
-          : 'bg-surface text-text-muted shadow-card hover:text-text',
+          ? 'border-brand-2/50 bg-brand-gradient text-on-brand shadow-glow-brand'
+          : 'border-border-base bg-surface text-text-muted shadow-card hover:border-border-strong hover:text-text',
       )}
     >
       {children}

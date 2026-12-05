@@ -1,52 +1,22 @@
-import { create } from 'zustand';
+/**
+ * Оформление одно — светлая «витрина»: тёмной темы у jewelry.tj нет.
+ *
+ * Здесь только уборка за прежними версиями: у кого в браузере осталась
+ * сохранённая тёмная тема, тот её больше не увидит.
+ */
 
-export type Theme = 'light' | 'dark';
+/** Ключ, под которым прежние версии хранили выбранную тему. */
+const LEGACY_STORAGE_KEY = 'chrono.theme';
 
-const STORAGE_KEY = 'chrono.theme';
+/** Цвет строки состояния телефона — фон витрины, слоновая кость. */
+export const THEME_COLOR = '#f8f4ec';
 
-function readStoredTheme(): Theme {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'light' || stored === 'dark') return stored;
-  } catch {
-    // Хранилище недоступно — тема берётся из системной настройки.
-  }
-
-  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
-
-function applyTheme(theme: Theme): void {
-  document.documentElement.classList.toggle('dark', theme === 'dark');
-  // Цвет строки состояния на телефоне должен совпадать с фоном шапки, иначе
-  // в установленном приложении сверху остаётся чужеродная полоса.
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'dark' ? '#050a17' : '#f8f4ec');
-}
-
-interface ThemeState {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggle: () => void;
-}
-
-export const useThemeStore = create<ThemeState>((set, get) => ({
-  theme: 'dark',
-  setTheme: (theme) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      // Тема не переживёт перезапуск, но сейчас применится.
-    }
-    applyTheme(theme);
-    set({ theme });
-  },
-  toggle: () => get().setTheme(get().theme === 'dark' ? 'light' : 'dark'),
-}));
-
-/** Применяет сохранённую тему до первой отрисовки, чтобы не было вспышки. */
 export function initTheme(): void {
-  const theme = readStoredTheme();
-  applyTheme(theme);
-  useThemeStore.setState({ theme });
+  document.documentElement.classList.remove('dark');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR);
+  try {
+    localStorage.removeItem(LEGACY_STORAGE_KEY);
+  } catch {
+    // Хранилище недоступно — убирать нечего.
+  }
 }

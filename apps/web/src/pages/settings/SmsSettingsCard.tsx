@@ -96,7 +96,7 @@ function SenderNameField({
               key={name}
               type="button"
               onClick={() => setDraft(name)}
-              className="h-9 cursor-pointer rounded-full border border-border-base bg-surface px-3 text-sm font-semibold text-text transition-colors hover:border-brand/40"
+              className="h-9 cursor-pointer rounded-full border border-border-base bg-surface px-3 text-sm font-semibold text-text transition-colors hover:border-brand-2/45"
             >
               {name}
             </button>
@@ -284,7 +284,7 @@ export function SmsSettingsCard() {
             <p className="text-sm text-text-muted">{t('smsJournalEmpty')}</p>
           ) : (
             <ul
-              className="flex flex-col divide-y divide-border-base rounded-2xl border border-border-base/70"
+              className="flex flex-col divide-y divide-border-base rounded-2xl border border-border-base"
               data-testid="sms-journal"
             >
               {status.recent.map((message) => (

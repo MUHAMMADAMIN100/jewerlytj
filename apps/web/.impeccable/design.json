@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T10:48:35.873Z",
+  "title": "Design System: jewelry.tj касса",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ivory Ground",
+        "canonical": "oklch(97.4% 0.01 85)",
+        "tonalRamp": [
+          "oklch(15% 0.010 85)",
+          "oklch(25% 0.010 85)",
+          "oklch(37% 0.010 85)",
+          "oklch(50% 0.010 85)",
+          "oklch(62% 0.010 85)",
+          "oklch(74% 0.010 85)",
+          "oklch(85% 0.010 85)",
+          "oklch(95% 0.010 85)"
+        ]
+      },
+      "bg-subtle": {
+        "role": "neutral",
+        "displayName": "Ivory Subtle",
+        "canonical": "oklch(94.8% 0.013 83)",
+        "tonalRamp": [
+          "oklch(15% 0.013 83)",
+          "oklch(25% 0.013 83)",
+          "oklch(37% 0.013 83)",
+          "oklch(50% 0.013 83)",
+          "oklch(62% 0.013 83)",
+          "oklch(74% 0.013 83)",
+          "oklch(85% 0.013 83)",
+          "oklch(95% 0.013 83)"
+        ]
+      },
+      "rail": {
+        "role": "neutral",
+        "displayName": "Ivory Rail",
+        "canonical": "oklch(96% 0.012 84)",
+        "tonalRamp": [
+          "oklch(15% 0.012 84)",
+          "oklch(25% 0.012 84)",
+          "oklch(37% 0.012 84)",
+          "oklch(50% 0.012 84)",
+          "oklch(62% 0.012 84)",
+          "oklch(74% 0.012 84)",
+          "oklch(85% 0.012 84)",
+          "oklch(95% 0.012 84)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Tray White",
+        "canonical": "oklch(99.7% 0.002 90)",
+        "tonalRamp": [
+          "oklch(15% 0.002 90)",
+          "oklch(25% 0.002 90)",
+          "oklch(37% 0.002 90)",
+          "oklch(50% 0.002 90)",
+          "oklch(62% 0.002 90)",
+          "oklch(74% 0.002 90)",
+          "oklch(85% 0.002 90)",
+          "oklch(95% 0.002 90)"
+        ]
+      },
+      "surface-raised": {
+        "role": "neutral",
+        "displayName": "Raised White",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(37% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Champagne Hairline",
+        "canonical": "oklch(90.6% 0.017 82)",
+        "tonalRamp": [
+          "oklch(15% 0.017 82)",
+          "oklch(25% 0.017 82)",
+          "oklch(37% 0.017 82)",
+          "oklch(50% 0.017 82)",
+          "oklch(62% 0.017 82)",
+          "oklch(74% 0.017 82)",
+          "oklch(85% 0.017 82)",
+          "oklch(95% 0.017 82)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Champagne Hairline",
+        "canonical": "oklch(83.5% 0.027 80)",
+        "tonalRamp": [
+          "oklch(15% 0.027 80)",
+          "oklch(25% 0.027 80)",
+          "oklch(37% 0.027 80)",
+          "oklch(50% 0.027 80)",
+          "oklch(62% 0.027 80)",
+          "oklch(74% 0.027 80)",
+          "oklch(85% 0.027 80)",
+          "oklch(95% 0.027 80)"
+        ]
+      },
+      "toggle-off": {
+        "role": "neutral",
+        "displayName": "Toggle Off Track",
+        "canonical": "oklch(64% 0.014 72)",
+        "tonalRamp": [
+          "oklch(15% 0.014 72)",
+          "oklch(25% 0.014 72)",
+          "oklch(37% 0.014 72)",
+          "oklch(50% 0.014 72)",
+          "oklch(62% 0.014 72)",
+          "oklch(74% 0.014 72)",
+          "oklch(85% 0.014 72)",
+          "oklch(95% 0.014 72)"
+        ]
+      },
+      "toggle-on": {
+        "role": "primary",
+        "displayName": "Toggle On Track",
+        "canonical": "oklch(62% 0.1 74)",
+        "tonalRamp": [
+          "oklch(15% 0.100 74)",
+          "oklch(25% 0.100 74)",
+          "oklch(37% 0.100 74)",
+          "oklch(50% 0.100 74)",
+          "oklch(62% 0.100 74)",
+          "oklch(74% 0.100 74)",
+          "oklch(85% 0.100 74)",
+          "oklch(95% 0.100 74)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Graphite Text",
+        "canonical": "oklch(24.5% 0.012 65)",
+        "tonalRamp": [
+          "oklch(15% 0.012 65)",
+          "oklch(25% 0.012 65)",
+          "oklch(37% 0.012 65)",
+          "oklch(50% 0.012 65)",
+          "oklch(62% 0.012 65)",
+          "oklch(74% 0.012 65)",
+          "oklch(85% 0.012 65)",
+          "oklch(95% 0.012 65)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Muted Graphite",
+        "canonical": "oklch(44% 0.014 65)",
+        "tonalRamp": [
+          "oklch(15% 0.014 65)",
+          "oklch(25% 0.014 65)",
+          "oklch(37% 0.014 65)",
+          "oklch(50% 0.014 65)",
+          "oklch(62% 0.014 65)",
+          "oklch(74% 0.014 65)",
+          "oklch(85% 0.014 65)",
+          "oklch(95% 0.014 65)"
+        ]
+      },
+      "text-faint": {
+        "role": "neutral",
+        "displayName": "Faint Graphite",
+        "canonical": "oklch(51% 0.015 68)",
+        "tonalRamp": [
+          "oklch(15% 0.015 68)",
+          "oklch(25% 0.015 68)",
+          "oklch(37% 0.015 68)",
+          "oklch(50% 0.015 68)",
+          "oklch(62% 0.015 68)",
+          "oklch(74% 0.015 68)",
+          "oklch(85% 0.015 68)",
+          "oklch(95% 0.015 68)"
+        ]
+      },
+      "brand": {
+        "role": "primary",
+        "displayName": "Champagne",
+        "canonical": "oklch(85% 0.058 83)",
+        "tonalRamp": [
+          "oklch(15% 0.058 83)",
+          "oklch(25% 0.058 83)",
+          "oklch(37% 0.058 83)",
+          "oklch(50% 0.058 83)",
+          "oklch(62% 0.058 83)",
+          "oklch(74% 0.058 83)",
+          "oklch(85% 0.058 83)",
+          "oklch(95% 0.058 83)"
+        ]
+      },
+      "brand-2": {
+        "role": "primary",
+        "displayName": "Old Gold",
+        "canonical": "oklch(73.5% 0.085 74)",
+        "tonalRamp": [
+          "oklch(15% 0.085 74)",
+          "oklch(25% 0.085 74)",
+          "oklch(37% 0.085 74)",
+          "oklch(50% 0.085 74)",
+          "oklch(62% 0.085 74)",
+          "oklch(74% 0.085 74)",
+          "oklch(85% 0.085 74)",
+          "oklch(95% 0.085 74)"
+        ]
+      },
+      "brand-hover": {
+        "role": "primary",
+        "displayName": "Champagne Hover",
+        "canonical": "oklch(81% 0.068 80)",
+        "tonalRamp": [
+          "oklch(15% 0.068 80)",
+          "oklch(25% 0.068 80)",
+          "oklch(37% 0.068 80)",
+          "oklch(50% 0.068 80)",
+          "oklch(62% 0.068 80)",
+          "oklch(74% 0.068 80)",
+          "oklch(85% 0.068 80)",
+          "oklch(95% 0.068 80)"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Champagne Satin",
+        "canonical": "oklch(95.2% 0.026 84)",
+        "tonalRamp": [
+          "oklch(15% 0.026 84)",
+          "oklch(25% 0.026 84)",
+          "oklch(37% 0.026 84)",
+          "oklch(50% 0.026 84)",
+          "oklch(62% 0.026 84)",
+          "oklch(74% 0.026 84)",
+          "oklch(85% 0.026 84)",
+          "oklch(95% 0.026 84)"
+        ]
+      },
+      "brand-text": {
+        "role": "primary",
+        "displayName": "Bronze",
+        "canonical": "oklch(49% 0.085 68)",
+        "tonalRamp": [
+          "oklch(15% 0.085 68)",
+          "oklch(25% 0.085 68)",
+          "oklch(37% 0.085 68)",
+          "oklch(50% 0.085 68)",
+          "oklch(62% 0.085 68)",
+          "oklch(74% 0.085 68)",
+          "oklch(85% 0.085 68)",
+          "oklch(95% 0.085 68)"
+        ]
+      },
+      "on-brand": {
+        "role": "neutral",
+        "displayName": "On Champagne",
+        "canonical": "oklch(24% 0.02 65)",
+        "tonalRamp": [
+          "oklch(15% 0.020 65)",
+          "oklch(25% 0.020 65)",
+          "oklch(37% 0.020 65)",
+          "oklch(50% 0.020 65)",
+          "oklch(62% 0.020 65)",
+          "oklch(74% 0.020 65)",
+          "oklch(85% 0.020 65)",
+          "oklch(95% 0.020 65)"
+        ]
+      },
+      "ink": {
+        "role": "secondary",
+        "displayName": "Graphite Ink",
+        "canonical": "oklch(27% 0.012 65)",
+        "tonalRamp": [
+          "oklch(15% 0.012 65)",
+          "oklch(25% 0.012 65)",
+          "oklch(37% 0.012 65)",
+          "oklch(50% 0.012 65)",
+          "oklch(62% 0.012 65)",
+          "oklch(74% 0.012 65)",
+          "oklch(85% 0.012 65)",
+          "oklch(95% 0.012 65)"
+        ]
+      },
+      "ink-hover": {
+        "role": "secondary",
+        "displayName": "Graphite Ink Hover",
+        "canonical": "oklch(34% 0.014 65)",
+        "tonalRamp": [
+          "oklch(15% 0.014 65)",
+          "oklch(25% 0.014 65)",
+          "oklch(37% 0.014 65)",
+          "oklch(50% 0.014 65)",
+          "oklch(62% 0.014 65)",
+          "oklch(74% 0.014 65)",
+          "oklch(85% 0.014 65)",
+          "oklch(95% 0.014 65)"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink Ivory",
+        "canonical": "oklch(97.5% 0.012 85)",
+        "tonalRamp": [
+          "oklch(15% 0.012 85)",
+          "oklch(25% 0.012 85)",
+          "oklch(37% 0.012 85)",
+          "oklch(50% 0.012 85)",
+          "oklch(62% 0.012 85)",
+          "oklch(74% 0.012 85)",
+          "oklch(85% 0.012 85)",
+          "oklch(95% 0.012 85)"
+        ]
+      },
+      "pay": {
+        "role": "primary",
+        "displayName": "Pay Gold",
+        "canonical": "oklch(86% 0.085 85)",
+        "tonalRamp": [
+          "oklch(15% 0.085 85)",
+          "oklch(25% 0.085 85)",
+          "oklch(37% 0.085 85)",
+          "oklch(50% 0.085 85)",
+          "oklch(62% 0.085 85)",
+          "oklch(74% 0.085 85)",
+          "oklch(85% 0.085 85)",
+          "oklch(95% 0.085 85)"
+        ]
+      },
+      "pay-2": {
+        "role": "primary",
+        "displayName": "Pay Gold Deep",
+        "canonical": "oklch(70% 0.11 70)",
+        "tonalRamp": [
+          "oklch(15% 0.110 70)",
+          "oklch(25% 0.110 70)",
+          "oklch(37% 0.110 70)",
+          "oklch(50% 0.110 70)",
+          "oklch(62% 0.110 70)",
+          "oklch(74% 0.110 70)",
+          "oklch(85% 0.110 70)",
+          "oklch(95% 0.110 70)"
+        ]
+      },
+      "pay-hover": {
+        "role": "primary",
+        "displayName": "Pay Gold Hover",
+        "canonical": "oklch(83% 0.09 82)",
+        "tonalRamp": [
+          "oklch(15% 0.090 82)",
+          "oklch(25% 0.090 82)",
+          "oklch(37% 0.090 82)",
+          "oklch(50% 0.090 82)",
+          "oklch(62% 0.090 82)",
+          "oklch(74% 0.090 82)",
+          "oklch(85% 0.090 82)",
+          "oklch(95% 0.090 82)"
+        ]
+      },
+      "on-pay": {
+        "role": "neutral",
+        "displayName": "On Pay",
+        "canonical": "oklch(22% 0.025 60)",
+        "tonalRamp": [
+          "oklch(15% 0.025 60)",
+          "oklch(25% 0.025 60)",
+          "oklch(37% 0.025 60)",
+          "oklch(50% 0.025 60)",
+          "oklch(62% 0.025 60)",
+          "oklch(74% 0.025 60)",
+          "oklch(85% 0.025 60)",
+          "oklch(95% 0.025 60)"
+        ]
+      },
+      "success": {
+        "role": "tertiary",
+        "displayName": "Emerald",
+        "canonical": "oklch(47% 0.1 160)",
+        "tonalRamp": [
+          "oklch(15% 0.100 160)",
+          "oklch(25% 0.100 160)",
+          "oklch(37% 0.100 160)",
+          "oklch(50% 0.100 160)",
+          "oklch(62% 0.100 160)",
+          "oklch(74% 0.100 160)",
+          "oklch(85% 0.100 160)",
+          "oklch(95% 0.100 160)"
+        ]
+      },
+      "success-soft": {
+        "role": "tertiary",
+        "displayName": "Emerald Soft",
+        "canonical": "oklch(95% 0.03 160)",
+        "tonalRamp": [
+          "oklch(15% 0.030 160)",
+          "oklch(25% 0.030 160)",
+          "oklch(37% 0.030 160)",
+          "oklch(50% 0.030 160)",
+          "oklch(62% 0.030 160)",
+          "oklch(74% 0.030 160)",
+          "oklch(85% 0.030 160)",
+          "oklch(95% 0.030 160)"
+        ]
+      },
+      "warning": {
+        "role": "tertiary",
+        "displayName": "Topaz",
+        "canonical": "oklch(52% 0.12 55)",
+        "tonalRamp": [
+          "oklch(15% 0.120 55)",
+          "oklch(25% 0.120 55)",
+          "oklch(37% 0.120 55)",
+          "oklch(50% 0.120 55)",
+          "oklch(62% 0.120 55)",
+          "oklch(74% 0.120 55)",
+          "oklch(85% 0.120 55)",
+          "oklch(95% 0.120 55)"
+        ]
+      },
+      "warning-soft": {
+        "role": "tertiary",
+        "displayName": "Topaz Soft",
+        "canonical": "oklch(95.5% 0.04 70)",
+        "tonalRamp": [
+          "oklch(15% 0.040 70)",
+          "oklch(25% 0.040 70)",
+          "oklch(37% 0.040 70)",
+          "oklch(50% 0.040 70)",
+          "oklch(62% 0.040 70)",
+          "oklch(74% 0.040 70)",
+          "oklch(85% 0.040 70)",
+          "oklch(95% 0.040 70)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Ruby",
+        "canonical": "oklch(50% 0.17 18)",
+        "tonalRamp": [
+          "oklch(15% 0.120 18)",
+          "oklch(25% 0.120 18)",
+          "oklch(37% 0.120 18)",
+          "oklch(50% 0.120 18)",
+          "oklch(62% 0.120 18)",
+          "oklch(74% 0.120 18)",
+          "oklch(85% 0.120 18)",
+          "oklch(95% 0.120 18)"
+        ]
+      },
+      "danger-hover": {
+        "role": "tertiary",
+        "displayName": "Ruby Hover",
+        "canonical": "oklch(45% 0.17 18)",
+        "tonalRamp": [
+          "oklch(15% 0.120 18)",
+          "oklch(25% 0.120 18)",
+          "oklch(37% 0.120 18)",
+          "oklch(50% 0.120 18)",
+          "oklch(62% 0.120 18)",
+          "oklch(74% 0.120 18)",
+          "oklch(85% 0.120 18)",
+          "oklch(95% 0.120 18)"
+        ]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Ruby Soft",
+        "canonical": "oklch(95.5% 0.025 18)",
+        "tonalRamp": [
+          "oklch(15% 0.025 18)",
+          "oklch(25% 0.025 18)",
+          "oklch(37% 0.025 18)",
+          "oklch(50% 0.025 18)",
+          "oklch(62% 0.025 18)",
+          "oklch(74% 0.025 18)",
+          "oklch(85% 0.025 18)",
+          "oklch(95% 0.025 18)"
+        ]
+      },
+      "on-danger": {
+        "role": "neutral",
+        "displayName": "On Ruby",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(25% 0.000 0)",
+          "oklch(37% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "ring": {
+        "role": "primary",
+        "displayName": "Gold Focus Ring",
+        "canonical": "oklch(63% 0.1 72)",
+        "tonalRamp": [
+          "oklch(15% 0.100 72)",
+          "oklch(25% 0.100 72)",
+          "oklch(37% 0.100 72)",
+          "oklch(50% 0.100 72)",
+          "oklch(62% 0.100 72)",
+          "oklch(74% 0.100 72)",
+          "oklch(85% 0.100 72)",
+          "oklch(95% 0.100 72)"
+        ]
+      },
+      "overlay": {
+        "role": "neutral",
+        "displayName": "Warm Scrim",
+        "canonical": "oklch(30% 0.02 70 / 0.32)",
+        "tonalRamp": [
+          "oklch(15% 0.020 70)",
+          "oklch(25% 0.020 70)",
+          "oklch(37% 0.020 70)",
+          "oklch(50% 0.020 70)",
+          "oklch(62% 0.020 70)",
+          "oklch(74% 0.020 70)",
+          "oklch(85% 0.020 70)",
+          "oklch(95% 0.020 70)"
+        ]
+      },
+      "chart-1": {
+        "role": "tertiary",
+        "displayName": "Chart Gold (cash)",
+        "canonical": "#a8803a"
+      },
+      "chart-2": {
+        "role": "tertiary",
+        "displayName": "Chart Sapphire",
+        "canonical": "#3d5fae"
+      },
+      "chart-3": {
+        "role": "tertiary",
+        "displayName": "Chart Emerald",
+        "canonical": "#23866a"
+      },
+      "chart-4": {
+        "role": "tertiary",
+        "displayName": "Chart Amethyst",
+        "canonical": "#8a4f9c"
+      },
+      "chart-5": {
+        "role": "tertiary",
+        "displayName": "Chart Carnelian",
+        "canonical": "#b5523a"
+      },
+      "chart-6": {
+        "role": "tertiary",
+        "displayName": "Chart Teal",
+        "canonical": "#2a8aa8"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen titles in sticky page headers (title-display). Noto Serif Display, 2rem and up only."
+      },
+      "money-hero": {
+        "displayName": "Money Hero",
+        "purpose": "Sale-seal change and other hero sums (money-display, 3.5rem)."
+      },
+      "money-total": {
+        "displayName": "Money Total",
+        "purpose": "Cart and payment totals (money-display, 2.125rem); also money inputs at 1.75rem and keypad digits."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Dialog titles and the cart heading (title-serif, 1.5rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles (title-serif, 1.25rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All working text in Onest; buttons 600, Pay 700."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Always-visible field labels above inputs."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "JEWELRY.TJ in the rail and login logo only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "elev-1 (shadow-card)",
+        "value": "0 1px 1px oklch(40% 0.03 70 / 0.04), 0 2px 10px -4px oklch(40% 0.04 70 / 0.1)",
+        "purpose": "Trays, chips, secondary buttons, keypad keys at rest."
+      },
+      {
+        "name": "elev-2 (shadow-raised)",
+        "value": "0 1px 2px oklch(40% 0.03 70 / 0.05), 0 12px 28px -12px oklch(40% 0.05 70 / 0.2)",
+        "purpose": "Secondary button hover."
+      },
+      {
+        "name": "elev-3 (shadow-float)",
+        "value": "0 2px 6px oklch(35% 0.03 70 / 0.06), 0 30px 70px -20px oklch(35% 0.05 70 / 0.32)",
+        "purpose": "Dialogs, menus, select lists, toasts."
+      },
+      {
+        "name": "glow-brand",
+        "value": "0 8px 20px -10px oklch(62% 0.1 72 / 0.55), inset 0 1px 0 oklch(100% 0 0 / 0.35)",
+        "purpose": "Under the active gold selection (chip, page, payment mode, PIN dot)."
+      },
+      {
+        "name": "glow-pay",
+        "value": "0 12px 26px -12px oklch(58% 0.12 66 / 0.6), inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 -1px 0 oklch(50% 0.09 66 / 0.25)",
+        "purpose": "Pay button only."
+      },
+      {
+        "name": "hairline-gold",
+        "value": "inset 0 0 0 1px oklch(76% 0.07 78 / 0.65)",
+        "purpose": "Segmented thumb, mobile nav pill, empty-state medallion."
+      },
+      {
+        "name": "ring-gold",
+        "value": "0 0 0 1px oklch(76% 0.07 78 / 0.65), 0 0 0 4px var(--bg)",
+        "purpose": "Avatar and mark edge with an ivory gap."
+      },
+      {
+        "name": "button-primary",
+        "value": "inset 0 1px 0 oklch(100% 0 0 / 0.12), 0 8px 18px -10px oklch(25% 0.02 65 / 0.6)",
+        "purpose": "Graphite primary button."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quick",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Default expo ease-out for transitions and entrances."
+      },
+      {
+        "name": "ease-spring",
+        "value": "cubic-bezier(0.34, 1.32, 0.64, 1)",
+        "purpose": "Dialogs, sliding selection pills, switch thumb, seal, pop."
+      },
+      {
+        "name": "ease-in-quick",
+        "value": "cubic-bezier(0.55, 0, 0.75, 0.3)",
+        "purpose": "Overlay fade-out."
+      },
+      {
+        "name": "dialog-in",
+        "value": "420ms ease-spring both; translateY(14px) scale(0.96) to none",
+        "purpose": "Centred dialogs and toasts. No exit animation on content."
+      },
+      {
+        "name": "sheet-up",
+        "value": "460ms ease-out-quick both; translateY(100%) to none",
+        "purpose": "Phone bottom sheets."
+      },
+      {
+        "name": "overlay",
+        "value": "in-fade 220ms / out-fade 160ms ease-in-quick; pointer-events none when closed",
+        "purpose": "Dialog scrim."
+      },
+      {
+        "name": "page-in",
+        "value": "380ms ease-out-quick backwards; translateY(12px) + blur(2px) to none",
+        "purpose": "Section change; backwards fill so no transform or filter lingers."
+      },
+      {
+        "name": "stagger",
+        "value": "in-up 420ms, 35ms step, capped at 12 children",
+        "purpose": "Cascading lists."
+      },
+      {
+        "name": "shine",
+        "value": "shine-sweep 1.3s ease-out-quick 0.3s backwards, once",
+        "purpose": "Pay glint when the button appears or becomes enabled."
+      },
+      {
+        "name": "sliding-indicator",
+        "value": "500ms ease-spring on left/top/width",
+        "purpose": "Rail tray pill, mobile nav pill, segmented thumb."
+      },
+      {
+        "name": "count-up",
+        "value": "520ms",
+        "purpose": "Animated sums (cart total, change)."
+      },
+      {
+        "name": "draw / seal / glint",
+        "value": "draw 0.9s; seal 0.6s ease-spring; glint 1.3s at 0.75s",
+        "purpose": "Sale seal signature."
+      },
+      {
+        "name": "flash",
+        "value": "0.9s ease-out-quick",
+        "purpose": "Row just added to the cart."
+      },
+      {
+        "name": "shake",
+        "value": "0.42s",
+        "purpose": "Error feedback (PIN, invalid)."
+      },
+      {
+        "name": "shimmer",
+        "value": "1.6s linear infinite",
+        "purpose": "Loading skeletons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pay Button",
+      "kind": "button",
+      "refersTo": "button-pay",
+      "description": "The one bright spot: richest gold, glints once when enabled.",
+      "html": "<button class=\"ds-btn-pay\">Оплатить</button>",
+      "css": ".ds-btn-pay{position:relative;overflow:hidden;isolation:isolate;height:64px;padding:0 32px;width:100%;border:0;border-radius:9999px;font-family:var(--font-sans,Onest,sans-serif);font-size:1.25rem;font-weight:700;letter-spacing:-0.025em;color:var(--on-pay,oklch(22% 0.025 60));background-color:var(--pay,oklch(86% 0.085 85));background-image:linear-gradient(180deg,oklch(100% 0 0/0.14) 0%,transparent 46%),linear-gradient(120deg,var(--pay,oklch(86% 0.085 85)) 0%,oklch(80% 0.1 80) 45%,var(--pay-2,oklch(70% 0.11 70)) 100%);box-shadow:0 12px 26px -12px oklch(58% 0.12 66/0.6),inset 0 1px 0 oklch(100% 0 0/0.5),inset 0 -1px 0 oklch(50% 0.09 66/0.25);cursor:pointer;transition:transform .2s cubic-bezier(0.16,1,0.3,1),filter .2s}.ds-btn-pay::after{content:\"\";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 38%,oklch(100% 0 0/0.55) 50%,transparent 62%);transform:translateX(-130%);animation:ds-sweep 1.3s cubic-bezier(0.16,1,0.3,1) .3s backwards;pointer-events:none}@keyframes ds-sweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}.ds-btn-pay:hover{filter:brightness(1.04);transform:translateY(-1px)}.ds-btn-pay:active{transform:scale(0.97)}.ds-btn-pay:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Graphite ink main action of a window; gold stays with Pay.",
+      "html": "<button class=\"ds-btn-primary\">Сохранить</button>",
+      "css": ".ds-btn-primary{height:48px;padding:0 16px;border:0;border-radius:9999px;font-family:var(--font-sans,Onest,sans-serif);font-size:1rem;font-weight:600;color:var(--on-ink,oklch(97.5% 0.012 85));background:var(--ink,oklch(27% 0.012 65));box-shadow:inset 0 1px 0 oklch(100% 0 0/0.12),0 8px 18px -10px oklch(25% 0.02 65/0.6);cursor:pointer;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),transform .2s}.ds-btn-primary:hover{background:var(--ink-hover,oklch(34% 0.014 65));transform:translateY(-1px)}.ds-btn-primary:active{transform:scale(0.97)}.ds-btn-primary:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White tray button with a champagne hairline.",
+      "html": "<button class=\"ds-btn-secondary\">Сканировать</button>",
+      "css": ".ds-btn-secondary{height:48px;padding:0 16px;border:1px solid var(--border,oklch(90.6% 0.017 82));border-radius:9999px;font-family:var(--font-sans,Onest,sans-serif);font-size:1rem;font-weight:600;color:var(--text,oklch(24.5% 0.012 65));background:var(--surface-raised,#fff);box-shadow:0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}.ds-btn-secondary:hover{border-color:var(--border-strong,oklch(83.5% 0.027 80));box-shadow:0 1px 2px oklch(40% 0.03 70/0.05),0 12px 28px -12px oklch(40% 0.05 70/0.2)}.ds-btn-secondary:active{transform:scale(0.97)}.ds-btn-secondary:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    },
+    {
+      "name": "Gold Outline Button",
+      "kind": "button",
+      "refersTo": "button-gold",
+      "description": "Secondary brand action: gold edge and bronze text, no gold fill.",
+      "html": "<button class=\"ds-btn-gold\">Скидка</button>",
+      "css": ".ds-btn-gold{height:48px;padding:0 16px;border:1px solid oklch(73.5% 0.085 74/0.55);border-radius:9999px;font-family:var(--font-sans,Onest,sans-serif);font-size:1rem;font-weight:600;color:var(--brand-text,oklch(49% 0.085 68));background:var(--surface-raised,#fff);box-shadow:0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1);cursor:pointer;transition:background-color .2s,border-color .2s}.ds-btn-gold:hover{border-color:var(--brand-2,oklch(73.5% 0.085 74));background:var(--brand-soft,oklch(95.2% 0.026 84))}.ds-btn-gold:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-active",
+      "description": "Pill filters; the chosen one wears the champagne gradient.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Все</button><button class=\"ds-chip\" aria-pressed=\"false\">Женские</button><button class=\"ds-chip\" aria-pressed=\"false\">Премиум</button></div>",
+      "css": ".ds-chips{display:flex;gap:12px}.ds-chip{height:36px;padding:0 16px;border-radius:9999px;border:1px solid var(--border,oklch(90.6% 0.017 82));background:var(--surface,oklch(99.7% 0.002 90));color:var(--text-muted,oklch(44% 0.014 65));font-family:var(--font-sans,Onest,sans-serif);font-size:.875rem;font-weight:600;box-shadow:0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1);cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}.ds-chip:hover{border-color:var(--border-strong,oklch(83.5% 0.027 80));color:var(--text,oklch(24.5% 0.012 65))}.ds-chip[aria-pressed=\"true\"]{border-color:oklch(73.5% 0.085 74/0.5);color:var(--on-brand,oklch(24% 0.02 65));background:linear-gradient(140deg,var(--brand,oklch(85% 0.058 83)) 0%,var(--brand-2,oklch(73.5% 0.085 74)) 100%);box-shadow:0 8px 20px -10px oklch(62% 0.1 72/0.55),inset 0 1px 0 oklch(100% 0 0/0.35)}.ds-chip:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled ivory field; focus turns white with a gold edge and soft champagne ring.",
+      "html": "<label class=\"ds-field\"><span>Цена продажи</span><input class=\"ds-input\" placeholder=\"0.00\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font-family:var(--font-sans,Onest,sans-serif)}.ds-field span{font-size:.875rem;font-weight:500;color:var(--text-muted,oklch(44% 0.014 65))}.ds-input{height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border,oklch(90.6% 0.017 82));background:oklch(94.8% 0.013 83/0.8);color:var(--text,oklch(24.5% 0.012 65));font:inherit;font-size:1rem;transition:background-color .2s,border-color .2s,box-shadow .2s}.ds-input::placeholder{color:var(--text-faint,oklch(51% 0.015 68))}.ds-input:hover{border-color:var(--border-strong,oklch(83.5% 0.027 80))}.ds-input:focus{outline:none;border-color:var(--brand-2,oklch(73.5% 0.085 74));background:#fff;box-shadow:0 0 0 4px oklch(85% 0.058 83/0.3)}"
+    },
+    {
+      "name": "Tray Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White tray with champagne hairline, serif title, warm low shadow.",
+      "html": "<section class=\"ds-card\"><header class=\"ds-card-h\"><h2>Корзина</h2></header><div class=\"ds-card-b\">Браслет стальной 22 мм <span class=\"ds-money\">180.00</span></div></section>",
+      "css": ".ds-card{border-radius:20px;border:1px solid var(--border,oklch(90.6% 0.017 82));background:var(--surface,oklch(99.7% 0.002 90));box-shadow:0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1);font-family:var(--font-sans,Onest,sans-serif);color:var(--text,oklch(24.5% 0.012 65))}.ds-card-h{padding:14px 20px;border-bottom:1px solid oklch(90.6% 0.017 82/0.8)}.ds-card-h h2{margin:0;font-family:\"Noto Serif\",Georgia,serif;font-weight:500;font-size:1.25rem;letter-spacing:-0.01em;line-height:1.2}.ds-card-b{padding:20px;display:flex;justify-content:space-between;align-items:baseline}.ds-money{font-family:\"Noto Serif Display\",\"Noto Serif\",Georgia,serif;font-weight:500;font-size:1.5rem;letter-spacing:-0.015em;font-feature-settings:\"lnum\" 1,\"pnum\" 1}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "description": "Ivory well with a white, gold-hairlined thumb that springs to the choice.",
+      "html": "<div class=\"ds-seg\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Наличные</button><button role=\"tab\" aria-selected=\"false\">Карта</button><button role=\"tab\" aria-selected=\"false\">В долг</button></div>",
+      "css": ".ds-seg{display:flex;gap:4px;padding:4px;border-radius:9999px;border:1px solid var(--border,oklch(90.6% 0.017 82));background:oklch(94.8% 0.013 83/0.8);font-family:var(--font-sans,Onest,sans-serif)}.ds-seg button{flex:1;height:44px;padding:0 12px;border:0;border-radius:9999px;background:transparent;font:inherit;font-weight:600;color:var(--text-muted,oklch(44% 0.014 65));cursor:pointer;transition:color .2s,background-color .5s cubic-bezier(0.34,1.32,0.64,1)}.ds-seg button:hover{color:var(--text,oklch(24.5% 0.012 65))}.ds-seg button[aria-selected=\"true\"]{color:var(--text,oklch(24.5% 0.012 65));background:#fff;box-shadow:inset 0 0 0 1px oklch(76% 0.07 78/0.65),0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1)}.ds-seg button:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Ivory rail; active item on a white tray pill with bronze icon and a gold facet diamond.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-rail-i\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/></svg>Касса<i></i></a><a class=\"ds-rail-i\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M3 7l9-4 9 4-9 4z\"/><path d=\"M3 7v10l9 4 9-4V7\"/></svg>Товары</a></nav>",
+      "css": ".ds-rail{display:flex;flex-direction:column;gap:4px;width:232px;padding:12px;background:var(--rail,oklch(96% 0.012 84));font-family:var(--font-sans,Onest,sans-serif)}.ds-rail-i{display:flex;align-items:center;gap:12px;height:44px;padding:0 16px;border-radius:9999px;border:1px solid transparent;font-size:15px;font-weight:500;color:var(--text-muted,oklch(44% 0.014 65));cursor:pointer;transition:color .2s,background-color .2s}.ds-rail-i svg{color:var(--text-faint,oklch(51% 0.015 68))}.ds-rail-i:hover{background:oklch(99.7% 0.002 90/0.6);color:var(--text,oklch(24.5% 0.012 65))}.ds-rail-i[aria-current=\"page\"]{font-weight:600;color:var(--text,oklch(24.5% 0.012 65));background:var(--surface,oklch(99.7% 0.002 90));border-color:var(--border,oklch(90.6% 0.017 82));box-shadow:0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1)}.ds-rail-i[aria-current=\"page\"] svg{color:var(--brand-text,oklch(49% 0.085 68))}.ds-rail-i i{margin-left:auto;width:6px;height:6px;border-radius:1px;transform:rotate(45deg);background:linear-gradient(140deg,var(--brand,oklch(85% 0.058 83)),var(--brand-2,oklch(73.5% 0.085 74)))}"
+    },
+    {
+      "name": "Keypad Key",
+      "kind": "custom",
+      "refersTo": "keypad-key",
+      "description": "White key with display-serif digit; presses into champagne.",
+      "html": "<div class=\"ds-keys\"><button class=\"ds-key\">7</button><button class=\"ds-key\">8</button><button class=\"ds-key\">9</button></div>",
+      "css": ".ds-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:280px}.ds-key{height:56px;border-radius:16px;border:1px solid var(--border,oklch(90.6% 0.017 82));background:#fff;font-family:\"Noto Serif Display\",\"Noto Serif\",Georgia,serif;font-size:1.75rem;font-weight:500;color:var(--text,oklch(24.5% 0.012 65));box-shadow:0 1px 1px oklch(40% 0.03 70/0.04),0 2px 10px -4px oklch(40% 0.04 70/0.1);cursor:pointer;transition:transform .15s,background-color .15s,border-color .15s,box-shadow .15s}.ds-key:hover{border-color:var(--border-strong,oklch(83.5% 0.027 80))}.ds-key:active{transform:scale(0.95);border-color:oklch(73.5% 0.085 74/0.6);background:var(--brand-soft,oklch(95.2% 0.026 84));box-shadow:none}.ds-key:focus-visible{outline:2px solid var(--ring,oklch(63% 0.1 72));outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Jeweler's Vitrine",
+    "overview": "The register is set like a jewelry display case. The ground is ivory, like the case lining. Content sits on white trays edged with a champagne hairline, under warm, low shadows, so each tray rests on the case. Text and everyday primary actions are graphite, the colour of ink on a price tag. Champagne gold is the jewel in the case. It is spent only where a sale happens (Pay), on whatever is currently chosen, and on the diamond mark. The rest of the screen stays quiet so gold reads as meaning, not decoration.\n\nDensity is high and calm. A cashier needs to see many products at once on a phone held in one hand, so the scale is tight (4px unit) but no target falls below 44px. Headings, the wordmark and large sums use a high-contrast display serif, which gives the counter its vitrine character. All working text uses a plain, sturdy sans. Motion is expressive but fast. It uses an expo ease-out, a soft spring for windows and for whatever is chosen, cascading lists, and counted sums. The signature moment is the sale seal: the diamond draws itself in gold strokes, a glint crosses it, and the change counts up. The system is light only. Receipts and labels print in black and white.\n\nIt rejects the grey SaaS dashboard and the old night-navy look with gold blobs.",
+    "keyCharacteristics": [
+      "Ivory ground, white trays, champagne hairlines, warm low shadows.",
+      "Graphite ink for text and ordinary primary buttons.",
+      "Gold only on Pay, active selection and the diamond mark.",
+      "Display serif for screen titles, totals and the wordmark. Onest sans for everything that is worked with.",
+      "Gemstone semantics: emerald, topaz, ruby, with sapphire among the chart colours.",
+      "Pills everywhere a finger presses, softly rounded trays everywhere content rests.",
+      "Opaque chrome: no frosted glass on headers or navigation."
+    ],
+    "rules": [
+      {
+        "name": "The Jewel In The Case Rule",
+        "body": "Solid gold fill appears only on Pay, on the currently chosen thing (chip, page, payment mode, nav pill, PIN dot) and on the diamond mark. Quantity steppers, badges, counters and ordinary primary buttons are neutral or graphite. If gold is on screen and nothing is selected or being paid for, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Bright Spot Rule",
+        "body": "On the register, Pay is the single brightest and richest object. No other element uses the `pay` gradient or the `glow-pay` shadow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Paper Is Paper Rule",
+        "body": "Print output is black on white. Vitrine colours never reach the receipt or the label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thin Hairline Rule",
+        "body": "Noto Serif Display is used only at 2rem and above. Below that, titles switch to Noto Serif, because Display's hairlines vanish at 20–28px.",
+        "section": "typography"
+      },
+      {
+        "name": "The Honest Figures Rule",
+        "body": "Every sum, quantity and time uses lining, proportional figures (`lnum`, `pnum`). Onest's tabular figures misread \"108.00\" as \"1 08.00\".",
+        "section": "typography"
+      },
+      {
+        "name": "The Resting Tray Rule",
+        "body": "Shadows are warm (hue 65–72) and pulled in with negative spread. A neutral grey or black shadow breaks the vitrine.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Opaque Chrome Rule",
+        "body": "Headers and navigation are solid `surface`. No backdrop-filter on chrome.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep solid gold to Pay, the current selection and the diamond mark. Steppers, badges and counters stay neutral or graphite (`ink`).",
+      "**Do** set screen titles and large sums in Noto Serif Display, and dialog and card titles in Noto Serif. Everything worked with is Onest.",
+      "**Do** use lining proportional figures (`lnum`, `pnum`) on every number.",
+      "**Do** edge trays with the champagne hairline (`border`) and the warm `elev-1` shadow, never a grey line.",
+      "**Do** keep chrome opaque `surface` with a hairline border.",
+      "**Do** start every touch target at 44px and add safe-area insets on top of base padding.",
+      "**Do** let Pay glint once when it becomes enabled, never on a loop.",
+      "**Do** honour reduced motion by keeping only short changes of opacity and colour.",
+      "**Do** print receipts and labels black on white."
+    ],
+    "donts": [
+      "**Don't** add a dark theme. The system is light only.",
+      "**Don't** use the `pay` gradient or `glow-pay` anywhere but the Pay button.",
+      "**Don't** fill quantity steppers, status badges or the cart counter with gold.",
+      "**Don't** put backdrop-blur or translucency on headers or the bottom nav.",
+      "**Don't** use Noto Serif Display below 2rem. Its hairlines break at 20–28px.",
+      "**Don't** use a typeface that lacks ғ ӣ қ ӯ ҳ ҷ (Playfair, Bodoni Moda, Prata and Marcellus all fail).",
+      "**Don't** animate a dialog's exit, and don't leave the overlay clickable while it fades.",
+      "**Don't** use cool grey or pure-black shadows, or navy grounds."
+    ]
+  }
+}

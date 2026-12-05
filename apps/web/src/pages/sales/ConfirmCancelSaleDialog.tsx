@@ -51,7 +51,7 @@ export function ConfirmCancelSaleDialog({
     >
       {sale && (
         <div className="flex flex-col gap-3" data-testid="confirm-cancel-sale-dialog">
-          <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-bg-subtle px-4 py-3">
+          <div className="flex items-baseline justify-between gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
             <span className="text-sm text-text-muted">{t('total')}</span>
             <Money value={sale.total} size="lg" currency />
           </div>

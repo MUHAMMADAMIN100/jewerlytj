@@ -183,11 +183,11 @@ export function RepayDialog({
                       aria-pressed={active}
                       onClick={() => setChannelId(item.id)}
                       className={cn(
-                        'flex h-12 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 px-3',
-                        'text-base font-semibold transition-all duration-150 active:scale-95',
+                        'flex h-12 min-w-0 cursor-pointer items-center justify-center gap-2 rounded-2xl border px-3',
+                        'text-base font-semibold transition-all duration-200 active:scale-95',
                         active
-                          ? 'border-transparent bg-brand-gradient text-on-brand shadow-glow-brand'
-                          : 'border-border-base/70 bg-surface text-text shadow-card hover:border-border-strong',
+                          ? 'border-brand-2/60 bg-satin text-text shadow-glow-brand'
+                          : 'border-border-base bg-surface text-text shadow-card hover:border-border-strong',
                       )}
                     >
                       <BankLogo name={item.name} className="size-7" />

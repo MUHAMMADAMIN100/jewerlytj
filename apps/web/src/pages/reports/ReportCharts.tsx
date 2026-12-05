@@ -93,6 +93,13 @@ export function DailyChart({
           }}
           style={onPick ? { cursor: 'pointer' } : undefined}
         >
+          {/* Столбцы — шампанское, темнеющее к основанию, как металл. */}
+          <defs>
+            <linearGradient id="bar-champagne" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="var(--brand)" />
+              <stop offset="100%" stopColor="var(--brand-2)" />
+            </linearGradient>
+          </defs>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" vertical={false} />
           <XAxis
             dataKey="label"
@@ -122,12 +129,15 @@ export function DailyChart({
           <Bar
             dataKey="revenue"
             name={t('revenue')}
-            fill="var(--brand)"
-            radius={[4, 4, 0, 0]}
+            fill="url(#bar-champagne)"
+            radius={[6, 6, 0, 0]}
             maxBarSize={36}
-            // Без анимации появления: столбцы рисуются сразу. С ней они
-            // оставались пустыми, пока шла анимация, а касса не витрина.
-            isAnimationActive={false}
+            // Столбцы вырастают от оси, затем прорисовывается линия прибыли:
+            // при смене периода видно, что данные новые.
+            isAnimationActive
+            animationBegin={80}
+            animationDuration={800}
+            animationEasing="ease-out"
           />
           <Line
             dataKey="profit"
@@ -137,7 +147,10 @@ export function DailyChart({
             strokeWidth={2}
             dot={{ r: 4, strokeWidth: 2, stroke: 'var(--surface)', fill: 'var(--success)' }}
             activeDot={{ r: 5 }}
-            isAnimationActive={false}
+            isAnimationActive
+            animationBegin={420}
+            animationDuration={900}
+            animationEasing="ease-out"
           />
         </ComposedChart>
       </ResponsiveContainer>
@@ -188,7 +201,13 @@ export function PaymentsDonut({
             cornerRadius={4}
             onClick={(slice: PaymentSlice) => onPick(slice.key)}
             style={{ cursor: 'pointer' }}
-            isAnimationActive={false}
+            // Кольцо раскрывается по кругу от верхней точки.
+            startAngle={90}
+            endAngle={-270}
+            isAnimationActive
+            animationBegin={120}
+            animationDuration={900}
+            animationEasing="ease-out"
           >
             {visible.map((slice) => (
               <Cell key={slice.key} fill={`var(--chart-${slice.slot})`} />

@@ -71,7 +71,7 @@ export function Pagination({
   };
 
   const arrow =
-    'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-border-base/70 bg-surface text-text shadow-card transition-colors hover:border-brand/40 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border-base/70';
+    'flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border-base bg-surface text-text shadow-card transition-colors hover:border-border-strong disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-border-base';
 
   return (
     <nav
@@ -114,11 +114,11 @@ export function Pagination({
               aria-label={`${t('pageLabel')} ${slot.page}`}
               aria-current={slot.page === current ? 'page' : undefined}
               className={cn(
-                'size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[15px] font-semibold nums transition-colors',
+                'size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border text-[15px] font-semibold nums transition-colors',
                 slot.wideOnly ? 'hidden sm:flex' : 'flex',
                 slot.page === current
-                  ? 'bg-brand-gradient text-on-brand shadow-glow-brand'
-                  : 'border border-border-base/70 bg-surface text-text shadow-card hover:border-brand/40',
+                  ? 'border-brand-2/50 bg-brand-gradient text-on-brand shadow-glow-brand'
+                  : 'border-border-base bg-surface text-text shadow-card hover:border-border-strong',
               )}
             >
               {slot.page}

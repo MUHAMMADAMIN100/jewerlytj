@@ -131,8 +131,8 @@ export default function PurchasesPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass flex items-center justify-between gap-3 border-b border-border-base/60 px-4 py-3">
-        <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">{t('purchases')}</h1>
+      <header className="sticky top-inset z-10 bg-surface flex items-center justify-between gap-3 border-b border-border-base px-4 py-3">
+        <h1 className="title-display text-[2rem] text-text lg:text-[2.5rem]">{t('purchases')}</h1>
 
         <Button
           variant="primary"
@@ -148,7 +148,7 @@ export default function PurchasesPage() {
         </Button>
       </header>
 
-      <div className="flex-1 p-4 pb-24">
+      <div className="flex-1 p-4 pb-24 lg:p-6">
         {isLoading ? (
           <div className="flex flex-col gap-3">
             {Array.from({ length: 5 }, (_, index) => (
@@ -162,7 +162,7 @@ export default function PurchasesPage() {
             <ul
               aria-busy={isPlaceholderData}
               className={cn(
-                'flex flex-col gap-3 transition-opacity duration-150',
+                'stagger flex flex-col gap-3 transition-opacity duration-150',
                 isPlaceholderData && 'pointer-events-none opacity-40',
               )}
             >
@@ -194,7 +194,7 @@ export default function PurchasesPage() {
                       <Money value={purchase.total} size="lg" />
                     </div>
 
-                    <ul className="mt-3 flex flex-col gap-0.5 border-t border-border-base/70 pt-2">
+                    <ul className="mt-3 flex flex-col gap-0.5 border-t border-border-base pt-2">
                       {purchase.items.map((item) => (
                         <li
                           key={item.id}

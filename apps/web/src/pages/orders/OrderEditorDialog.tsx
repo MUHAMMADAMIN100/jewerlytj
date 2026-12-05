@@ -209,7 +209,7 @@ export function OrderEditorDialog({
       footer={
         <div className="flex flex-col gap-3">
           {totals && (
-            <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-bg-subtle px-4 py-3">
+            <div className="flex items-baseline justify-between gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
               <span className="text-base font-semibold text-text-muted">{t('total')}</span>
               <span data-testid="order-editor-total">
                 <Money value={totals.total} size="xl" currency />
@@ -277,7 +277,7 @@ export function OrderEditorDialog({
           </div>
 
           {lines.length > 0 && (
-            <ul className="flex flex-col divide-y divide-border-base rounded-2xl border border-border-base/70 bg-surface">
+            <ul className="flex flex-col divide-y divide-border-base rounded-2xl border border-border-base bg-surface">
               {lines.map((line) => {
                 const lineTotal =
                   line.unitPrice * line.quantity - (parseMoney(line.discountText || '0') ?? 0);
@@ -402,7 +402,7 @@ export function OrderEditorDialog({
             {search && (
               <ul
                 className={cn(
-                  'flex flex-col divide-y divide-border-base overflow-hidden rounded-2xl border border-border-base/70 bg-surface transition-opacity',
+                  'flex flex-col divide-y divide-border-base overflow-hidden rounded-2xl border border-border-base bg-surface transition-opacity',
                   (isFetching || rawSearch.trim() !== search) && 'opacity-60',
                 )}
                 data-testid="order-product-results"

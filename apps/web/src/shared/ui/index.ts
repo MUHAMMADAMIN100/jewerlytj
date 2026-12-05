@@ -8,6 +8,6 @@ export { Select, Switch, SegmentedControl, type SelectOption } from './form-cont
 export { Keypad } from './keypad';
 export { Avatar } from './avatar';
 export { SearchField } from './search-field';
-export { BrandLogo, BrandMark } from './brand';
+export { BrandLogo, BrandMark, GemGlyph } from './brand';
 export { Pagination } from './pagination';
 export { Chip, ChipRow } from './chips';

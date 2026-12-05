@@ -135,14 +135,14 @@ export function DebtDetailsDialog({
             </div>
 
             {debt.note && (
-              <p className="flex gap-2 rounded-2xl bg-bg-subtle px-4 py-3 text-sm text-text">
+              <p className="flex gap-2 rounded-2xl border border-border-base bg-bg/70 px-4 py-3 text-sm text-text">
                 <StickyNote className="mt-0.5 size-4 shrink-0 text-text-muted" aria-hidden />
                 {debt.note}
               </p>
             )}
 
             {/* Главное число — остаток, под ним откуда он взялся. */}
-            <div className="rounded-2xl border border-border-base/70 bg-surface px-4 py-3 shadow-card">
+            <div className="rounded-2xl border border-border-base bg-surface px-4 py-3 shadow-card">
               <div className="flex items-baseline justify-between gap-3 border-b border-border-base pb-3">
                 <span className="text-base font-semibold text-text">{t('debtRemaining')}</span>
                 <Money
@@ -185,7 +185,7 @@ export function DebtDetailsDialog({
             </div>
 
             <Section title={t('debtPurchase')} icon={<Receipt />}>
-              <div className="rounded-2xl bg-bg-subtle px-4 py-3">
+              <div className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
                 <Line label={t('receiptNumber')}>
                   <span className="text-sm font-semibold">{debt.saleNumber}</span>
                 </Line>
@@ -202,7 +202,7 @@ export function DebtDetailsDialog({
               {!details ? (
                 <Skeleton className="h-24 w-full rounded-2xl" />
               ) : (
-                <ul className="divide-y divide-border-base rounded-2xl border border-border-base/70">
+                <ul className="divide-y divide-border-base rounded-2xl border border-border-base">
                   {details.items.map((item) => (
                     <li key={item.id} className="flex items-start justify-between gap-3 px-4 py-3">
                       <div className="min-w-0">
@@ -237,11 +237,11 @@ export function DebtDetailsDialog({
               {!details ? (
                 <Skeleton className="h-16 w-full rounded-2xl" />
               ) : details.payments.length === 0 ? (
-                <p className="rounded-2xl bg-bg-subtle px-4 py-3 text-sm text-text-muted">
+                <p className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3 text-sm text-text-muted">
                   {t('noRepayments')}
                 </p>
               ) : (
-                <ul className="divide-y divide-border-base rounded-2xl border border-border-base/70">
+                <ul className="divide-y divide-border-base rounded-2xl border border-border-base">
                   {details.payments.map((payment) => (
                     <li
                       key={payment.id}

@@ -79,9 +79,9 @@ function ToastItem({ item }: { item: Toast }) {
     <div
       role="status"
       className={cn(
-        'pointer-events-auto flex items-center gap-3 rounded-2xl border border-border-base/70',
+        'pointer-events-auto flex items-center gap-3 rounded-2xl border border-border-base',
         'bg-surface-raised py-2 pl-3 pr-2 text-text shadow-float',
-        'animate-in-up',
+        'animate-dialog-in',
       )}
     >
       <span
@@ -101,7 +101,7 @@ function ToastItem({ item }: { item: Toast }) {
             item.action?.onClick();
             dismiss(item.id);
           }}
-          className="flex h-11 shrink-0 cursor-pointer items-center rounded-full bg-brand-soft px-4 text-sm font-bold text-brand-text"
+          className="flex h-11 shrink-0 cursor-pointer items-center rounded-full border border-brand-2/50 bg-brand-soft px-4 text-sm font-bold text-brand-text transition-colors hover:bg-brand/40"
         >
           {item.action.label}
         </button>

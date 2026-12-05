@@ -35,9 +35,10 @@ export function SearchField({
         spellCheck={false}
         {...props}
         className={cn(
-          'h-12 w-full rounded-xl border border-transparent bg-bg-subtle pl-11 pr-11 text-base',
-          'text-text placeholder:text-text-faint transition-colors',
-          'focus:border-brand focus:bg-surface focus:outline-none focus:ring-4 focus:ring-brand/15',
+          'h-12 w-full rounded-full border border-border-base bg-bg-subtle/80 pl-11 pr-11 text-base',
+          'text-text placeholder:text-text-faint',
+          'transition-[background-color,border-color,box-shadow] duration-200 hover:border-border-strong',
+          'focus:border-brand-2 focus:bg-surface-raised focus:outline-none focus:ring-4 focus:ring-brand/30',
         )}
       />
       {value && (
@@ -45,7 +46,7 @@ export function SearchField({
           type="button"
           onClick={() => onValueChange('')}
           aria-label={t('close')}
-          className="absolute right-2 flex size-9 cursor-pointer items-center justify-center rounded-full text-text-faint transition-colors hover:bg-border-base hover:text-text"
+          className="absolute right-2 flex size-9 cursor-pointer items-center justify-center rounded-full text-text-faint transition-colors hover:bg-bg-subtle hover:text-text animate-pop"
         >
           <X className="size-5" />
         </button>

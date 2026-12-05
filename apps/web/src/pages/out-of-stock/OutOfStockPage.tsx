@@ -97,8 +97,8 @@ export default function OutOfStockPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
-        <h1 className="mb-3 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
+        <h1 className="mb-3 title-display text-[2rem] text-text lg:text-[2.5rem]">
           {t('navOutOfStock')}
         </h1>
 
@@ -128,7 +128,7 @@ export default function OutOfStockPage() {
         </div>
       </header>
 
-      <div className="flex-1 p-4 pb-24">
+      <div className="flex-1 p-4 pb-24 lg:p-6">
         {isLoading ? (
           <div className="flex flex-col gap-3">
             {Array.from({ length: 6 }, (_, index) => (
@@ -141,7 +141,7 @@ export default function OutOfStockPage() {
           <EmptyState icon={<PackageSearch />} title={t('nothingFound')} />
         ) : (
           <div className="flex flex-col gap-4">
-            <ul className="flex flex-col gap-3">
+            <ul className="stagger flex flex-col gap-3">
               {pageItems.map((product) => (
                 <OutOfStockRow key={product.id} product={product} onReceive={setReceiving} />
               ))}

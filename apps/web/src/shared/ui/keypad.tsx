@@ -25,9 +25,11 @@ export function Keypad({
 }) {
   const { t } = useTranslation();
   const keyClass = cn(
+    // Цифры — антиквой витрины, как гравировка на ценнике.
     'flex h-14 cursor-pointer items-center justify-center rounded-2xl',
-    'border border-border-base/70 bg-surface-raised text-2xl font-semibold text-text shadow-card',
-    'transition-all duration-100 active:scale-95 active:bg-bg-subtle active:shadow-none',
+    'border border-border-base bg-surface-raised font-display text-[1.75rem] font-medium text-text shadow-card',
+    'transition-[transform,background-color,border-color,box-shadow] duration-150',
+    'active:scale-95 active:border-brand-2/60 active:bg-brand-soft active:shadow-none',
     'hover:border-border-strong',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
   );
@@ -47,7 +49,7 @@ export function Keypad({
       ) : onClear ? (
         <button
           type="button"
-          className={cn(keyClass, 'text-base text-text-muted')}
+          className={cn(keyClass, 'font-sans text-base text-text-muted')}
           onClick={onClear}
         >
           C

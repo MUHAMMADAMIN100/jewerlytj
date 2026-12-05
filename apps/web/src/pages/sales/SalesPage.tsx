@@ -111,8 +111,8 @@ export default function SalesPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
-        <h1 className="mb-3 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
+        <h1 className="mb-3 title-display text-[2rem] text-text lg:text-[2.5rem]">
           {t('salesHistory')}
         </h1>
 
@@ -125,7 +125,7 @@ export default function SalesPage() {
         />
       </header>
 
-      <div className="flex flex-1 flex-col gap-4 p-4 pb-24">
+      <div className="flex flex-1 flex-col gap-4 p-4 pb-24 lg:p-6">
         <SalesFilters value={filters} onChange={setFilters} summary={summary} />
 
         {isLoading ? (
@@ -142,7 +142,7 @@ export default function SalesPage() {
           <ul
             aria-busy={stale}
             className={cn(
-              'flex flex-col gap-3 transition-opacity duration-150',
+              'stagger flex flex-col gap-3 transition-opacity duration-150',
               stale && 'pointer-events-none opacity-40',
             )}
           >
@@ -156,7 +156,7 @@ export default function SalesPage() {
                     onClick={() => setOpenSale(sale)}
                     className={cn(
                       'flex cursor-pointer items-center gap-3 px-4 py-3 transition-all',
-                      'hover:border-brand/40 hover:shadow-raised',
+                      'hover:border-brand-2/45 hover:shadow-raised',
                     )}
                   >
                     <button
@@ -335,7 +335,7 @@ export default function SalesPage() {
       >
         {currentSale && (
           <div className="flex flex-col gap-3">
-            <div className="overflow-hidden rounded-2xl border border-border-base/70 shadow-card">
+            <div className="overflow-hidden rounded-2xl border border-border-base shadow-card">
               <ReceiptView sale={currentSale} settings={settings} />
             </div>
             {currentSale.sms && <SmsStatusLine sms={currentSale.sms} />}

@@ -150,7 +150,7 @@ export function LabelPrintDialog({
       }
     >
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col items-center gap-2 rounded-2xl border border-border-base/70 bg-white p-4 shadow-card">
+        <div className="flex flex-col items-center gap-2 rounded-2xl border border-border-base bg-white p-4 shadow-card">
           <p className="text-sm font-semibold text-black">{product.nameRu}</p>
           <div ref={previewRef} className="[&_svg]:max-w-full" />
           {withPrice && (

@@ -136,9 +136,9 @@ export default function ExpensesPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
         <div className={cn('flex items-center justify-between gap-3', isOwner && 'mb-3')}>
-          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+          <h1 className="title-display text-[2rem] text-text lg:text-[2.5rem]">
             {t('expenses')}
           </h1>
           <Button
@@ -165,7 +165,7 @@ export default function ExpensesPage() {
         )}
       </header>
 
-      <div className="flex flex-1 flex-col gap-4 p-4 pb-24">
+      <div className="flex flex-1 flex-col gap-4 p-4 pb-24 lg:p-6">
         <ChipRow label={t('period')}>
           {PRESETS.map((item) => (
             <Chip
@@ -228,7 +228,7 @@ export default function ExpensesPage() {
           <ul
             aria-busy={isPlaceholderData}
             className={cn(
-              'flex flex-col gap-3 transition-opacity duration-150',
+              'stagger flex flex-col gap-3 transition-opacity duration-150',
               isPlaceholderData && 'pointer-events-none opacity-40',
             )}
           >
@@ -295,7 +295,7 @@ export default function ExpensesPage() {
       >
         {deleting && (
           <div className="flex flex-col gap-3">
-            <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-bg-subtle px-4 py-3">
+            <div className="flex items-baseline justify-between gap-3 rounded-2xl border border-border-base bg-bg/70 px-4 py-3">
               <span className="min-w-0 truncate text-sm text-text-muted">
                 {categoryLabel(deleting.category, t)}
               </span>
@@ -349,7 +349,7 @@ function ExpenseRow({
     <Card
       className={cn(
         'flex items-start gap-3 px-4 py-3',
-        onOpen && 'transition-all hover:border-brand/40 hover:shadow-raised',
+        onOpen && 'transition-all hover:border-brand-2/45 hover:shadow-raised',
       )}
     >
       <span

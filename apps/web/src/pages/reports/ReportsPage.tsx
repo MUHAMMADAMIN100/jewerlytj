@@ -2,14 +2,8 @@ import { Suspense, useState, type ReactNode } from 'react';
 import {
   BarChart3,
   ChevronRight,
-  Coins,
   Globe,
   HandCoins,
-  PiggyBank,
-  Receipt,
-  ShoppingBag,
-  TrendingUp,
-  Wallet,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { formatMoney } from '@chrono/shared';
@@ -129,8 +123,8 @@ export default function ReportsPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
-        <h1 className="mb-3 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
+        <h1 className="mb-3 title-display text-[2rem] text-text lg:text-[2.5rem]">
           {t('reports')}
         </h1>
 
@@ -145,9 +139,9 @@ export default function ReportsPage() {
         />
       </header>
 
-      <div className="flex-1 space-y-4 p-4 pb-24">
+      <div className="flex-1 space-y-4 p-4 pb-24 lg:p-6">
         {isLoading ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {Array.from({ length: 4 }, (_, index) => (
               <Skeleton key={index} className="h-24 w-full" />
             ))}
@@ -158,7 +152,7 @@ export default function ReportsPage() {
           // Продаж не было, а расходы были — аренду платят и в выходной:
           // отчёт показывает их и чистую прибыль в минусе.
           <>
-            <p className="rounded-2xl bg-bg-subtle px-4 py-3 text-sm text-text-muted">
+            <p className="rounded-2xl border border-border-base bg-bg/70 px-4 py-3 text-sm text-text-muted">
               {t('expensesNoSales')}
             </p>
             <ExpenseCards summary={summary} onOpen={() => setExpensesOpen(true)} />
@@ -166,30 +160,28 @@ export default function ReportsPage() {
           </>
         ) : (
           <>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Плитки по две и на телефоне: цифры читаются сразу, а графики
+                не уезжают на два экрана вниз. */}
+            <div className="stagger grid grid-cols-2 gap-3 lg:grid-cols-4">
               <MetricCard
                 label={t('revenue')}
                 value={summary.revenue}
-                icon={<TrendingUp />}
                 accent
                 onClick={() => setMetric('revenue')}
               />
               <MetricCard
                 label={t('profit')}
                 value={summary.profit}
-                icon={<Coins />}
                 tone="success"
                 onClick={() => setMetric('profit')}
               />
               <MetricCard
                 label={t('averageCheck')}
                 value={summary.averageCheck}
-                icon={<Receipt />}
                 onClick={() => setMetric('averageCheck')}
               />
               <MetricCard
                 label={t('salesCount')}
-                icon={<ShoppingBag />}
                 plain={String(summary.salesCount)}
                 hint={
                   summary.returnsCount > 0
@@ -484,11 +476,10 @@ function ExpenseCards({ summary, onOpen }: { summary: ReportSummary; onOpen: () 
   const { t, language } = useTranslation();
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2" data-testid="report-expenses">
+    <div className="stagger grid grid-cols-2 gap-3" data-testid="report-expenses">
       <MetricCard
         label={t('expenses')}
         value={summary.expenses.total}
-        icon={<Wallet />}
         tone={summary.expenses.total > 0 ? 'danger' : undefined}
         hint={
           summary.expenses.count > 0
@@ -503,7 +494,6 @@ function ExpenseCards({ summary, onOpen }: { summary: ReportSummary; onOpen: () 
       <MetricCard
         label={t('netProfit')}
         value={summary.netProfit}
-        icon={<PiggyBank />}
         tone={summary.netProfit < 0 ? 'danger' : 'success'}
         onClick={onOpen}
       />
@@ -518,7 +508,6 @@ function MetricCard({
   hint,
   tone,
   accent,
-  icon,
   onClick,
 }: {
   label: string;
@@ -528,43 +517,44 @@ function MetricCard({
   tone?: 'success' | 'danger';
   /** Главная плитка — выручка — на фирменном градиенте. */
   accent?: boolean;
-  icon: ReactNode;
   onClick: () => void;
 }) {
   return (
     <Card
       className={cn(
-        'relative overflow-hidden transition-shadow hover:shadow-raised',
-        accent && 'border-transparent bg-brand-gradient shadow-glow-brand',
+        'relative overflow-hidden transition-[box-shadow,translate] duration-300 hover:-translate-y-0.5 hover:shadow-raised',
+        // Выручка — на атласе шампанского с золотой кромкой: главная цифра
+        // отчёта, но без тяжёлой заливки.
+        accent && 'border-brand-2/40 bg-satin',
       )}
     >
-      {accent && (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-10 -top-16 size-40 rounded-full bg-white/15 blur-2xl"
-        />
-      )}
 
       {/* Вся плитка — кнопка: по клику открывается разбор цифры. */}
       <button
         type="button"
         onClick={onClick}
-        className="relative flex w-full cursor-pointer items-start justify-between gap-3 p-4 text-left"
+        className="relative flex w-full cursor-pointer items-start gap-3 p-3.5 text-left sm:p-4"
       >
         <span className="min-w-0">
           <span
             className={cn(
-              'block text-xs font-semibold uppercase tracking-wide',
-              accent ? 'text-on-brand/80' : 'text-text-faint',
+              'mb-2 block text-[13px] font-medium',
+              accent ? 'text-brand-text' : 'text-text-muted',
             )}
           >
             {label}
           </span>
 
           {value !== undefined ? (
-            <Money value={value} size="xl" tone={accent ? 'inverse' : tone} />
+            <Money
+              value={value}
+              size="xl"
+              tone={tone}
+              animate={0}
+              className="text-[1.5rem] sm:text-[2.125rem]"
+            />
           ) : (
-            <span className="money-display block text-[2rem] leading-none font-bold text-text">
+            <span className="money-display block text-[1.5rem] leading-none text-text sm:text-[2.125rem]">
               {plain}
             </span>
           )}
@@ -577,20 +567,6 @@ function MetricCard({
           )}
         </span>
 
-        <span
-          className={cn(
-            'flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-5',
-            accent
-              ? 'bg-white/20 text-on-brand'
-              : tone === 'success'
-                ? 'bg-success-soft text-success'
-                : tone === 'danger'
-                  ? 'bg-danger-soft text-danger'
-                  : 'bg-brand-soft text-brand-text',
-          )}
-        >
-          {icon}
-        </span>
       </button>
     </Card>
   );

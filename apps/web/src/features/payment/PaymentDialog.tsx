@@ -4,7 +4,9 @@ import {
   CreditCard,
   HandCoins,
   MessageSquareText,
+  Minus,
   Phone,
+  Plus,
   UserRound,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -244,20 +246,22 @@ export function PaymentDialog({
         disabled={disabled}
         onClick={() => selectMode(value)}
         className={cn(
-          'flex h-24 min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 px-1',
-          'text-sm font-semibold transition-all duration-150 active:scale-95',
+          'flex h-24 min-w-0 cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border px-1',
+          'text-sm font-semibold transition-all duration-200 active:scale-95',
           'disabled:cursor-not-allowed disabled:opacity-45 disabled:active:scale-100',
           active
-            ? 'border-brand bg-brand-soft text-brand-text ring-4 ring-brand/15'
-            : 'border-border-base/70 bg-surface text-text-muted shadow-card hover:border-border-strong',
+            ? 'border-brand-2/60 bg-satin text-text shadow-glow-brand'
+            : 'border-border-base bg-surface text-text-muted shadow-card hover:border-border-strong',
         )}
       >
         {/* Иконка в круге: у выбранного способа круг заливается фирменным
             градиентом — выбор виден издалека. */}
         <span
           className={cn(
-            'flex size-10 items-center justify-center rounded-full transition-all',
-            active ? 'bg-brand-gradient text-on-brand shadow-glow-brand' : 'bg-bg-subtle',
+            'flex size-10 items-center justify-center rounded-full border transition-all duration-300',
+            active
+              ? 'scale-110 border-brand-2/50 bg-brand-gradient text-on-brand shadow-glow-brand'
+              : 'border-border-base bg-bg',
           )}
         >
           <Icon className="size-5" />
@@ -288,13 +292,13 @@ export function PaymentDialog({
               aria-pressed={active}
               onClick={() => setChannelId(item.id)}
               className={cn(
-                'flex h-14 min-w-0 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border-2 px-3',
-                'text-base font-semibold transition-all duration-150 active:scale-95',
+                'flex h-14 min-w-0 cursor-pointer items-center justify-center gap-2.5 rounded-2xl border px-3',
+                'text-base font-semibold transition-all duration-200 active:scale-95',
                 active
-                  ? 'border-transparent bg-brand-gradient text-on-brand shadow-glow-brand'
+                  ? 'border-brand-2/60 bg-satin text-text shadow-glow-brand'
                   : channelMissing
                     ? 'border-warning/60 bg-surface text-text shadow-card hover:border-warning'
-                    : 'border-border-base/70 bg-surface text-text shadow-card hover:border-border-strong',
+                    : 'border-border-base bg-surface text-text shadow-card hover:border-border-strong',
               )}
             >
               <BankLogo name={item.name} className="size-8" />
@@ -324,7 +328,7 @@ export function PaymentDialog({
           {needsCashInput && (
             <div
               className={cn(
-                'flex items-baseline justify-between rounded-2xl px-4 py-3',
+                'flex items-baseline justify-between rounded-2xl px-4 py-3 transition-colors duration-300',
                 notEnoughCash ? 'bg-danger-soft' : change > 0 ? 'bg-success-soft' : 'bg-bg-subtle',
               )}
             >
@@ -335,6 +339,7 @@ export function PaymentDialog({
                 value={notEnoughCash ? change : Math.max(0, change)}
                 size="xl"
                 tone={notEnoughCash ? 'danger' : change > 0 ? 'success' : 'default'}
+                animate
               />
             </div>
           )}
@@ -357,14 +362,12 @@ export function PaymentDialog({
       }
     >
       <div className="flex flex-col gap-5">
-        {/* Итог — на фирменной карточке: главное число окна. */}
-        <div className="relative flex items-baseline justify-between overflow-hidden rounded-2xl bg-brand-gradient px-5 py-5 shadow-glow-brand">
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -right-10 -top-16 size-44 rounded-full bg-white/15 blur-2xl"
-          />
-          <span className="relative text-base font-semibold text-on-brand/85">{t('total')}</span>
-          <Money value={total} size="hero" tone="inverse" className="relative" />
+        {/* Итог — на атласе шампанского с золотой кромкой: главное число
+            окна, антиквой витрины. На телефоне ниже: первый ряд цифр
+            клавиатуры должен быть виден над подвалом без прокрутки. */}
+        <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-satin px-5 py-3 hairline-gold sm:py-5">
+          <span className="text-base font-semibold text-brand-text">{t('total')}</span>
+          <Money value={total} size="hero" className="text-[2.25rem] sm:text-[3.5rem]" />
         </div>
 
         <div>
@@ -383,14 +386,18 @@ export function PaymentDialog({
             disabled={channels.length === 0}
             onClick={() => selectMode(mode === 'MIXED' ? 'CASH' : 'MIXED')}
             className={cn(
-              'h-11 cursor-pointer rounded-xl border border-dashed text-sm font-semibold transition-colors',
+              'flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed text-sm font-semibold transition-colors',
               'disabled:cursor-not-allowed disabled:opacity-45',
               mode === 'MIXED'
                 ? 'border-brand bg-brand-soft text-brand-text'
                 : 'border-border-strong text-text-muted hover:border-brand hover:text-brand-text',
             )}
           >
-            {mode === 'MIXED' ? '− ' : '+ '}
+            {mode === 'MIXED' ? (
+              <Minus className="size-4" aria-hidden />
+            ) : (
+              <Plus className="size-4" aria-hidden />
+            )}
             {t('cashAndCashless')}
           </button>
         )}
@@ -419,12 +426,11 @@ export function PaymentDialog({
               )}
             >
               <MessageSquareText className="size-4" aria-hidden />
-              {smsOpen ? '− ' : '+ '}
               {t('smsReceipt')}
             </button>
 
             {smsOpen && (
-              <div className="flex flex-col gap-3 rounded-2xl bg-bg-subtle p-4 animate-in-fade sm:flex-row sm:items-start">
+              <div className="flex flex-col gap-3 rounded-2xl border border-border-base bg-bg/70 p-4 animate-in-fade sm:flex-row sm:items-start">
                 <Input
                   label={t('smsPhoneLabel')}
                   type="tel"
@@ -499,7 +505,7 @@ export function PaymentDialog({
               />
             </div>
 
-            <div className="flex flex-col gap-3 rounded-2xl bg-bg-subtle p-4">
+            <div className="flex flex-col gap-3 rounded-2xl border border-border-base bg-bg/70 p-4">
               <div className="flex items-center justify-between gap-3">
                 <span className="min-w-0">
                   <span className="block text-sm font-medium text-text">{t('debtPrepaid')}</span>
@@ -566,7 +572,7 @@ export function PaymentDialog({
         {channelButtons}
 
         {mode === 'MIXED' && (
-          <div className="flex flex-col gap-3 rounded-2xl bg-bg-subtle p-4">
+          <div className="flex flex-col gap-3 rounded-2xl border border-border-base bg-bg/70 p-4">
             <div className="flex items-center justify-between gap-3">
               <span className="text-sm font-medium text-text-muted">{t('cashPart')}</span>
               <input
@@ -607,9 +613,9 @@ export function PaymentDialog({
                 placeholder={formatMoney(cashDue, { grouping: false })}
                 aria-label={t('received')}
                 className={cn(
-                  'h-14 w-44 rounded-xl border border-border-base bg-bg-subtle px-3 text-right',
-                  'text-2xl font-bold nums text-text',
-                  'focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25',
+                  'h-14 w-44 rounded-xl border border-border-base bg-bg-subtle/80 px-3 text-right',
+                  'money-display text-[1.75rem] text-text transition-[border-color,box-shadow,background-color] duration-200',
+                  'focus:border-brand-2 focus:bg-surface-raised focus:outline-none focus:ring-4 focus:ring-brand/30',
                   notEnoughCash && 'border-danger focus:border-danger focus:ring-danger/25',
                 )}
               />

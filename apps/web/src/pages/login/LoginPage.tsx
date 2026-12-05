@@ -1,27 +1,29 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { Languages, Lock, Moon, Sun, User } from 'lucide-react';
+import { Languages, Lock, User } from 'lucide-react';
 import { describeError } from '@/shared/api/client';
 import { cn } from '@/shared/lib/cn';
 import { useTranslation } from '@/shared/lib/i18n';
-import { useThemeStore } from '@/shared/lib/theme';
 import { BrandLogo, Button, Input, Keypad } from '@/shared/ui';
 import { useAuthStore } from '@/entities/auth/model';
 
-/** Точки, показывающие, сколько цифр PIN уже введено. */
+/**
+ * Сколько цифр PIN уже введено: четыре ромбика огранки, набранные
+ * наполняются золотом. Неверный PIN — ромбики краснеют и качаются.
+ */
 function PinDots({ length, error }: { length: number; error: boolean }) {
   return (
-    <div className={cn('flex justify-center gap-3', error && 'animate-flash')}>
+    <div className={cn('flex justify-center gap-4 py-1', error && 'animate-shake')}>
       {[0, 1, 2, 3].map((index) => (
         <span
           key={index}
           className={cn(
-            'size-4 rounded-full transition-all duration-150',
+            'size-3.5 rotate-45 rounded-[3px] transition-all duration-300 ease-[var(--ease-spring)]',
             error
               ? 'bg-danger'
               : index < length
-                ? 'scale-110 bg-brand-gradient shadow-glow-brand'
-                : 'bg-border-strong',
+                ? 'scale-125 bg-brand-gradient shadow-glow-brand'
+                : 'border border-border-strong bg-surface',
           )}
         />
       ))}
@@ -31,8 +33,6 @@ function PinDots({ length, error }: { length: number; error: boolean }) {
 
 export default function LoginPage() {
   const { t, language, setLanguage } = useTranslation();
-  const theme = useThemeStore((state) => state.theme);
-  const toggleTheme = useThemeStore((state) => state.toggle);
 
   const status = useAuthStore((state) => state.status);
   const user = useAuthStore((state) => state.user);
@@ -95,52 +95,47 @@ export default function LoginPage() {
 
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-bg">
-      {/* Лучи солнца из логотипа расходятся от нижнего края: первый экран
-          встречает брендом бутика, а не пустой формой. */}
-      <div aria-hidden className="sunburst pointer-events-none absolute inset-0" />
+      {/* Грани большого бриллианта тонкими линиями за формой: первый экран
+          встречает витриной бутика, а не пустой формой. */}
+      <div aria-hidden className="facets pointer-events-none absolute inset-0 animate-in-fade" />
 
       <header className="relative flex items-center justify-end gap-3 p-4 pt-safe">
         <button
           type="button"
           onClick={() => setLanguage(language === 'ru' ? 'tj' : 'ru')}
           className={cn(
-            'flex h-11 cursor-pointer items-center gap-2 rounded-xl px-3',
-            'text-sm font-semibold text-text-muted transition-colors hover:bg-bg-subtle hover:text-text',
+            'flex h-11 cursor-pointer items-center gap-2 rounded-full border border-border-base bg-surface/80 px-4',
+            'text-sm font-semibold text-text-muted shadow-card transition-colors hover:border-border-strong hover:text-text',
           )}
         >
           <Languages className="size-4" />
           {language === 'ru' ? 'Тоҷикӣ' : 'Русский'}
         </button>
-
-        <button
-          type="button"
-          onClick={toggleTheme}
-          aria-label={theme === 'dark' ? t('themeLight') : t('themeDark')}
-          className={cn(
-            'flex size-11 cursor-pointer items-center justify-center rounded-full',
-            'text-text-muted transition-colors hover:bg-bg-subtle hover:text-text',
-          )}
-        >
-          {theme === 'dark' ? <Sun className="size-5" /> : <Moon className="size-5" />}
-        </button>
       </header>
 
       <main className="relative flex flex-1 items-center justify-center px-4 pb-10">
         <div className="w-full max-w-sm">
-          <div className="mb-8 flex flex-col items-center gap-4 text-center">
-            <BrandLogo className="w-44 drop-shadow-[0_18px_40px_rgb(0_0_0/0.35)]" />
-            <div>
+          <div className="relative isolate mb-7 flex flex-col items-center gap-5 text-center">
+            {/* Под знаком и заголовком грани фона гаснут в цвет слоновой
+                кости: линии не перечёркивают надпись JEWELRY.TJ. */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -inset-x-16 -inset-y-10 -z-10 bg-[radial-gradient(closest-side,var(--bg)_62%,transparent)]"
+            />
+            {/* Камень знака «гравируется» линиями при каждом открытии входа. */}
+            <BrandLogo draw className="w-56" />
+            <div className="animate-in-up [animation-delay:0.5s]">
               {/* Название для программ чтения с экрана: на логотипе оно уже
                   нарисовано, второй раз крупно писать его незачем. */}
               <h1 className="sr-only">{t('appName')}</h1>
-              <p className="font-display text-2xl font-semibold tracking-[-0.01em] text-text">
+              <p className="title-display text-[2rem] text-text">
                 {lockedToPin ? user.fullName : t('login')}
               </p>
             </div>
           </div>
 
           {lockedToPin ? (
-            <div className="flex flex-col gap-6 border-beam rounded-3xl border border-border-base/70 bg-surface p-5 shadow-raised">
+            <div className="flex flex-col gap-6 rounded-[1.75rem] border border-border-base bg-surface p-5 shadow-float animate-dialog-in [animation-delay:0.25s]">
               <PinDots length={pin.length} error={Boolean(error)} />
 
               {error && (
@@ -174,7 +169,7 @@ export default function LoginPage() {
           ) : (
             <form
               onSubmit={handlePasswordSubmit}
-              className="flex flex-col gap-4 border-beam rounded-3xl border border-border-base/70 bg-surface p-5 shadow-raised"
+              className="flex flex-col gap-4 rounded-[1.75rem] border border-border-base bg-surface p-6 shadow-float animate-dialog-in [animation-delay:0.25s]"
             >
               <Input
                 label={t('loginField')}

@@ -122,7 +122,7 @@ export function ProductDetailsDialog({
             zoomable
           />
           <div className="min-w-0 flex-1">
-            <p className="font-display text-2xl leading-tight font-semibold tracking-[-0.01em] text-text">
+            <p className="title-serif text-[1.5rem] text-text">
               {pickName(product)}
             </p>
             {product.archived && (
@@ -134,9 +134,9 @@ export function ProductDetailsDialog({
         </div>
 
         {/* Цена — главное число карточки. */}
-        <div className="hairline-gold flex items-baseline justify-between rounded-2xl bg-brand-soft px-4 py-3">
+        <div className="hairline-gold flex items-baseline justify-between rounded-2xl bg-satin px-4 py-3">
           <span className="text-sm font-medium text-text-muted">{t('sellPrice')}</span>
-          <Money value={product.price} size="xl" tone="brand" currency />
+          <Money value={product.price} size="xl" currency />
         </div>
 
         <dl className="grid grid-cols-2 gap-3">
@@ -188,7 +188,7 @@ export function ProductDetailsDialog({
         {isOwner && movements && movements.length > 0 && (
           <div>
             <p className="mb-2 text-sm font-semibold text-text-muted">{t('stockHistory')}</p>
-            <ul className="divide-y divide-border-base rounded-2xl border border-border-base/70">
+            <ul className="divide-y divide-border-base rounded-2xl border border-border-base">
               {movements.slice(0, 6).map((movement) => (
                 <li key={movement.id} className="flex items-center justify-between gap-3 px-3 py-2">
                   <div className="min-w-0">
@@ -238,7 +238,7 @@ export function Fact({
   wide?: boolean;
 }) {
   return (
-    <div className={cn('rounded-2xl bg-bg-subtle px-4 py-3', wide && 'col-span-2')}>
+    <div className={cn('rounded-2xl border border-border-base bg-bg/70 px-4 py-3', wide && 'col-span-2')}>
       <dt className="text-xs font-medium text-text-faint">{label}</dt>
       <dd className="mt-0.5 flex min-w-0 flex-wrap items-center text-[15px] text-text">
         {children}

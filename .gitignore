@@ -32,3 +32,8 @@ apps/web/test-results/
 .vercel
 .env*
 !.env.example
+
+# Impeccable: review screenshots and the detector cache are local evidence
+apps/web/.impeccable/review/
+apps/web/.impeccable/hook.cache.json
+apps/web/.impeccable/config.local.json

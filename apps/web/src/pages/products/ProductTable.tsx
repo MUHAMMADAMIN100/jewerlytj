@@ -125,12 +125,12 @@ export function ProductTable({
 }) {
   const { t } = useTranslation();
   const head =
-    'whitespace-nowrap px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-text-faint';
+    'whitespace-nowrap px-4 py-3 text-left text-[13px] font-medium text-text-faint';
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-border-base/70 bg-surface shadow-card">
+    <div className="overflow-hidden rounded-2xl border border-border-base bg-surface shadow-card">
       <table className="w-full table-fixed border-collapse text-[15px]">
-        <thead className="border-b border-border-base/70 bg-bg-subtle/60">
+        <thead className="border-b border-border-base bg-bg-subtle/60">
           <tr>
             {/* Название забирает всё свободное место, остальным колонкам —
                 ширина по содержимому: так ничего не обрезается зря. */}
@@ -147,7 +147,7 @@ export function ProductTable({
             </th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-border-base/70">
+        <tbody className="divide-y divide-border-base">
           {products.map((product) => {
             const margin = marginOf(product);
             return (
@@ -262,7 +262,7 @@ export function ProductListRow({
       // названию: нижняя часть с остатком раньше молчала.
       onClick={() => actions.open(product)}
       className={cn(
-        'cursor-pointer rounded-2xl border border-border-base/70 bg-surface shadow-card',
+        'cursor-pointer rounded-2xl border border-border-base bg-surface shadow-card',
         'transition-colors active:bg-brand-soft/60',
         product.archived && 'opacity-60',
       )}

@@ -91,9 +91,9 @@ export default function ProductsPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <h1 className="font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+          <h1 className="title-display text-[2rem] text-text lg:text-[2.5rem]">
             {t('products')}
           </h1>
 
@@ -179,7 +179,7 @@ export default function ProductsPage() {
       <div
         aria-busy={stale}
         className={cn(
-          'flex-1 p-4 pb-24 transition-opacity duration-150',
+          'flex-1 p-4 pb-24 lg:p-6 transition-opacity duration-150',
           stale && 'pointer-events-none opacity-40',
         )}
       >
@@ -196,7 +196,7 @@ export default function ProductsPage() {
             {wide ? (
               <ProductTable products={pageItems} isOwner={isOwner} actions={actions} />
             ) : (
-              <ul className="flex flex-col gap-3">
+              <ul className="stagger flex flex-col gap-3">
                 {pageItems.map((product) => (
                   <ProductListRow
                     key={product.id}

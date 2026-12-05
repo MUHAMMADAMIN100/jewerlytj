@@ -61,8 +61,8 @@ export default function DebtsPage() {
 
   return (
     <div className="flex min-h-full flex-col">
-      <header className="sticky top-inset z-10 glass border-b border-border-base/60 px-4 py-3">
-        <h1 className="mb-3 font-display text-[1.75rem] leading-tight font-semibold tracking-[-0.01em] text-text">
+      <header className="sticky top-inset z-10 bg-surface border-b border-border-base px-4 pt-4 pb-3 lg:px-6 lg:pt-6">
+        <h1 className="mb-3 title-display text-[2rem] text-text lg:text-[2.5rem]">
           {t('debts')}
         </h1>
 
@@ -88,7 +88,7 @@ export default function DebtsPage() {
         </div>
       </header>
 
-      <div className="flex-1 space-y-4 p-4 pb-24">
+      <div className="flex-1 space-y-4 p-4 pb-24 lg:p-6">
         {/* Сводка: сколько должны и сколько из этого просрочено. Плитка
             просрочки открывает список просроченных. */}
         <div className="grid grid-cols-2 gap-3">
@@ -154,7 +154,7 @@ export default function DebtsPage() {
           <ul
             aria-busy={stale}
             className={cn(
-              'flex flex-col gap-3 transition-opacity duration-150',
+              'stagger flex flex-col gap-3 transition-opacity duration-150',
               stale && 'pointer-events-none opacity-40',
             )}
           >
@@ -196,7 +196,7 @@ function DebtRow({ debt, onOpen }: { debt: DebtDto; onOpen: () => void }) {
       className="w-full cursor-pointer text-left"
       data-testid="debt-row"
     >
-      <Card className="px-4 py-3 transition-all hover:border-brand/40 hover:shadow-raised">
+      <Card className="px-4 py-3 transition-all hover:border-brand-2/45 hover:shadow-raised">
         <div className="flex items-center gap-3">
           <Avatar name={debt.customerName} className="size-11 shrink-0 rounded-full" />
 

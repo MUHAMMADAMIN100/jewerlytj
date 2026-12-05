@@ -1,199 +1,147 @@
 @import 'tailwindcss';
 
 /**
- * Дизайн-система «Chrono» — в фирменном стиле бутика chrono.tj.
+ * Дизайн-система jewelry.tj — «витрина ювелира».
  *
- * Бренд — оригинальные часы: глубокий ночной синий и золото, как логотип с
- * солнцем над горами и золотые кольца в их Instagram. Золото — единственный
- * акцент: главное действие, выбранное, итоги. Самое яркое золото отдано
- * кнопке оплаты, чтобы на экране кассы оставалось одно главное пятно.
+ * Фон — слоновая кость, как подложка витрины; карточки — белые лотки с тонкой
+ * кромкой цвета шампанского; текст и главные кнопки — графит. Золото
+ * шампанского — только там, где совершается продажа (кнопка оплаты), где
+ * что-то выбрано, и в знаке бриллианта. Тема одна — светлая.
  *
- * Шрифт один на всё — Onest: логотип, заголовки, суммы, рабочий текст и
- * печать. Строгий гротеск без шаблонного сочетания «изящная антиква плюс
- * Inter», хорошо читается с телефона и содержит все таджикские буквы
- * (ғ, ӣ, қ, ӯ, ҳ, ҷ) — это проверено в браузере, у многих «премиальных»
- * шрифтов их нет. Иерархию задают вес, размер и разрядка, а не смена шрифта.
+ * Шрифты:
+ * - Noto Serif Display — заголовки экранов, логотип и крупные суммы.
+ *   Контрастная антиква ювелирных витрин; в браузере проверено, что в ней
+ *   есть все таджикские буквы (ғ ӣ қ ӯ ҳ ҷ). У Playfair, Bodoni Moda, Prata
+ *   и Marcellus части этих букв нет.
+ * - Noto Serif — та же антиква в начертании для мелкого кегля: заголовки
+ *   окон и карточек. У Display на 20–28 px волосные линии слишком тонки —
+ *   верхняя черта «п» пропадала, и «Оплата» читалась как «Оıлата».
+ * - Onest — весь рабочий текст: поля, кнопки, списки, чек.
  */
 
 @theme {
   --font-sans:
     'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  /* Заголовки и крупные суммы — тем же шрифтом. Отдельные переменные
-     оставлены, чтобы роль текста была видна в разметке. */
-  --font-display: var(--font-sans);
-  --font-logo: var(--font-sans);
+  --font-display: 'Noto Serif Display', 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --font-logo: var(--font-display);
 
   /* Плотная шкала: на экране кассы важнее показать больше товара. */
   --spacing: 0.25rem;
 
-  /* Скругления — стандартная шкала Tailwind: поля и кнопки rounded-xl
-     (12 px), карточки rounded-2xl (16 px), окна rounded-3xl (24 px). */
-
-  --ease-out-quick: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Плавное замедление: движение начинается уверенно и мягко садится. */
+  --ease-out-quick: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Пружина с едва заметным перелётом — для окон и выбранного. */
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --ease-in-quick: cubic-bezier(0.55, 0, 0.75, 0.3);
 }
 
-/**
- * Глубина вместо рамок.
- *
- * Поверхности отделяются от фона мягкой многослойной тенью, а не серой
- * линией. Цвет тени — ночной синий, как у фона: чёрная тень на холодном фоне
- * выглядит грязным пятном.
- */
-
-/* Светлая тема: слоновая кость и золото. Текст — ночной синий бренда, золото
-   для подписей затемнено до бронзы, чтобы держать 4.5:1 на светлом фоне. */
 :root {
-  --bg: oklch(96.8% 0.012 85);
-  --bg-subtle: oklch(94% 0.016 85);
-  --surface: oklch(99.4% 0.004 85);
-  --surface-raised: oklch(99.4% 0.004 85);
-  --border: oklch(90.5% 0.018 85);
-  --border-strong: oklch(82% 0.028 85);
+  color-scheme: light;
 
-  --text: oklch(22% 0.04 262);
-  --text-muted: oklch(45% 0.03 262);
-  /* Не бледнее 50 %: подписи полей лежат и на серой, и на золотой
-     подложке, там 53 % давали контраст ниже 4.5. */
-  --text-faint: oklch(50% 0.025 262);
+  /* Слоновая кость: фон, тихие заливки полей, боковая панель. */
+  --bg: oklch(97.4% 0.01 85);
+  --bg-subtle: oklch(94.8% 0.013 83);
+  --rail: oklch(96% 0.012 84);
+  /* Белый лоток и всплывающее поверх него. */
+  --surface: oklch(99.7% 0.002 90);
+  --surface-raised: oklch(100% 0 0);
+  /* Кромка цвета шампанского вместо серой линии. */
+  --border: oklch(90.6% 0.017 82);
+  --border-strong: oklch(83.5% 0.027 80);
+  /* Дорожка выключателя: контраст с белым не ниже 3:1 в обоих положениях,
+     иначе «вкл» и «выкл» на белом лотке почти не различить. */
+  --toggle-off: oklch(64% 0.014 72);
+  --toggle-on: oklch(62% 0.1 74);
 
-  /* Золото: светлый край градиента и глубокий медовый. */
-  --brand: oklch(76% 0.12 83);
-  --brand-2: oklch(64% 0.13 66);
-  --brand-hover: oklch(72% 0.125 80);
-  --brand-soft: oklch(93.5% 0.045 86);
-  --brand-text: oklch(49% 0.1 72);
-  --on-brand: oklch(19% 0.04 262);
+  /* Графит — тёплый, не синий и не чистый чёрный. */
+  --text: oklch(24.5% 0.012 65);
+  --text-muted: oklch(44% 0.014 65);
+  /* Не светлее 51 %: подписи лежат и на белом, и на слоновой кости. */
+  --text-faint: oklch(51% 0.015 68);
 
-  /* Оплата — то же золото, но ярче и с бликом. */
-  --pay: oklch(83% 0.13 88);
-  --pay-2: oklch(67% 0.14 64);
-  --pay-hover: oklch(79% 0.135 84);
-  --on-pay: oklch(18% 0.04 262);
+  /* Шампанское: светлый край градиента и старое золото. */
+  --brand: oklch(85% 0.058 83);
+  --brand-2: oklch(73.5% 0.085 74);
+  --brand-hover: oklch(81% 0.068 80);
+  --brand-soft: oklch(95.2% 0.026 84);
+  /* Золото для текста — бронза, чтобы держать 4.5:1 на белом. */
+  --brand-text: oklch(49% 0.085 68);
+  --on-brand: oklch(24% 0.02 65);
 
-  --success: oklch(49% 0.12 155);
-  --success-soft: oklch(94.5% 0.04 155);
-  --warning: oklch(53% 0.14 48);
-  --warning-soft: oklch(95% 0.045 60);
-  --danger: oklch(53% 0.19 22);
-  --danger-hover: oklch(47% 0.19 22);
-  --danger-soft: oklch(95% 0.03 22);
+  /* Графитовая кнопка главного действия. */
+  --ink: oklch(27% 0.012 65);
+  --ink-hover: oklch(34% 0.014 65);
+  --on-ink: oklch(97.5% 0.012 85);
+
+  /* Оплата — самое богатое золото на экране, с бликом. */
+  --pay: oklch(86% 0.085 85);
+  --pay-2: oklch(70% 0.11 70);
+  --pay-hover: oklch(83% 0.09 82);
+  --on-pay: oklch(22% 0.025 60);
+
+  /* Смысловые цвета — камни: изумруд, топаз, рубин. */
+  --success: oklch(47% 0.1 160);
+  --success-soft: oklch(95% 0.03 160);
+  --warning: oklch(52% 0.12 55);
+  --warning-soft: oklch(95.5% 0.04 70);
+  --danger: oklch(50% 0.17 18);
+  --danger-hover: oklch(45% 0.17 18);
+  --danger-soft: oklch(95.5% 0.025 18);
   --on-danger: oklch(100% 0 0);
 
-  --ring: oklch(62% 0.13 72);
-  --overlay: oklch(18% 0.04 262 / 0.5);
-  /* Подложка под часы и батарею телефона. Их цифры в установленном
-     приложении всегда белые, поэтому и на светлой теме под ними ночной
-     синий, а не слоновая кость: иначе время не прочитать. */
-  --status-bar: oklch(19% 0.04 262);
+  --ring: oklch(63% 0.1 72);
+  --overlay: oklch(30% 0.02 70 / 0.32);
+  /* Подложка под строку телефона с часами — того же тона, что фон. */
+  --status-bar: var(--bg);
 
-  --elev-1: 0 1px 2px oklch(25% 0.04 262 / 0.05), 0 4px 14px -6px oklch(25% 0.04 262 / 0.1);
-  --elev-2: 0 2px 4px oklch(25% 0.04 262 / 0.05), 0 14px 32px -12px oklch(25% 0.04 262 / 0.18);
-  --elev-3: 0 28px 72px -18px oklch(20% 0.05 262 / 0.4);
-  --glow-brand: 0 10px 24px -10px oklch(66% 0.13 70 / 0.6);
-  --glow-pay: 0 12px 28px -10px oklch(64% 0.15 60 / 0.65);
-  /* Тонкая золотая кромка карточек-итогов и выбранного. */
-  --hairline-gold: oklch(72% 0.1 80 / 0.55);
+  /* Тени тёплые и низкие: лоток лежит на витрине, а не парит над ней. */
+  --elev-1: 0 1px 1px oklch(40% 0.03 70 / 0.04), 0 2px 10px -4px oklch(40% 0.04 70 / 0.1);
+  --elev-2: 0 1px 2px oklch(40% 0.03 70 / 0.05), 0 12px 28px -12px oklch(40% 0.05 70 / 0.2);
+  --elev-3: 0 2px 6px oklch(35% 0.03 70 / 0.06), 0 30px 70px -20px oklch(35% 0.05 70 / 0.32);
+  --glow-brand: 0 8px 20px -10px oklch(62% 0.1 72 / 0.55);
+  --glow-pay: 0 12px 26px -12px oklch(58% 0.12 66 / 0.6);
+  --hairline-gold: oklch(76% 0.07 78 / 0.65);
 
-  --avatar-bg-l: 94%;
-  --avatar-bg-c: 0.04;
+  --avatar-bg-l: 94.5%;
+  --avatar-bg-c: 0.03;
   --avatar-fg-l: 42%;
 
-  /* Цвета диаграмм по способам оплаты — в постоянном порядке: наличные,
-     затем банки по порядку справочника. Проверены валидатором палитры
-     (различимость при дальтонизме, контраст, насыщенность) на этой теме. */
-  --chart-1: #a8781f;
-  --chart-2: #3a64c4;
-  --chart-3: #1a8f69;
-  --chart-4: #9a45a0;
-  --chart-5: #c0512f;
-  --chart-6: #0a8bb5;
+  /* Диаграммы по способам оплаты: золото — наличные, дальше камни. */
+  --chart-1: #a8803a;
+  --chart-2: #3d5fae;
+  --chart-3: #23866a;
+  --chart-4: #8a4f9c;
+  --chart-5: #b5523a;
+  --chart-6: #2a8aa8;
 }
 
-/* Тёмная тема — основная, как у бренда: ночной синий, а не чёрный. Чистый
-   чёрный на OLED даёт ореол вокруг светлого текста и утомляет за смену. */
-.dark {
-  --bg: oklch(14.5% 0.03 264);
-  --bg-subtle: oklch(23.5% 0.035 264);
-  --surface: oklch(18.5% 0.034 264);
-  --surface-raised: oklch(26% 0.04 264);
-  --border: oklch(27% 0.035 264);
-  --border-strong: oklch(36% 0.04 264);
-
-  --text: oklch(95.5% 0.014 86);
-  --text-muted: oklch(77% 0.022 84);
-  /* Не темнее 66 %: на золотой подложке 62 % давали контраст ниже 4.5. */
-  --text-faint: oklch(66% 0.022 84);
-
-  --brand: oklch(80% 0.115 84);
-  --brand-2: oklch(68% 0.125 68);
-  --brand-hover: oklch(84% 0.11 86);
-  --brand-soft: oklch(25.5% 0.032 80);
-  --brand-text: oklch(84% 0.105 86);
-  --on-brand: oklch(17% 0.035 264);
-
-  --pay: oklch(87% 0.12 90);
-  --pay-2: oklch(71% 0.14 66);
-  --pay-hover: oklch(90% 0.11 90);
-  --on-pay: oklch(16% 0.035 264);
-
-  --success: oklch(74% 0.15 155);
-  --success-soft: oklch(27% 0.05 155);
-  --warning: oklch(76% 0.14 55);
-  --warning-soft: oklch(29% 0.055 55);
-  --danger: oklch(69% 0.18 22);
-  --danger-hover: oklch(75% 0.17 22);
-  --danger-soft: oklch(27% 0.06 22);
-  --on-danger: oklch(15% 0.03 22);
-
-  --ring: oklch(80% 0.115 84);
-  --overlay: oklch(9% 0.025 264 / 0.7);
-  /* Тон матового стекла шапок, но без прозрачности: шапка раздела и полоса
-     с часами над ней читаются одним целым, а прокручиваемый список сквозь
-     часы не просвечивает. */
-  --status-bar: color-mix(in srgb, var(--surface) 82%, var(--bg));
-
-  /* В темноте тень почти не видна, поэтому глубину даёт ещё и тонкий
-     светлый блик по верхней кромке поверхности. */
-  --elev-1: inset 0 1px 0 oklch(100% 0 0 / 0.04), 0 1px 2px oklch(0% 0 0 / 0.3), 0 6px 18px -8px oklch(0% 0 0 / 0.55);
-  --elev-2: inset 0 1px 0 oklch(100% 0 0 / 0.05), 0 2px 4px oklch(0% 0 0 / 0.3), 0 16px 36px -12px oklch(0% 0 0 / 0.65);
-  --elev-3: inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 32px 80px -16px oklch(0% 0 0 / 0.75);
-  --glow-brand: 0 10px 28px -12px oklch(78% 0.12 80 / 0.45);
-  --glow-pay: 0 12px 30px -10px oklch(80% 0.14 78 / 0.5);
-  --hairline-gold: oklch(78% 0.1 84 / 0.35);
-
-  --avatar-bg-l: 29%;
-  --avatar-bg-c: 0.05;
-  --avatar-fg-l: 84%;
-
-  /* Те же слоты, подобранные и проверенные на тёмной поверхности. */
-  --chart-1: #b3862f;
-  --chart-2: #6688e0;
-  --chart-3: #2aaa7c;
-  --chart-4: #b566be;
-  --chart-5: #d86545;
-  --chart-6: #2ea3be;
-}
-
-/* Токены темы становятся утилитами Tailwind: bg-surface, text-muted и так
-   далее. Значения не дублируются в компонентах — смена темы правит одно
-   место. */
+/* Токены становятся утилитами Tailwind: bg-surface, text-muted и так далее. */
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-subtle: var(--bg-subtle);
+  --color-rail: var(--rail);
   --color-surface: var(--surface);
   --color-surface-raised: var(--surface-raised);
   --color-border-base: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-toggle-off: var(--toggle-off);
+  --color-toggle-on: var(--toggle-on);
 
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-text-faint: var(--text-faint);
 
   --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-text: var(--brand-text);
   --color-on-brand: var(--on-brand);
+
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-on-ink: var(--on-ink);
 
   --color-pay: var(--pay);
   --color-pay-hover: var(--pay-hover);
@@ -226,6 +174,8 @@
     /* Запрет на автоматическое увеличение шрифта в альбомной ориентации:
        в POS это ломает вёрстку итоговых сумм. */
     -webkit-text-size-adjust: 100%;
+    accent-color: var(--brand-2);
+    caret-color: var(--brand-text);
   }
 
   body {
@@ -242,11 +192,20 @@
     overscroll-behavior-y: none;
   }
 
+  ::selection {
+    background-color: oklch(88% 0.06 83);
+    color: var(--text);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
   /* Цифры сумм, количеств и времени: ровные по высоте и обычной ширины.
-     Табличные (одинаковой ширины) у Onest не годятся: единица стоит посреди
-     широкой ячейки, и «108.00» читалось как «1 08.00» — на кассе такую
-     сумму легко прочитать неверно. Столбцы сумм всё равно ровные: они
-     выровнены по правому краю, и у всех два знака после точки. */
+     Табличные у Onest не годятся: единица стоит посреди широкой ячейки, и
+     «108.00» читалось как «1 08.00». */
   .nums {
     font-variant-numeric: lining-nums proportional-nums;
     font-feature-settings: 'lnum' 1, 'pnum' 1;
@@ -257,13 +216,17 @@
     outline-offset: 2px;
   }
 
-  /* Системный запрет анимаций уважается полностью. */
+  /*
+   * Системный запрет анимаций: движение убирается, остаются короткие смены
+   * прозрачности и цвета — подтверждение действия по-прежнему видно.
+   */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
@@ -285,6 +248,9 @@
     -moz-appearance: textfield;
   }
 
+  * {
+    scrollbar-color: var(--border-strong) transparent;
+  }
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -295,8 +261,11 @@
   ::-webkit-scrollbar-thumb {
     background: var(--border-strong);
     border-radius: 999px;
-    border: 2px solid transparent;
+    border: 3px solid transparent;
     background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--brand-2);
   }
 }
 
@@ -304,10 +273,9 @@
   /**
    * Отступы под вырез и домашнюю полоску телефона.
    *
-   * Отступ складывается из обычного и выступа экрана, а не заменяется им.
-   * Раньше эти классы задавали отступ равным одному лишь выступу, и на всех
-   * устройствах без выреза — то есть почти везде — он обращался в ноль:
-   * кнопки в подвале форм прилипали к нижнему краю окна.
+   * Отступ складывается из обычного и выступа экрана, а не заменяется им:
+   * иначе на устройствах без выреза он обращался в ноль, и кнопки в подвале
+   * форм прилипали к нижнему краю окна.
    */
   .pt-safe {
     padding-top: calc(1rem + env(safe-area-inset-top, 0px));
@@ -332,15 +300,9 @@
   }
 
   /**
-   * Подложка под строку телефона с часами и батареей.
-   *
-   * Установленное на iPhone приложение рисуется на весь экран, и система
-   * кладёт часы поверх него. Всё, что попадает под них, не нажать: касание
-   * открывает шторку телефона. Поэтому оболочка отступает сверху на высоту
-   * этой строки (pt-inset), а сама строка закрыта непрозрачной подложкой —
-   * прокручиваемый список не уходит под часы. Подложка одна на все экраны и
-   * стоит в index.html. Там, где система рисует строку сама (Android, обычный
-   * браузер, компьютер), выступ равен нулю и подложки нет.
+   * Подложка под строку телефона с часами и батареей. Там, где система
+   * рисует строку сама (Android, обычный браузер, компьютер, iPhone со
+   * светлой строкой), выступ равен нулю и подложки нет.
    */
   .status-bar-shade {
     position: fixed;
@@ -350,86 +312,120 @@
     background-color: var(--status-bar);
   }
 
-  /* Фирменные градиенты: только на главном действии и итоге, чтобы на
-     экране оставалось одно-два ярких пятна. */
-  /* Цветное свечение под кнопкой и блик по верхней кромке — кнопка выглядит
-     выпуклой и нажимаемой. */
-
-  /* Матовое стекло для навигации поверх содержимого. */
-  .glass {
-    background-color: color-mix(in oklch, var(--surface) 82%, transparent);
-    -webkit-backdrop-filter: saturate(1.6) blur(16px);
-    backdrop-filter: saturate(1.6) blur(16px);
-  }
-
-  /* Кружок с буквой товара. Оттенок задаётся переменной --hue на элементе,
-     светлость — темой. */
+  /* Кружок с буквой товара. Оттенок — переменной --hue на элементе. */
   .avatar-tint {
     background-color: oklch(var(--avatar-bg-l) var(--avatar-bg-c) var(--hue, 190));
-    /* Приглушённая насыщенность: благородные тона вместо ярких — рядом с
-       золотом бренда кричащие кружки выглядели бы дёшево. */
-    color: oklch(var(--avatar-fg-l) 0.085 var(--hue, 190));
+    /* Приглушённые тона: рядом с шампанским яркие кружки выглядели бы
+       дёшево. */
+    color: oklch(var(--avatar-fg-l) 0.07 var(--hue, 190));
   }
-  /* Крупная сумма: те же цифры, что у .nums, и чуть плотнее — на размере
-     в 32–52 px обычная разрядка выглядит разреженной. */
+
+  /* Крупная сумма — антиквой витрины, цифрами одной высоты. */
   .money-display {
     font-family: var(--font-display);
     font-variant-numeric: lining-nums proportional-nums;
     font-feature-settings: 'lnum' 1, 'pnum' 1;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.015em;
   }
 
-  /* Золотое кольцо, как у сторис бренда: вокруг кружков и логотипа. */
+  /* Заголовок экрана — антиква витрины. */
+  .title-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  /* Заголовок окна и карточки — та же антиква для мелкого кегля. */
+  .title-serif {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  /* Кромка шампанского вокруг кружков и знака. */
   .ring-gold {
     box-shadow:
-      0 0 0 1.5px var(--brand),
+      0 0 0 1px var(--hairline-gold),
       0 0 0 4px var(--bg);
   }
 
-  /* Тонкая золотая кромка итоговых карточек поверх градиента. */
+  /* Тонкая золотая кромка выбранного и итогового. */
   .hairline-gold {
     box-shadow: inset 0 0 0 1px var(--hairline-gold);
   }
 
-  /* Лучи солнца из логотипа — фон экрана входа. Рисуются градиентом, без
-     картинки: нечего скачивать, и в обеих темах цвет берётся из токена. */
-  .sunburst {
-    background-image: repeating-conic-gradient(
-      from -90deg at 50% 100%,
-      color-mix(in oklch, var(--brand) 16%, transparent) 0deg 1.2deg,
-      transparent 1.2deg 7.5deg
-    );
-    -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 0%, transparent 70%);
-    mask-image: radial-gradient(circle at 50% 100%, #000 0%, transparent 70%);
+  /*
+   * Грани бриллианта — фон экрана входа: тонкие линии шампанского, едва
+   * видные. Рисуются SVG прямо в CSS — нечего скачивать.
+   */
+  .facets {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 520' fill='none' stroke='%23c9a86a' stroke-width='0.6' stroke-linejoin='round'%3E%3Cpath d='M224 64h192l96 112-192 288L128 176z'/%3E%3Cpath d='M128 176h384M304 64l-48 112 64 288 64-288-48-112M224 64l32 112M416 64l-32 112M256 176l-128 0M384 176l128 0'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 50% 38%;
+    background-size: min(150vw, 1100px) auto;
+    opacity: 0.2;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 72%);
   }
+
+  /*
+   * Каскад: дети появляются по очереди, с шагом 35 мс и не дольше 12 шагов —
+   * длинный список не заставляет ждать хвост.
+   */
+  .stagger > * {
+    animation: in-up 0.42s var(--ease-out-quick) both;
+  }
+  .stagger > *:nth-child(2) { animation-delay: 35ms; }
+  .stagger > *:nth-child(3) { animation-delay: 70ms; }
+  .stagger > *:nth-child(4) { animation-delay: 105ms; }
+  .stagger > *:nth-child(5) { animation-delay: 140ms; }
+  .stagger > *:nth-child(6) { animation-delay: 175ms; }
+  .stagger > *:nth-child(7) { animation-delay: 210ms; }
+  .stagger > *:nth-child(8) { animation-delay: 245ms; }
+  .stagger > *:nth-child(9) { animation-delay: 280ms; }
+  .stagger > *:nth-child(10) { animation-delay: 315ms; }
+  .stagger > *:nth-child(11) { animation-delay: 350ms; }
+  .stagger > *:nth-child(n + 12) { animation-delay: 385ms; }
 }
 
 /*
- * Фирменные градиенты и свечение — через @utility, чтобы работали с
- * вариантами: data-[state=checked]:bg-brand-gradient у переключателя из слоя
- * утилит не собирался, и включённый переключатель оставался без фона.
+ * Градиенты и свечение — через @utility, чтобы работали с вариантами:
+ * data-[state=checked]:bg-brand-gradient из слоя утилит не собирался.
  */
 @utility bg-brand-gradient {
   background-color: var(--brand);
-  background-image: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  background-image: linear-gradient(140deg, var(--brand) 0%, var(--brand-2) 100%);
 }
 @utility bg-pay-gradient {
   background-color: var(--pay);
-  background-image: linear-gradient(135deg, var(--pay) 0%, var(--pay-2) 100%);
+  background-image:
+    linear-gradient(180deg, oklch(100% 0 0 / 0.14) 0%, transparent 46%),
+    linear-gradient(120deg, var(--pay) 0%, oklch(80% 0.1 80) 45%, var(--pay-2) 100%);
+}
+/* Атлас шампанского — подложка итога и выбранного. */
+@utility bg-satin {
+  background-color: var(--brand-soft);
+  background-image: linear-gradient(
+    150deg,
+    oklch(98.5% 0.012 86) 0%,
+    var(--brand-soft) 55%,
+    oklch(92.5% 0.035 82) 100%
+  );
 }
 @utility shadow-glow-brand {
-  box-shadow: var(--glow-brand), inset 0 1px 0 oklch(100% 0 0 / 0.2);
+  box-shadow: var(--glow-brand), inset 0 1px 0 oklch(100% 0 0 / 0.35);
 }
 @utility shadow-glow-pay {
-  box-shadow: var(--glow-pay), inset 0 1px 0 oklch(100% 0 0 / 0.3);
+  box-shadow: var(--glow-pay), inset 0 1px 0 oklch(100% 0 0 / 0.5), inset 0 -1px 0 oklch(50% 0.09 66 / 0.25);
 }
 
 /*
- * Блик, который раз в несколько секунд проходит по кнопке оплаты.
- *
- * Ненавязчивая подсказка, куда нажимать, — как отблеск на стекле часов.
- * Работает псевдоэлементом поверх фона, текст и иконки остаются над ним.
- * При системном запрете анимаций блик не двигается (правило в @layer base).
+ * Блик по кнопке оплаты — как отблеск на грани камня. Один раз, когда
+ * кнопка появляется или становится доступной, а не весь день по кругу:
+ * главный момент кассы — печать продажи. Псевдоэлемент под текстом.
  */
 @utility shine {
   position: relative;
@@ -443,12 +439,12 @@
     z-index: -1;
     background: linear-gradient(
       105deg,
-      transparent 35%,
-      oklch(100% 0 0 / 0.45) 50%,
-      transparent 65%
+      transparent 38%,
+      oklch(100% 0 0 / 0.55) 50%,
+      transparent 62%
     );
-    transform: translateX(-120%);
-    animation: shine-sweep 3.6s var(--ease-out-quick) infinite;
+    transform: translateX(-130%);
+    animation: shine-sweep 1.3s var(--ease-out-quick) 0.3s backwards;
     pointer-events: none;
   }
 
@@ -458,80 +454,124 @@
   }
 }
 
-/*
- * Световой луч, бегущий по рамке карточки входа.
- *
- * Рамка — конический градиент под маской, которая оставляет от него только
- * полоску толщиной 1px по краю. Угол крутится через зарегистрированное
- * свойство, чтобы браузер мог его анимировать.
- */
-@property --beam-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@utility border-beam {
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    padding: 1px;
-    border-radius: inherit;
-    background: conic-gradient(
-      from var(--beam-angle),
-      transparent 0deg 250deg,
-      color-mix(in oklch, var(--brand) 90%, transparent) 300deg,
-      var(--pay) 330deg,
-      transparent 360deg
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    animation: beam-spin 6s linear infinite;
-    pointer-events: none;
-  }
+/* Мерцание заглушки загрузки: полоса шампанского по слоновой кости. */
+@utility shimmer {
+  background-color: var(--bg-subtle);
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    oklch(99% 0.012 85 / 0.9) 45%,
+    oklch(93% 0.03 83 / 0.6) 55%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.6s linear infinite;
 }
 
 /*
- * Анимации объявлены через @utility, а не в @layer utilities: только так
- * Tailwind v4 применяет к ним варианты. Классы вроде
- * data-[state=open]:animate-in-up из слоя молча не собирались, и окна
- * появлялись без анимации.
+ * Анимации объявлены через @utility: только так Tailwind v4 применяет к ним
+ * варианты вроде data-[state=open]:animate-dialog-in.
  */
 @utility animate-in-up {
-  animation: in-up 0.22s var(--ease-out-quick) both;
+  animation: in-up 0.32s var(--ease-out-quick) both;
+}
+
+/* Смена раздела: содержимое мягко поднимается на место. */
+@utility animate-page {
+  /* backwards, не both: после анимации на странице не должно остаться ни
+     фильтра, ни сдвига — иначе fixed-элементы внутри считаются от неё,
+     а не от экрана, и браузер рисует слой с артефактами. */
+  animation: page-in 0.38s var(--ease-out-quick) backwards;
+}
+
+/* Окно по центру: проявляется из лёгкого уменьшения на пружине.
+   Закрывается окно сразу, без анимации: пока уходящее окно на экране, оно
+   перехватывает Escape и клики, а кассир за смену закрывает их сотни. */
+@utility animate-dialog-in {
+  animation: dialog-in 0.42s var(--ease-spring) both;
 }
 
 /* Лист на телефоне выезжает снизу целиком. */
 @utility animate-sheet-up {
-  animation: sheet-up 0.22s var(--ease-out-quick) both;
+  animation: sheet-up 0.46s var(--ease-out-quick) both;
 }
 
 @utility animate-in-fade {
-  animation: in-fade 0.18s var(--ease-out-quick) both;
+  animation: in-fade 0.22s var(--ease-out-quick) both;
+}
+@utility animate-out-fade {
+  animation: out-fade 0.16s var(--ease-in-quick) both;
 }
 
-/* Короткая вспышка строки, когда товар добавлен сканированием: кассир
-   смотрит на покупателя, а не на экран, и ему нужен периферийный сигнал. */
+/* Всплывающее меню и список: раскрываются от своего края. */
+@utility animate-pop-in {
+  animation: pop-in 0.24s var(--ease-out-quick) both;
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, var(--radix-select-content-transform-origin, top));
+}
+
+/* Короткая вспышка строки, когда товар добавлен: кассир смотрит на
+   покупателя и замечает её боковым зрением. */
 @utility animate-flash {
-  animation: flash 0.6s var(--ease-out-quick);
+  animation: flash 0.9s var(--ease-out-quick);
 }
 
 @utility animate-pop {
-  animation: pop 0.35s var(--ease-out-quick);
+  animation: pop 0.42s var(--ease-spring);
+}
+
+/* Ошибка — короткое покачивание, как «нет» головой. */
+@utility animate-shake {
+  animation: shake 0.42s var(--ease-out-quick);
+}
+
+/* Линия рисуется от начала до конца: длина задаётся pathLength="1". */
+@utility animate-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s var(--ease-out-quick) forwards;
+}
+
+/* Печать продажи: знак садится на место с лёгкой пружиной. */
+@utility animate-seal {
+  animation: seal 0.6s var(--ease-spring) both;
+}
+
+/* Отблеск по знаку после того, как он нарисован. */
+@utility animate-glint {
+  animation: glint 1.3s var(--ease-out-quick) 0.75s both;
 }
 
 @keyframes in-up {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Сдвиг к центру экрана задан свойством translate (так его пишет
+   Tailwind 4), а здесь меняется transform — они складываются. */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -540,18 +580,20 @@
 }
 
 @keyframes shine-sweep {
-  0%,
-  55% {
-    transform: translateX(-120%);
+  from {
+    transform: translateX(-130%);
   }
-  100% {
-    transform: translateX(120%);
+  to {
+    transform: translateX(130%);
   }
 }
 
-@keyframes beam-spin {
+@keyframes shimmer {
+  from {
+    background-position: 160% 0;
+  }
   to {
-    --beam-angle: 360deg;
+    background-position: -60% 0;
   }
 }
 
@@ -573,25 +615,91 @@
   }
 }
 
+@keyframes out-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes pop {
   40% {
-    transform: scale(1.35);
+    transform: scale(1.32);
+  }
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
   }
 }
 
 @keyframes flash {
   0% {
     background-color: var(--brand-soft);
-    border-color: var(--brand);
+    border-color: var(--brand-2);
+    box-shadow: 0 0 0 3px oklch(85% 0.058 83 / 0.45);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes seal {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes glint {
+  from {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(160%) skewX(-18deg);
+    opacity: 0;
   }
 }
 
 /**
  * Печать.
  *
- * Чек и этикетки печатаются средствами браузера, а не собираются в PDF на
- * сервере: у браузера уже есть шрифты с кириллицей и таджикскими буквами, и
- * он одинаково хорошо отправляет и на чековый принтер 58 мм, и на обычный A4.
+ * Чек и этикетки печатаются средствами браузера, чёрным по белому — цвета
+ * витрины на бумагу не попадают.
  */
 @media print {
   body {
