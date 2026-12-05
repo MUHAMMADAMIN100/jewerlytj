@@ -1,0 +1,686 @@
+// Схема базы данных «Chrono».
+//
+// Денежные поля хранятся как Int и означают дирамы (1 сомони = 100 дирам).
+// Int вмещает 21 474 836.47 сомони на одно поле — для ювелирного магазина
+// запас многократный, а суммирование в отчётах PostgreSQL сам поднимает до
+// bigint. Тип с плавающей точкой для денег не используется нигде.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  OWNER
+  CASHIER
+}
+
+/// Наличные или безналичный расчёт. Какой именно безнал (карта какого
+/// банка, кошелёк) — указывает способ из справочника PaymentChannel.
+enum PaymentMethod {
+  CASH
+  CASHLESS
+  /// Часть чека, которую покупатель остался должен. Денег не приносит:
+  /// ни в кассу, ни на банк — они придут погашениями долга.
+  DEBT
+}
+
+enum StockMovementKind {
+  PURCHASE
+  SALE
+  RETURN
+  ADJUSTMENT
+  /// Товар вернулся на склад, потому что владелец удалил чек.
+  CANCEL
+  /// Товар забронирован заказом с сайта: он ещё на полке, но уже обещан
+  /// клиенту, и в магазине его не продадут.
+  ORDER_RESERVE
+  /// Бронь снята: заказ изменён, удалён или продан.
+  ORDER_RELEASE
+}
+
+/// Заказ с сайта: новый ждёт продажи, проданный стал чеком, удалённый
+/// остался в истории с отметкой, кто и когда его удалил.
+enum OrderStatus {
+  NEW
+  SOLD
+  CANCELED
+}
+
+/// Судьба смс-чека: ждёт отправки, принят payom, дошёл или не дошёл.
+enum SmsStatus {
+  QUEUED
+  SENT
+  DELIVERED
+  FAILED
+}
+
+enum AdjustmentReason {
+  DAMAGE
+  LOSS
+  RECOUNT
+  OTHER
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  login        String   @unique
+  fullName     String
+  passwordHash String
+  /// PIN нужен только для быстрой разблокировки на уже знакомом устройстве.
+  pinHash      String?
+  role         UserRole @default(CASHIER)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shifts         Shift[]
+  sales          Sale[]
+  returns        Return[]
+  purchases      Purchase[]
+  stockMovements StockMovement[]
+  refreshTokens  RefreshToken[]
+  debts          Debt[]
+  debtPayments   DebtPayment[]
+
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// Хранится хеш: утечка базы не даёт войти по чужому токену.
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Category {
+  id        String    @id @default(uuid()) @db.Uuid
+  nameRu    String
+  nameTj    String
+  createdAt DateTime  @default(now())
+  products  Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id     String @id @default(uuid()) @db.Uuid
+  nameRu String
+  nameTj String
+
+  /// Заводской либо сгенерированный нами код. Ищется при каждом сканировании.
+  barcode          String  @unique
+  /// true, если код выдала система, а не производитель.
+  barcodeGenerated Boolean @default(false)
+  sku              String?
+
+  categoryId String?   @db.Uuid
+  category   Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  /// Цена продажи в дирамах.
+  price       Int
+  /// Средневзвешенная закупочная цена в дирамах. Кассиру не отдаётся.
+  averageCost Int @default(0)
+
+  stock    Int @default(0)
+  minStock Int @default(0)
+
+  /// Оба названия, артикул и штрихкод одной строкой в нижнем регистре.
+  /// Регистр сворачивается в приложении, а не запросом ILIKE: приведение
+  /// регистра в PostgreSQL зависит от локали кластера, и в локали C кириллица
+  /// не сворачивается вовсе. Поле заполняется при каждой записи товара.
+  searchText String @default("")
+
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  stockMovements StockMovement[]
+  saleItems      SaleItem[]
+  orderItems     OrderItem[]
+  photos         ProductPhoto[]
+  purchaseItems  PurchaseItem[]
+  returnItems    ReturnItem[]
+
+  @@index([archived, nameRu])
+  @@index([categoryId])
+  @@index([searchText])
+  @@map("products")
+}
+
+/// Источник порядковых номеров для внутренних штрихкодов.
+///
+/// Каждая вставка выдаёт следующее число, а уникальность в products.barcode
+/// служит второй линией защиты от совпадений.
+model BarcodeSequence {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+
+  @@map("barcode_sequence")
+}
+
+/// Полная история изменений остатка. Единственный источник правды по складу.
+model StockMovement {
+  id            String            @id @default(uuid()) @db.Uuid
+  productId     String            @db.Uuid
+  product       Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+  kind          StockMovementKind
+  /// Со знаком: продажа уменьшает, приход увеличивает.
+  quantityDelta Int
+  /// Закупочная цена единицы на момент движения, если она применима.
+  unitCost      Int?
+  reason        AdjustmentReason?
+  note          String?
+  /// Ссылка на продажу, возврат или накладную, породившую движение.
+  referenceId   String?
+  /// Остаток после применения движения — чтобы не пересчитывать всю историю.
+  stockAfter    Int
+
+  userId String? @db.Uuid
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([productId, createdAt])
+  @@index([createdAt])
+  @@map("stock_movements")
+}
+
+model Purchase {
+  id       String  @id @default(uuid()) @db.Uuid
+  number   Int     @unique @default(autoincrement())
+  supplier String?
+  note     String?
+  total    Int
+
+  userId String @db.Uuid
+  user   User   @relation(fields: [userId], references: [id])
+
+  createdAt DateTime       @default(now())
+  items     PurchaseItem[]
+
+  @@index([createdAt])
+  @@map("purchases")
+}
+
+model PurchaseItem {
+  id         String   @id @default(uuid()) @db.Uuid
+  purchaseId String   @db.Uuid
+  purchase   Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+  productId  String   @db.Uuid
+  product    Product  @relation(fields: [productId], references: [id])
+  quantity   Int
+  unitCost   Int
+  total      Int
+
+  @@index([purchaseId])
+  @@map("purchase_items")
+}
+
+model Shift {
+  id        String @id @default(uuid()) @db.Uuid
+  number    Int    @unique @default(autoincrement())
+  cashierId String @db.Uuid
+  cashier   User   @relation(fields: [cashierId], references: [id])
+
+  openedAt DateTime  @default(now())
+  closedAt DateTime?
+
+  /// Наличные в ящике на момент открытия.
+  openingCash Int
+  /// Сколько насчитали при закрытии. null, пока смена открыта.
+  countedCash Int?
+  note        String?
+
+  sales        Sale[]
+  returns      Return[]
+  debtPayments DebtPayment[]
+  /// Расходы, выданные наличными из ящика этой смены.
+  expenses     Expense[]
+
+  @@index([cashierId, openedAt])
+  @@map("shifts")
+}
+
+model Sale {
+  /// Идентификатор приходит с клиента и служит ключом идемпотентности:
+  /// повторная отправка после обрыва связи не создаёт второй чек.
+  id     String @id @db.Uuid
+  number Int    @unique @default(autoincrement())
+
+  shiftId String @db.Uuid
+  shift   Shift  @relation(fields: [shiftId], references: [id])
+
+  cashierId String @db.Uuid
+  cashier   User   @relation(fields: [cashierId], references: [id])
+
+  /// Сумма позиций до любых скидок.
+  subtotal      Int
+  /// Скидки, заданные на отдельные позиции.
+  itemDiscount  Int @default(0)
+  /// Скидка, заданная на весь чек.
+  orderDiscount Int @default(0)
+  /// К оплате.
+  total         Int
+  /// Прибыль по ценам на момент продажи.
+  profit        Int @default(0)
+
+  cashReceived Int?
+  changeGiven  Int?
+
+  createdAt DateTime @default(now())
+
+  /// Чек удалён владельцем: товар вернулся на склад, сумма ушла из смены
+  /// и отчётов. Сам чек остаётся в истории — видно, кто и когда его удалил.
+  canceledAt     DateTime?
+  canceledById   String?   @db.Uuid
+  /// Имя на момент удаления: переименование сотрудника не меняет историю.
+  canceledByName String?
+
+  /// Заказ с сайта, проданный этим чеком. У обычной продажи пусто.
+  orderId String? @db.Uuid
+  order   Order?  @relation(fields: [orderId], references: [id])
+
+  items       SaleItem[]
+  payments    Payment[]
+  returns     Return[]
+  debt        Debt?
+  smsMessages SmsMessage[]
+
+  @@index([createdAt])
+  @@index([shiftId])
+  @@index([orderId])
+  @@map("sales")
+}
+
+/// Позиция чека. Хранит снимок товара: переименование или смена цены завтра
+/// не переписывают вчерашнюю выручку и прибыль.
+model SaleItem {
+  id     String @id @default(uuid()) @db.Uuid
+  saleId String @db.Uuid
+  sale   Sale   @relation(fields: [saleId], references: [id], onDelete: Cascade)
+
+  productId String  @db.Uuid
+  product   Product @relation(fields: [productId], references: [id])
+
+  nameRu  String
+  nameTj  String
+  barcode String
+
+  unitPrice Int
+  unitCost  Int
+  quantity  Int
+  /// Скидка на позицию плюс осевшая на ней доля скидки на чек.
+  discount  Int @default(0)
+  /// Цена × количество минус discount.
+  total     Int
+
+  /// Сколько единиц уже вернули. Ограничивает повторные возвраты.
+  returnedQuantity Int @default(0)
+
+  returnItems ReturnItem[]
+
+  @@index([saleId])
+  @@index([productId])
+  @@map("sale_items")
+}
+
+model Payment {
+  id     String        @id @default(uuid()) @db.Uuid
+  saleId String        @db.Uuid
+  sale   Sale          @relation(fields: [saleId], references: [id], onDelete: Cascade)
+  method PaymentMethod
+  amount Int
+
+  /// Способ безналичной оплаты. У наличных пусто.
+  channelId   String?         @db.Uuid
+  channel     PaymentChannel? @relation(fields: [channelId], references: [id], onDelete: Restrict)
+  /// Название способа на момент продажи: переименование завтра не меняет
+  /// вчерашние чеки.
+  channelName String?
+
+  @@unique([saleId, method, channelId])
+  @@index([channelId])
+  @@map("payments")
+}
+
+/// Безналичный способ оплаты: «Карта DC», «Alif» и т. п. Список ведёт
+/// владелец. Способ, по которому уже были продажи, не удаляется, а
+/// скрывается — иначе старые чеки и отчёты потеряли бы название.
+model PaymentChannel {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  payments     Payment[]
+  debtPayments DebtPayment[]
+
+  @@map("payment_channels")
+}
+
+model Return {
+  id     String @id @db.Uuid
+  number Int    @unique @default(autoincrement())
+
+  saleId String @db.Uuid
+  sale   Sale   @relation(fields: [saleId], references: [id])
+
+  shiftId String @db.Uuid
+  shift   Shift  @relation(fields: [shiftId], references: [id])
+
+  cashierId String @db.Uuid
+  cashier   User   @relation(fields: [cashierId], references: [id])
+
+  total          Int
+  /// Прибыль, снятая этим возвратом. Вычитается из отчётов.
+  profitReversed Int     @default(0)
+  /// Часть суммы возврата, которая погасила долг по чеку, а не выдана
+  /// наличными: вернуть деньги за товар, взятый в долг, нельзя.
+  debtWrittenOff Int     @default(0)
+  reason         String?
+
+  createdAt DateTime     @default(now())
+  items     ReturnItem[]
+
+  @@index([createdAt])
+  @@index([saleId])
+  @@map("returns")
+}
+
+model ReturnItem {
+  id       String @id @default(uuid()) @db.Uuid
+  returnId String @db.Uuid
+  return   Return @relation(fields: [returnId], references: [id], onDelete: Cascade)
+
+  saleItemId String   @db.Uuid
+  saleItem   SaleItem @relation(fields: [saleItemId], references: [id])
+
+  productId String  @db.Uuid
+  product   Product @relation(fields: [productId], references: [id])
+
+  nameRu   String
+  quantity Int
+  /// Сколько денег возвращено за эти единицы, с учётом бывших скидок.
+  amount   Int
+  /// Себестоимость возвращённых единиц, чтобы откатить прибыль.
+  cost     Int
+
+  @@index([returnId])
+  @@map("return_items")
+}
+
+/// Фото товара: для глаз кассира и для распознавания по снимку. Хранится в
+/// базе — у сервера на Railway нет постоянного диска. Снимок уже уменьшен
+/// на устройстве; рядом лежит копия для списков, чтобы каталог не тянул
+/// полноразмерные кадры.
+model ProductPhoto {
+  id String @id @default(uuid()) @db.Uuid
+
+  productId String  @db.Uuid
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  /// JPEG до 1024 px по длинной стороне.
+  data  Bytes
+  /// JPEG до 320 px — для списков и распознавания.
+  thumb Bytes
+
+  /// Отпечаток снимка для поиска похожих: вектор float32, который считает
+  /// модель в браузере. Модель записана рядом: отпечатки разных моделей
+  /// между собой не сравнимы.
+  embedding      Bytes?
+  embeddingModel String?
+
+  createdAt DateTime @default(now())
+
+  @@index([productId, createdAt])
+  @@map("product_photos")
+}
+
+/// Долг покупателя по чеку: часть суммы, которую он заберёт товаром и
+/// принесёт позже. Один чек — не больше одного долга.
+model Debt {
+  id String @id @db.Uuid
+
+  saleId String @unique @db.Uuid
+  sale   Sale   @relation(fields: [saleId], references: [id])
+
+  customerName  String
+  customerPhone String
+  /// Имя и цифры телефона в нижнем регистре — для поиска одной строкой.
+  searchText    String
+  note          String?
+  /// Срок возврата, местная дата. Необязателен.
+  dueDate       DateTime? @db.Date
+
+  /// Сколько покупатель остался должен на момент продажи.
+  amount     Int
+  /// Сколько принесено погашениями.
+  paid       Int @default(0)
+  /// Сколько списано возвратом товара из этого чека.
+  writtenOff Int @default(0)
+
+  cashierId String @db.Uuid
+  cashier   User   @relation(fields: [cashierId], references: [id])
+
+  createdAt DateTime  @default(now())
+  /// Когда остаток дошёл до нуля. Пока долг открыт — null.
+  closedAt  DateTime?
+
+  payments DebtPayment[]
+
+  @@index([closedAt, createdAt])
+  @@index([searchText])
+  @@map("debts")
+}
+
+/// Погашение долга. Наличные попадают в ящик той смены, где их приняли.
+model DebtPayment {
+  /// Придумывает клиент — повтор после обрыва связи не проведёт оплату дважды.
+  id String @id @db.Uuid
+
+  debtId String @db.Uuid
+  debt   Debt   @relation(fields: [debtId], references: [id])
+
+  shiftId String @db.Uuid
+  shift   Shift  @relation(fields: [shiftId], references: [id])
+
+  cashierId String @db.Uuid
+  cashier   User   @relation(fields: [cashierId], references: [id])
+
+  method      PaymentMethod
+  amount      Int
+  channelId   String?         @db.Uuid
+  channel     PaymentChannel? @relation(fields: [channelId], references: [id], onDelete: Restrict)
+  channelName String?
+
+  createdAt DateTime @default(now())
+
+  @@index([debtId, createdAt])
+  @@index([shiftId])
+  @@index([createdAt])
+  @@map("debt_payments")
+}
+
+/// Заказ с сайта. Владелец или кассир вносит его руками; товар сразу
+/// бронируется — уходит из остатка, пока заказ не продан или не удалён.
+model Order {
+  id     String      @id @default(uuid()) @db.Uuid
+  number Int         @unique @default(autoincrement())
+  status OrderStatus @default(NEW)
+
+  customerName  String
+  customerPhone String
+  address       String?
+  comment       String?
+  /// Имя и цифры телефона в нижнем регистре — для поиска одной строкой.
+  searchText    String  @default("")
+
+  /// Сумма позиций до скидок, скидки и к оплате — как в чеке.
+  subtotal Int
+  discount Int @default(0)
+  total    Int
+
+  /// Кто внёс заказ. Имя — снимком: переименование сотрудника не меняет историю.
+  createdById   String   @db.Uuid
+  createdByName String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  /// Когда заказ продан. Удалили чек — заказ снова новый, поле очищается.
+  soldAt DateTime?
+
+  canceledAt     DateTime?
+  canceledById   String?   @db.Uuid
+  canceledByName String?
+
+  items OrderItem[]
+  /// Чеки заказа. Действующий — не больше одного; удалённые остаются в истории.
+  sales Sale[]
+
+  @@index([status, createdAt])
+  @@index([searchText])
+  @@map("orders")
+}
+
+/// Позиция заказа. Цена запоминается при добавлении: клиенту обещали её,
+/// и переоценка в каталоге заказ не меняет.
+model OrderItem {
+  id      String @id @default(uuid()) @db.Uuid
+  orderId String @db.Uuid
+  order   Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productId String  @db.Uuid
+  product   Product @relation(fields: [productId], references: [id])
+
+  nameRu  String
+  nameTj  String
+  barcode String
+
+  unitPrice Int
+  quantity  Int
+  /// Скидка на позицию целиком.
+  discount  Int @default(0)
+  total     Int
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+/// Смс-чек покупателю через payom.tj. Продажа от смс не зависит: не ушло —
+/// чек всё равно проведён, а здесь видно почему.
+model SmsMessage {
+  id String @id @default(uuid()) @db.Uuid
+
+  saleId String? @db.Uuid
+  sale   Sale?   @relation(fields: [saleId], references: [id], onDelete: SetNull)
+
+  /// Номер в виде +992XXXXXXXXX.
+  phone String
+  /// ru или tj.
+  lang  String
+  text  String
+
+  status         SmsStatus @default(QUEUED)
+  /// Идентификатор сообщения в payom — по нему уточняется доставка.
+  providerId     String?
+  /// Статус доставки из payom как есть: ACCEPTED, DELIVERED, UNDELIVERABLE…
+  providerStatus String?
+  error          String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  sentAt    DateTime?
+
+  @@index([saleId])
+  @@index([status, createdAt])
+  @@index([providerId])
+  @@map("sms_messages")
+}
+
+/// Статья расходов. У готовых есть код — по нему название переводится на
+/// таджикский; свою статью владелец пишет одним названием.
+model ExpenseCategory {
+  id        String   @id @default(uuid()) @db.Uuid
+  /// RENT, SALARY, UTILITIES, DELIVERY, ADS, HOUSEHOLD, OTHER; у своих — null.
+  code      String?  @unique
+  name      String   @unique
+  /// Готовые идут в списке по порядку, свои — после них по алфавиту,
+  /// «Прочее» (1000) — последним.
+  sortOrder Int      @default(100)
+  createdAt DateTime @default(now())
+
+  expenses Expense[]
+
+  @@map("expense_categories")
+}
+
+/// Расход магазина: аренда, зарплата, доставка и прочее. Записанный «из кассы»
+/// выдан наличными из ящика смены и уменьшает её «Должно быть в кассе».
+model Expense {
+  id     String @id @default(uuid()) @db.Uuid
+  number Int    @unique @default(autoincrement())
+
+  amount     Int
+  categoryId String          @db.Uuid
+  category   ExpenseCategory @relation(fields: [categoryId], references: [id])
+  comment    String?
+  /// Местная дата расхода. Владелец может записать задним числом.
+  spentOn    DateTime        @db.Date
+
+  /// Смена, из ящика которой выданы деньги; null — не из кассы.
+  shiftId String? @db.Uuid
+  shift   Shift?  @relation(fields: [shiftId], references: [id])
+
+  /// Кто записал. Имя — снимком, как у заказов.
+  createdById   String   @db.Uuid
+  createdByName String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  /// Удалённый расход не входит в суммы, но остаётся на вкладке «Удалённые».
+  deletedAt     DateTime?
+  deletedById   String?   @db.Uuid
+  deletedByName String?
+
+  @@index([deletedAt, spentOn])
+  @@index([createdById, spentOn])
+  @@index([shiftId])
+  @@map("expenses")
+}
+
+/// Настройки магазина. Строка ровно одна, с фиксированным идентификатором.
+model Settings {
+  id            Int    @id @default(1)
+  storeName     String @default("jewelry.tj")
+  storeAddress  String @default("")
+  storePhone    String @default("")
+  receiptFooter String @default("Ташаккур! Спасибо за покупку!")
+
+  /// Потолок скидки кассира в сотых долях процента. 1000 означает 10 %.
+  cashierMaxDiscountBasisPoints Int @default(1000)
+  lowStockThreshold             Int @default(3)
+
+  /// Смс-чек после оплаты, если кассир вписал телефон. Токен payom лежит
+  /// в переменной окружения сервера, а не здесь.
+  smsEnabled    Boolean @default(true)
+  /// Одобренное в payom имя отправителя. Без него смс не уходят.
+  smsSenderName String?
+
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}

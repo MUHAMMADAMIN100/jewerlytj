@@ -1,0 +1,22 @@
+# Сборка бэкенда на Railway.
+#
+# Команды запускаются из корня монорепозитория: бэкенду нужен пакет
+# @chrono/shared, а его исходники лежат вне apps/api.
+
+[phases.setup]
+nixPkgs = ["nodejs_22", "openssl"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = [
+  "npm run build --workspace=@chrono/shared",
+  "npm run build --workspace=@chrono/api"
+]
+
+[start]
+# Миграции применяются внутри самого скрипта start пакета api, а не здесь:
+# платформа запускает `npm run start` напрямую и эту секцию игнорирует.
+# Команда должна быть одна и та же, чем бы её ни вызвали.
+cmd = "npm run start --workspace=@chrono/api"

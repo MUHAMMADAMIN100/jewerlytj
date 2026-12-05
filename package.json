@@ -1,0 +1,26 @@
+{
+  "name": "chrono",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Кассовая система ювелирного магазина jewelry.tj",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@chrono/api & npm run dev --workspace=@chrono/web",
+    "dev:api": "npm run dev --workspace=@chrono/api",
+    "dev:web": "npm run dev --workspace=@chrono/web",
+    "build": "npm run build --workspace=@chrono/shared && npm run build --workspace=@chrono/api && npm run build --workspace=@chrono/web",
+    "build:shared": "npm run build --workspace=@chrono/shared",
+    "test": "npm run test --workspace=@chrono/shared && npm run test --workspace=@chrono/api && npm run test --workspace=@chrono/web",
+    "test:e2e": "npm run test:e2e --workspace=@chrono/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:migrate": "npm run db:migrate --workspace=@chrono/api",
+    "db:seed": "npm run db:seed --workspace=@chrono/api",
+    "db:studio": "npm run db:studio --workspace=@chrono/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

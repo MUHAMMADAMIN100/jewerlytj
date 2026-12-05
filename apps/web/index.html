@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#050a17" />
+    <!-- Тема ставится до первой отрисовки: сохранённая или системная. Без
+         этого при светлой теме экран на мгновение вспыхивал тёмным, пока
+         грузится приложение. То же правило — в src/shared/lib/theme.ts. -->
+    <script>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('chrono.theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        if (theme === 'dark') document.documentElement.classList.add('dark');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#050a17' : '#f8f4ec');
+      })();
+    </script>
+    <meta name="description" content="Кассовая система ювелирного магазина" />
+    <!-- Полноэкранный режим после установки на телефон -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <!-- Имя под иконкой на iPhone: полный заголовок там обрезается -->
+    <meta name="apple-mobile-web-app-title" content="jewelry.tj" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <title>jewelry.tj — касса</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Подложка под часы и батарею телефона: в установленном приложении они
+         лежат поверх экрана. Стоит прямо в разметке, а не в приложении, чтобы
+         быть на месте ещё до его загрузки и на любом экране, включая вход.
+         Подробности — у .status-bar-shade в src/index.css. -->
+    <div class="status-bar-shade no-print" data-status-bar aria-hidden="true"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

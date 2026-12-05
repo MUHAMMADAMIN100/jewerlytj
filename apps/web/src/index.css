@@ -1,0 +1,605 @@
+@import 'tailwindcss';
+
+/**
+ * Дизайн-система «Chrono» — в фирменном стиле бутика chrono.tj.
+ *
+ * Бренд — оригинальные часы: глубокий ночной синий и золото, как логотип с
+ * солнцем над горами и золотые кольца в их Instagram. Золото — единственный
+ * акцент: главное действие, выбранное, итоги. Самое яркое золото отдано
+ * кнопке оплаты, чтобы на экране кассы оставалось одно главное пятно.
+ *
+ * Шрифт один на всё — Onest: логотип, заголовки, суммы, рабочий текст и
+ * печать. Строгий гротеск без шаблонного сочетания «изящная антиква плюс
+ * Inter», хорошо читается с телефона и содержит все таджикские буквы
+ * (ғ, ӣ, қ, ӯ, ҳ, ҷ) — это проверено в браузере, у многих «премиальных»
+ * шрифтов их нет. Иерархию задают вес, размер и разрядка, а не смена шрифта.
+ */
+
+@theme {
+  --font-sans:
+    'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Заголовки и крупные суммы — тем же шрифтом. Отдельные переменные
+     оставлены, чтобы роль текста была видна в разметке. */
+  --font-display: var(--font-sans);
+  --font-logo: var(--font-sans);
+
+  /* Плотная шкала: на экране кассы важнее показать больше товара. */
+  --spacing: 0.25rem;
+
+  /* Скругления — стандартная шкала Tailwind: поля и кнопки rounded-xl
+     (12 px), карточки rounded-2xl (16 px), окна rounded-3xl (24 px). */
+
+  --ease-out-quick: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/**
+ * Глубина вместо рамок.
+ *
+ * Поверхности отделяются от фона мягкой многослойной тенью, а не серой
+ * линией. Цвет тени — ночной синий, как у фона: чёрная тень на холодном фоне
+ * выглядит грязным пятном.
+ */
+
+/* Светлая тема: слоновая кость и золото. Текст — ночной синий бренда, золото
+   для подписей затемнено до бронзы, чтобы держать 4.5:1 на светлом фоне. */
+:root {
+  --bg: oklch(96.8% 0.012 85);
+  --bg-subtle: oklch(94% 0.016 85);
+  --surface: oklch(99.4% 0.004 85);
+  --surface-raised: oklch(99.4% 0.004 85);
+  --border: oklch(90.5% 0.018 85);
+  --border-strong: oklch(82% 0.028 85);
+
+  --text: oklch(22% 0.04 262);
+  --text-muted: oklch(45% 0.03 262);
+  /* Не бледнее 50 %: подписи полей лежат и на серой, и на золотой
+     подложке, там 53 % давали контраст ниже 4.5. */
+  --text-faint: oklch(50% 0.025 262);
+
+  /* Золото: светлый край градиента и глубокий медовый. */
+  --brand: oklch(76% 0.12 83);
+  --brand-2: oklch(64% 0.13 66);
+  --brand-hover: oklch(72% 0.125 80);
+  --brand-soft: oklch(93.5% 0.045 86);
+  --brand-text: oklch(49% 0.1 72);
+  --on-brand: oklch(19% 0.04 262);
+
+  /* Оплата — то же золото, но ярче и с бликом. */
+  --pay: oklch(83% 0.13 88);
+  --pay-2: oklch(67% 0.14 64);
+  --pay-hover: oklch(79% 0.135 84);
+  --on-pay: oklch(18% 0.04 262);
+
+  --success: oklch(49% 0.12 155);
+  --success-soft: oklch(94.5% 0.04 155);
+  --warning: oklch(53% 0.14 48);
+  --warning-soft: oklch(95% 0.045 60);
+  --danger: oklch(53% 0.19 22);
+  --danger-hover: oklch(47% 0.19 22);
+  --danger-soft: oklch(95% 0.03 22);
+  --on-danger: oklch(100% 0 0);
+
+  --ring: oklch(62% 0.13 72);
+  --overlay: oklch(18% 0.04 262 / 0.5);
+  /* Подложка под часы и батарею телефона. Их цифры в установленном
+     приложении всегда белые, поэтому и на светлой теме под ними ночной
+     синий, а не слоновая кость: иначе время не прочитать. */
+  --status-bar: oklch(19% 0.04 262);
+
+  --elev-1: 0 1px 2px oklch(25% 0.04 262 / 0.05), 0 4px 14px -6px oklch(25% 0.04 262 / 0.1);
+  --elev-2: 0 2px 4px oklch(25% 0.04 262 / 0.05), 0 14px 32px -12px oklch(25% 0.04 262 / 0.18);
+  --elev-3: 0 28px 72px -18px oklch(20% 0.05 262 / 0.4);
+  --glow-brand: 0 10px 24px -10px oklch(66% 0.13 70 / 0.6);
+  --glow-pay: 0 12px 28px -10px oklch(64% 0.15 60 / 0.65);
+  /* Тонкая золотая кромка карточек-итогов и выбранного. */
+  --hairline-gold: oklch(72% 0.1 80 / 0.55);
+
+  --avatar-bg-l: 94%;
+  --avatar-bg-c: 0.04;
+  --avatar-fg-l: 42%;
+
+  /* Цвета диаграмм по способам оплаты — в постоянном порядке: наличные,
+     затем банки по порядку справочника. Проверены валидатором палитры
+     (различимость при дальтонизме, контраст, насыщенность) на этой теме. */
+  --chart-1: #a8781f;
+  --chart-2: #3a64c4;
+  --chart-3: #1a8f69;
+  --chart-4: #9a45a0;
+  --chart-5: #c0512f;
+  --chart-6: #0a8bb5;
+}
+
+/* Тёмная тема — основная, как у бренда: ночной синий, а не чёрный. Чистый
+   чёрный на OLED даёт ореол вокруг светлого текста и утомляет за смену. */
+.dark {
+  --bg: oklch(14.5% 0.03 264);
+  --bg-subtle: oklch(23.5% 0.035 264);
+  --surface: oklch(18.5% 0.034 264);
+  --surface-raised: oklch(26% 0.04 264);
+  --border: oklch(27% 0.035 264);
+  --border-strong: oklch(36% 0.04 264);
+
+  --text: oklch(95.5% 0.014 86);
+  --text-muted: oklch(77% 0.022 84);
+  /* Не темнее 66 %: на золотой подложке 62 % давали контраст ниже 4.5. */
+  --text-faint: oklch(66% 0.022 84);
+
+  --brand: oklch(80% 0.115 84);
+  --brand-2: oklch(68% 0.125 68);
+  --brand-hover: oklch(84% 0.11 86);
+  --brand-soft: oklch(25.5% 0.032 80);
+  --brand-text: oklch(84% 0.105 86);
+  --on-brand: oklch(17% 0.035 264);
+
+  --pay: oklch(87% 0.12 90);
+  --pay-2: oklch(71% 0.14 66);
+  --pay-hover: oklch(90% 0.11 90);
+  --on-pay: oklch(16% 0.035 264);
+
+  --success: oklch(74% 0.15 155);
+  --success-soft: oklch(27% 0.05 155);
+  --warning: oklch(76% 0.14 55);
+  --warning-soft: oklch(29% 0.055 55);
+  --danger: oklch(69% 0.18 22);
+  --danger-hover: oklch(75% 0.17 22);
+  --danger-soft: oklch(27% 0.06 22);
+  --on-danger: oklch(15% 0.03 22);
+
+  --ring: oklch(80% 0.115 84);
+  --overlay: oklch(9% 0.025 264 / 0.7);
+  /* Тон матового стекла шапок, но без прозрачности: шапка раздела и полоса
+     с часами над ней читаются одним целым, а прокручиваемый список сквозь
+     часы не просвечивает. */
+  --status-bar: color-mix(in srgb, var(--surface) 82%, var(--bg));
+
+  /* В темноте тень почти не видна, поэтому глубину даёт ещё и тонкий
+     светлый блик по верхней кромке поверхности. */
+  --elev-1: inset 0 1px 0 oklch(100% 0 0 / 0.04), 0 1px 2px oklch(0% 0 0 / 0.3), 0 6px 18px -8px oklch(0% 0 0 / 0.55);
+  --elev-2: inset 0 1px 0 oklch(100% 0 0 / 0.05), 0 2px 4px oklch(0% 0 0 / 0.3), 0 16px 36px -12px oklch(0% 0 0 / 0.65);
+  --elev-3: inset 0 1px 0 oklch(100% 0 0 / 0.06), 0 32px 80px -16px oklch(0% 0 0 / 0.75);
+  --glow-brand: 0 10px 28px -12px oklch(78% 0.12 80 / 0.45);
+  --glow-pay: 0 12px 30px -10px oklch(80% 0.14 78 / 0.5);
+  --hairline-gold: oklch(78% 0.1 84 / 0.35);
+
+  --avatar-bg-l: 29%;
+  --avatar-bg-c: 0.05;
+  --avatar-fg-l: 84%;
+
+  /* Те же слоты, подобранные и проверенные на тёмной поверхности. */
+  --chart-1: #b3862f;
+  --chart-2: #6688e0;
+  --chart-3: #2aaa7c;
+  --chart-4: #b566be;
+  --chart-5: #d86545;
+  --chart-6: #2ea3be;
+}
+
+/* Токены темы становятся утилитами Tailwind: bg-surface, text-muted и так
+   далее. Значения не дублируются в компонентах — смена темы правит одно
+   место. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border-base: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-faint: var(--text-faint);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-text: var(--brand-text);
+  --color-on-brand: var(--on-brand);
+
+  --color-pay: var(--pay);
+  --color-pay-hover: var(--pay-hover);
+  --color-on-pay: var(--on-pay);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-soft: var(--danger-soft);
+  --color-on-danger: var(--on-danger);
+
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --shadow-card: var(--elev-1);
+  --shadow-raised: var(--elev-2);
+  --shadow-float: var(--elev-3);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* Запрет на автоматическое увеличение шрифта в альбомной ориентации:
+       в POS это ломает вёрстку итоговых сумм. */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Смахивание вниз на телефоне не должно перезагружать кассу с товаром
+       в корзине. */
+    overscroll-behavior-y: none;
+  }
+
+  /* Цифры сумм, количеств и времени: ровные по высоте и обычной ширины.
+     Табличные (одинаковой ширины) у Onest не годятся: единица стоит посреди
+     широкой ячейки, и «108.00» читалось как «1 08.00» — на кассе такую
+     сумму легко прочитать неверно. Столбцы сумм всё равно ровные: они
+     выровнены по правому краю, и у всех два знака после точки. */
+  .nums {
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: 'lnum' 1, 'pnum' 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  /* Системный запрет анимаций уважается полностью. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  /* Стрелки у числовых полей мешают вводить сумму на телефоне. */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  /**
+   * Отступы под вырез и домашнюю полоску телефона.
+   *
+   * Отступ складывается из обычного и выступа экрана, а не заменяется им.
+   * Раньше эти классы задавали отступ равным одному лишь выступу, и на всех
+   * устройствах без выреза — то есть почти везде — он обращался в ноль:
+   * кнопки в подвале форм прилипали к нижнему краю окна.
+   */
+  .pt-safe {
+    padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+  }
+  .pb-safe {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .mb-safe {
+    margin-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /** Только выступ, без добавочного отступа — для полос во всю ширину. */
+  .pb-inset {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .pt-inset {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  /* Шапка раздела прилипает ниже строки с часами, а не под ней. */
+  .top-inset {
+    top: env(safe-area-inset-top, 0px);
+  }
+
+  /**
+   * Подложка под строку телефона с часами и батареей.
+   *
+   * Установленное на iPhone приложение рисуется на весь экран, и система
+   * кладёт часы поверх него. Всё, что попадает под них, не нажать: касание
+   * открывает шторку телефона. Поэтому оболочка отступает сверху на высоту
+   * этой строки (pt-inset), а сама строка закрыта непрозрачной подложкой —
+   * прокручиваемый список не уходит под часы. Подложка одна на все экраны и
+   * стоит в index.html. Там, где система рисует строку сама (Android, обычный
+   * браузер, компьютер), выступ равен нулю и подложки нет.
+   */
+  .status-bar-shade {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    height: env(safe-area-inset-top, 0px);
+    background-color: var(--status-bar);
+  }
+
+  /* Фирменные градиенты: только на главном действии и итоге, чтобы на
+     экране оставалось одно-два ярких пятна. */
+  /* Цветное свечение под кнопкой и блик по верхней кромке — кнопка выглядит
+     выпуклой и нажимаемой. */
+
+  /* Матовое стекло для навигации поверх содержимого. */
+  .glass {
+    background-color: color-mix(in oklch, var(--surface) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    backdrop-filter: saturate(1.6) blur(16px);
+  }
+
+  /* Кружок с буквой товара. Оттенок задаётся переменной --hue на элементе,
+     светлость — темой. */
+  .avatar-tint {
+    background-color: oklch(var(--avatar-bg-l) var(--avatar-bg-c) var(--hue, 190));
+    /* Приглушённая насыщенность: благородные тона вместо ярких — рядом с
+       золотом бренда кричащие кружки выглядели бы дёшево. */
+    color: oklch(var(--avatar-fg-l) 0.085 var(--hue, 190));
+  }
+  /* Крупная сумма: те же цифры, что у .nums, и чуть плотнее — на размере
+     в 32–52 px обычная разрядка выглядит разреженной. */
+  .money-display {
+    font-family: var(--font-display);
+    font-variant-numeric: lining-nums proportional-nums;
+    font-feature-settings: 'lnum' 1, 'pnum' 1;
+    letter-spacing: -0.02em;
+  }
+
+  /* Золотое кольцо, как у сторис бренда: вокруг кружков и логотипа. */
+  .ring-gold {
+    box-shadow:
+      0 0 0 1.5px var(--brand),
+      0 0 0 4px var(--bg);
+  }
+
+  /* Тонкая золотая кромка итоговых карточек поверх градиента. */
+  .hairline-gold {
+    box-shadow: inset 0 0 0 1px var(--hairline-gold);
+  }
+
+  /* Лучи солнца из логотипа — фон экрана входа. Рисуются градиентом, без
+     картинки: нечего скачивать, и в обеих темах цвет берётся из токена. */
+  .sunburst {
+    background-image: repeating-conic-gradient(
+      from -90deg at 50% 100%,
+      color-mix(in oklch, var(--brand) 16%, transparent) 0deg 1.2deg,
+      transparent 1.2deg 7.5deg
+    );
+    -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(circle at 50% 100%, #000 0%, transparent 70%);
+  }
+}
+
+/*
+ * Фирменные градиенты и свечение — через @utility, чтобы работали с
+ * вариантами: data-[state=checked]:bg-brand-gradient у переключателя из слоя
+ * утилит не собирался, и включённый переключатель оставался без фона.
+ */
+@utility bg-brand-gradient {
+  background-color: var(--brand);
+  background-image: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+}
+@utility bg-pay-gradient {
+  background-color: var(--pay);
+  background-image: linear-gradient(135deg, var(--pay) 0%, var(--pay-2) 100%);
+}
+@utility shadow-glow-brand {
+  box-shadow: var(--glow-brand), inset 0 1px 0 oklch(100% 0 0 / 0.2);
+}
+@utility shadow-glow-pay {
+  box-shadow: var(--glow-pay), inset 0 1px 0 oklch(100% 0 0 / 0.3);
+}
+
+/*
+ * Блик, который раз в несколько секунд проходит по кнопке оплаты.
+ *
+ * Ненавязчивая подсказка, куда нажимать, — как отблеск на стекле часов.
+ * Работает псевдоэлементом поверх фона, текст и иконки остаются над ним.
+ * При системном запрете анимаций блик не двигается (правило в @layer base).
+ */
+@utility shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      105deg,
+      transparent 35%,
+      oklch(100% 0 0 / 0.45) 50%,
+      transparent 65%
+    );
+    transform: translateX(-120%);
+    animation: shine-sweep 3.6s var(--ease-out-quick) infinite;
+    pointer-events: none;
+  }
+
+  &:disabled::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/*
+ * Световой луч, бегущий по рамке карточки входа.
+ *
+ * Рамка — конический градиент под маской, которая оставляет от него только
+ * полоску толщиной 1px по краю. Угол крутится через зарегистрированное
+ * свойство, чтобы браузер мог его анимировать.
+ */
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@utility border-beam {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--beam-angle),
+      transparent 0deg 250deg,
+      color-mix(in oklch, var(--brand) 90%, transparent) 300deg,
+      var(--pay) 330deg,
+      transparent 360deg
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: beam-spin 6s linear infinite;
+    pointer-events: none;
+  }
+}
+
+/*
+ * Анимации объявлены через @utility, а не в @layer utilities: только так
+ * Tailwind v4 применяет к ним варианты. Классы вроде
+ * data-[state=open]:animate-in-up из слоя молча не собирались, и окна
+ * появлялись без анимации.
+ */
+@utility animate-in-up {
+  animation: in-up 0.22s var(--ease-out-quick) both;
+}
+
+/* Лист на телефоне выезжает снизу целиком. */
+@utility animate-sheet-up {
+  animation: sheet-up 0.22s var(--ease-out-quick) both;
+}
+
+@utility animate-in-fade {
+  animation: in-fade 0.18s var(--ease-out-quick) both;
+}
+
+/* Короткая вспышка строки, когда товар добавлен сканированием: кассир
+   смотрит на покупателя, а не на экран, и ему нужен периферийный сигнал. */
+@utility animate-flash {
+  animation: flash 0.6s var(--ease-out-quick);
+}
+
+@utility animate-pop {
+  animation: pop 0.35s var(--ease-out-quick);
+}
+
+@keyframes in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shine-sweep {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes in-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
+
+@keyframes flash {
+  0% {
+    background-color: var(--brand-soft);
+    border-color: var(--brand);
+  }
+}
+
+/**
+ * Печать.
+ *
+ * Чек и этикетки печатаются средствами браузера, а не собираются в PDF на
+ * сервере: у браузера уже есть шрифты с кириллицей и таджикскими буквами, и
+ * он одинаково хорошо отправляет и на чековый принтер 58 мм, и на обычный A4.
+ */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
